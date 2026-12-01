@@ -156,7 +156,7 @@
   <table class="meta">
     <tr><th>Ticket DevOps</th><td><a href="https://isuzu-it.visualstudio.com/DMS/_workitems/edit/6574">Issue 6574 – [CRS] Tích hợp đặt hàng thăm khách (Visit plan) ghi nhận chi phí</a></td></tr>
     <tr><th>Các bên tham gia</th><td>IVC (Đào Thị Xuân Hiếu, Phạm Mai Trinh – ACC, Nguyễn Văn Khôi – CRS, Sam Nguyen, Lâm Thị Hòa) &amp; Omn1 (Như Lê, An Bùi)</td></tr>
-    <tr><th>Phạm vi khảo sát</th><td>Quét thực tế mã nguồn DMS (Objects, Triggers, Apex Handlers, LWC, Approval Processes, D365FO Hooks) đối chiếu với chuỗi thảo luận ngày 26/10 → 19/11</td></tr>
+    <tr><th>Phạm vi khảo sát</th><td>Quét thực tế mã nguồn DMS (Objects, Triggers, Apex Handlers, LWC, Approval Processes, D365FO Hooks), đối chiếu dữ liệu thực tế trên org Partial (<code>01/12/2026</code>) và chuỗi thảo luận Ticket #6574 (26/10 → 19/11)</td></tr>
   </table>
 
   <nav class="toc" aria-label="Mục lục">
@@ -168,6 +168,7 @@
           <li><a href="#old-dms-path">Sơ đồ luồng đã được code sẵn trong hệ thống DMS hiện tại</a></li>
           <li><a href="#old-dms-detail">Chi tiết từng bước &amp; Class/Trigger xử lý trong Codebase</a></li>
           <li><a href="#old-dms-gaps">Các điểm lỗ hổng / chưa khớp trong Codebase hiện tại</a></li>
+          <li><a href="#old-partial-check">Thực tế trên org Partial (01/12/2026): Visit Plan, Visit, Validation &amp; Số liệu</a></li>
         </ol>
       </li>
       <li><a href="#new-flow">Luồng mới dự định thiết kế (Theo thảo luận Ticket #6574)</a>
@@ -381,6 +382,67 @@
       <li><strong>Tạo trùng 2 phiếu <code>Inventory_Transaction__c</code>:</strong>
         Ngay khi <code>POSM__c</code> được Approved, hàm <code>createInventoryTransactionWhenApproved</code> đã tạo 1 phiếu <code>POSM_ISSUE_NOTE</code> gắn với <code>POSM__c</code>; sau đó khi làm Goods Issue trên DO lại tạo thêm 1 phiếu <code>PART_ISSUE_NOTE</code> gắn với <code>Delivery_Order__c</code>.</li>
     </ol>
+  </div>
+
+  <h3 id="old-partial-check">1e. Thực tế trên org Partial (01/12/2026): Visit Plan, Visit, Validation &amp; Số liệu</h3>
+  <p>Kết quả đối chiếu thực tế trên org <strong>Partial</strong> (ngày <code>01/12/2026</code>) giữa dữ liệu đang chạy, hướng dẫn sử dụng hiện hành và mã nguồn trong repo:</p>
+
+  <ul>
+    <li><strong>Thứ tự tạo (Visit có trước POSM):</strong> Kiểm tra 19 phiếu <code>POSM__c</code> có gắn <code>Visit_Plan__c</code> cho thấy <strong>18 phiếu được tạo sau Visit</strong> (cùng ngày hoặc muộn hơn), 1 phiếu (<code>POSM-0028</code>) thuộc Plan chưa có Visit nào, và <strong>0 phiếu</strong> tạo trước Visit. Nguyên nhân: <code>Visit__c</code> tự sinh khi <code>Visit_Plan__c</code> chuyển sang <code>Planned</code> (API value: <code>Duyệt Kế Hoạch</code>; <code>Draft</code> có API value: <code>Hiệu Chỉnh</code>), còn <code>POSM__c</code> do người dùng tạo sau ở tab POSM của Plan (chưa có validation buộc phải có Visit).</li>
+    <li><strong>Hành vi &amp; ràng buộc trên <code>Visit_Plan__c</code> và <code>Visit__c</code>:</strong>
+      <ul>
+        <li><code>Visit_Plan__c</code>: <code>Start Date</code> chỉ được dời trong khoảng từ hôm nay đến Start Date hiện tại; <code>End Date</code> chỉ được tăng (<code>TriggerVisitPlanHandler</code>). Hủy Plan thì mọi Visit bị xóa <code>Planned Action</code>; đổi Owner gửi email cho Owner mới.</li>
+        <li><code>Visit__c</code>: Tên bắt đầu bằng <code>"V"</code> là Visit có kế hoạch, <code>"O"</code> là Visit không kế hoạch; trạng thái <code>Plan → In Progress → Completed</code> (hoặc <code>Cancelled</code>). Gán Member 1/2 gửi chuông <code>Visit_Member_Assigned</code>; đổi Owner gửi chuông <code>Visit_Owner_Changed</code>; Visit từ Survey gửi chuông <code>Visit_Survey_Created</code> cho user Dealer &amp; nhóm <code>Crs_Group</code>. Case tạo từ Visit tự điền Account, Contact, VIN, Survey, Customer Basic Data và <code>Origin = Visit Plan</code>.</li>
+        <li><strong>POSM Locate:</strong> Hiện tạm thời bỏ khỏi luồng vận hành thực tế.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>Validation Rules đang cấu hình trên org Partial</h4>
+  <table class="grid">
+    <thead>
+      <tr>
+        <th style="width:16%">Object</th>
+        <th style="width:32%">Validation Rule</th>
+        <th class="c" style="width:12%">Hiệu lực</th>
+        <th>Nội dung kiểm tra</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>Visit__c</code></td><td><code>Prevent_Visit_Edit_Without_Approval</code></td><td class="c"><span class="ok-txt">Bật</span></td><td>Không thăm khách khi kế hoạch chưa được duyệt (chưa <code>Planned</code>).</td></tr>
+      <tr><td><code>Visit__c</code></td><td><code>Prevent_Status_Change</code></td><td class="c"><span class="ok-txt">Bật</span></td><td>Không tự chuyển sang trạng thái duyệt và đánh dấu hoàn tất.</td></tr>
+      <tr><td><code>Visit__c</code></td><td><code>Validate_Complete</code></td><td class="c"><span class="ok-txt">Bật</span></td><td>Phải nhập <code>Checkout</code> khi Complete Visit.</td></tr>
+      <tr><td><code>Visit__c</code></td><td><code>Validate_Cancel</code></td><td class="c"><span class="ok-txt">Bật</span></td><td>Phải nhập <code>Cancel Reason</code> khi hủy Visit.</td></tr>
+      <tr><td><code>Visit__c</code></td><td><code>Cannot_Modify_Day_in_Past</code></td><td class="c"><span class="new">Tắt</span></td><td>Không sửa lịch đã qua hoặc đã hoàn thành.</td></tr>
+      <tr><td><code>Visit_Plan__c</code></td><td><code>Validate_Cancel</code></td><td class="c"><span class="ok-txt">Bật</span></td><td>Phải nhập <code>Note</code> khi hủy Visit Plan.</td></tr>
+      <tr><td><code>Visit_Plan__c</code></td><td><code>Validate_Date</code></td><td class="c"><span class="ok-txt">Bật</span></td><td><code>End Date</code> phải lớn hơn hoặc bằng <code>Start Date</code>.</td></tr>
+      <tr><td><code>Visit_Plan__c</code></td><td><code>Prevent_Manual_Change_of_S2_Status</code></td><td class="c"><span class="new">Tắt</span></td><td>Không tự đổi S2 Status, phải submit duyệt.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Số liệu thực tế &amp; các điểm lệch giữa Repo – Org Partial (01/12/2026)</h4>
+  <table class="grid">
+    <thead>
+      <tr>
+        <th style="width:30%">Hạng mục</th>
+        <th>Số liệu thực tế trên org Partial</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Visit Plan</strong></td><td>65 bản ghi (38 <code>Planned</code>, 27 <code>Draft</code>)</td></tr>
+      <tr><td><strong>Visit (<code>Planned Action = V</code>)</strong></td><td>215 bản ghi (<code>Plan</code> 108, <code>Completed</code> 79, <code>In Progress</code> 27, <code>Cancelled</code> 1)</td></tr>
+      <tr><td><strong>Visit (<code>Planned Action</code> khác <code>V</code>)</strong></td><td>791 bản ghi (<code>Plan</code> 774, <code>Completed</code> 14, <code>In Progress</code> 3; 773 Visit trống Planned Action, 1 là <code>O</code>)</td></tr>
+      <tr><td><strong>POSM (phiếu xuất)</strong></td><td>20 phiếu (<code>Approved</code> 14, <code>Draft</code> 6), trong đó 19 phiếu có gắn <code>Visit_Plan__c</code></td></tr>
+      <tr><td><strong>Delivery Order của POSM</strong></td><td>15 phiếu (<code>Draft</code> 7, <code>Approval</code> 4, <code>Picking</code> 2, <code>Packing</code> 1, <code>Good Issue</code> 1); các DO kiểm tra đều không gắn <code>Sales_Order__c</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <span class="label">Điểm cần lưu ý khi đối chiếu Repo &amp; Org</span>
+    <ul>
+      <li><strong>Comment lệch code ở <code>TriggerVisitHandler.validateComplete</code>:</strong> Comment ghi <em>"đã vô hiệu hóa tạm thời"</em> nhưng code vẫn đang chạy và vẫn chặn Complete Visit khi thiếu <code>Customer Basic Data</code>.</li>
+      <li><strong>Metadata chưa có đủ trong repo local:</strong> Trigger <code>TriggerPOSM</code> và metadata <code>Visit__c</code> đang nằm trên org Partial (chưa pull về repo); số DO thực tế sinh ra trên từng POSM và dữ liệu trên Prod (khác Record Id với Partial) chưa được đối chiếu.</li>
+    </ul>
   </div>
 
   <!-- ========================================================================= -->
@@ -601,6 +663,48 @@
     <figcaption>Hình 3 – Phương án B (Đề xuất giống FLS): Path Status của 3 Object <code>POSM__c</code>, <code>Visit__c</code> và <code>Delivery_Order__c</code> (chỉ đẩy ERP khi Visit chuyển sang <code>Completed</code>).</figcaption>
   </figure>
 
+  <h4>Luồng đề xuất chi tiết theo mô hình tạm ứng (8 bước, có bước SO tạm ứng)</h4>
+  <table class="grid">
+    <thead>
+      <tr>
+        <th class="c" style="width:7%">Bước</th>
+        <th style="width:20%">Ai thực hiện</th>
+        <th>Hệ thống / Nghiệp vụ thực thi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="c"><strong>1</strong></td><td>CRS lập kế hoạch</td><td>Lập <code>Visit_Plan__c</code>, khai báo loại <strong>CV/LCV</strong> và <strong>Phòng ban</strong>, chuyển trạng thái sang <code>Planned</code>.</td></tr>
+      <tr><td class="c"><strong>Visit</strong></td><td>Hệ thống</td><td>Khi Plan sang <code>Planned</code>, hệ thống tự sinh các <code>Visit__c</code> (mỗi khách một Visit). Visit là đơn vị đi thăm và là nơi ghi nhận quà thực tế tặng khách đó.</td></tr>
+      <tr><td class="c"><strong>2</strong></td><td>Người thăm, Manager</td><td>Song song với Visit: tạo <code>POSM__c</code> trong Plan, thêm <code>POSM_Item__c</code>, Submit. Manager Approve.</td></tr>
+      <tr><td class="c"><strong>3</strong></td><td>Hệ thống</td><td><code>POSM__c</code> Approved tự tạo <strong>SO tạm ứng (<code>Sales_Order__c</code>)</strong>, gắn lookup <code>POSM__c</code> &amp; <code>Visit_Plan__c</code>, tách Part và Accessory, copy CV/LCV và Phòng ban sang SO. Gửi thông báo cho <strong>AFS</strong> (Part) hoặc <strong>CRS</strong> (Accessory). Kiểm tồn kho từng dòng: đủ thì tạo DO, thiếu thì báo người phụ trách và không tạo DO cho dòng thiếu.</td></tr>
+      <tr><td class="c"><strong>4</strong></td><td>Marketing, AFS, Kho</td><td>Duyệt DO, Picking, Packing, giao hàng cho người đi thăm (<strong>tạm ứng</strong>). Tồn kho DMS chỉ <strong>giữ chỗ</strong>; chưa gửi ERP, chưa xuất hóa đơn.</td></tr>
+      <tr><td class="c"><strong>5</strong></td><td>Người thăm</td><td>Thực hiện từng Visit (<code>In Progress → Completed</code>). Mỗi Visit ghi số quà thực tế đã tặng khách của Visit đó, gắn với Visit và khách hàng.</td></tr>
+      <tr><td class="c"><strong>6</strong></td><td>Hệ thống</td><td>Kiểm tra mọi Visit của Plan đã <code>Completed</code> hoặc <code>Cancelled</code>. Còn Visit chưa xong thì chưa cho bấm Hoàn thành.</td></tr>
+      <tr><td class="c"><strong>7</strong></td><td>Người có quyền</td><td>Bấm nút <strong>Hoàn thành</strong>. Số trừ kho DMS bằng tổng quà thực tế ghi trên các Visit; phần tạm ứng còn dư được <strong>nhả giữ chỗ</strong>. DO sang <code>Good Issue</code> và đẩy tạo SO trên ERP cho Account đại diện <code>C0055</code>.</td></tr>
+      <tr><td class="c"><strong>8</strong></td><td>ACC (Kế toán)</td><td>Trên ERP: xem lại và cập nhật đơn giá, chỉnh Main Account trên SO line, Post Invoice. Dòng tờ rơi xuất kho nhưng không xuất hóa đơn.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Hiện trạng trên Partial vs. Việc cần làm nếu triển khai Phương án B</h4>
+  <table class="grid">
+    <thead>
+      <tr>
+        <th style="width:20%">Hạng mục</th>
+        <th style="width:38%">Hiện trạng trên org Partial</th>
+        <th>Cần bổ sung / chỉnh sửa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>POSM duyệt → SO</strong></td><td>Duyệt xong tự tạo DO trực tiếp; các DO kiểm tra không gắn SO.</td><td>Thêm bước tạo SO tạm ứng, thêm lookup <code>POSM__c</code> &amp; <code>Visit_Plan__c</code> trên <code>Sales_Order__c</code>.</td></tr>
+      <tr><td><strong>CV/LCV &amp; Phòng ban</strong></td><td><code>Visit_Plan__c</code> chưa có trường này; <code>POSM__c</code> có <code>Department__c</code>; <code>Sales_Order__c</code> có <code>Visit_Type</code> (<code>CVV/LCV</code>), <code>SO_Department</code> &amp; <code>ERP_Default_Dimension</code>.</td><td>Thêm field loại xe và phòng ban trên <code>Visit_Plan__c</code>, copy xuống POSM, SO, DO để gửi API ERP và làm báo cáo.</td></tr>
+      <tr><td><strong>Kiểm tồn kho</strong></td><td><code>POSM_Item__c</code> hiển thị On Hand khi thêm sản phẩm; chưa chặn khi tạo DO.</td><td>Kiểm tồn kho từng dòng trước khi tạo DO, báo khi thiếu hàng.</td></tr>
+      <tr><td><strong>Quà thực tế theo Visit</strong></td><td>Chưa có chỗ ghi quà tặng theo từng Visit đang dùng (<code>POSM_Locate__c</code> tạm bỏ). Object con của Visit hiện có: Case, Customer Basic Data, Survey Result, Visit Information, <code>Sales_Order_Line_Temp__c</code>.</td><td>Thêm bản ghi quà thực tế con của Visit (<code>Visit</code>, <code>Customer</code>, <code>Product</code>, <code>Quantity</code>): có thể dùng lại <code>POSM_Locate__c</code> (đã có đúng các field này) hoặc tạo object mới.</td></tr>
+      <tr><td><strong>Visit làm điều kiện</strong></td><td>Visit tự sinh khi Planned; Complete cần Checkout &amp; Customer Basic Data; chưa nối Visit Completed với DO/xuất kho.</td><td>Dùng trạng thái <code>Completed</code>/<code>Cancelled</code> của toàn bộ Visit trong Plan làm điều kiện bật nút Hoàn thành; kiểm tra lại rule <code>Customer Basic Data</code> tránh vướng Visit không cần ghi quà.</td></tr>
+      <tr><td><strong>Truy vết SO với Visit</strong></td><td><code>Sales_Order_Line_Temp__c</code> đã có Visit, Customer, SO (đang dùng cho claim hỗ trợ thăm khách).</td><td>Cân nhắc dùng lại để truy vết dòng quà thuộc Visit nào, hoặc tạo dòng riêng cho SO tạm ứng.</td></tr>
+      <tr><td><strong>Nút Hoàn thành &amp; ERP</strong></td><td>Chưa có nút Hoàn thành; SO có trạng thái Sync ERP nhưng chưa có luồng tạo SO <code>C0055</code> từ DO của POSM.</td><td>Thêm nút Hoàn thành có điều kiện + phân quyền; tạo SO <code>C0055</code> khi Hoàn thành; đánh dấu dòng tờ rơi không xuất hóa đơn; ITM phân quyền sửa giá cho ACC.</td></tr>
+    </tbody>
+  </table>
+
   <!-- 2c -->
   <h3 id="compare">2c. Bảng so sánh trực diện: Code DMS hiện tại vs. Phương án CRS (28/10) vs. Phương án FLS</h3>
 
@@ -783,8 +887,21 @@
     </ol>
   </div>
 
+  <div class="callout bad">
+    <span class="label">7 điểm IVC cần quyết định trước khi xây Phương án B</span>
+    <ol>
+      <li><strong>Thống nhất mô hình:</strong> Có thống nhất CRS chuyển sang mô hình tạm ứng giống FLS không? Nếu CRS vẫn xuất kho trước thì giải pháp phải làm khác.</li>
+      <li><strong>Phạm vi nút Hoàn thành:</strong> Bấm Hoàn thành theo cả <code>Visit_Plan__c</code> (đề xuất) hay từng <code>Visit__c</code>? (Lưu ý <code>Visit_Plan__c</code> có thể lập theo ngày, tuần hoặc tháng).</li>
+      <li><strong>Nơi lưu quà thực tế theo Visit:</strong> Dùng lại <code>POSM_Locate__c</code> (đã có đủ <code>Visit</code>, <code>Customer</code>, <code>Product</code>, <code>Quantity</code>, hiện đang tạm bỏ) hay tạo object mới?</li>
+      <li><strong>Visit Cancelled &amp; hàng dư/thiếu:</strong> Khi Visit bị <code>Cancelled</code>, phần quà dự kiến nhả giữ chỗ hay chuyển cho Visit khác? Hàng dư/thiếu so với thực tế trả kho hay chuyển kỳ sau, và ai xác nhận số thực tế?</li>
+      <li><strong>Thời hạn tạm ứng &amp; hủy Plan:</strong> Hàng tạm ứng giữ tối đa bao lâu (đặc biệt với Plan theo tháng)? Nếu Plan bị <code>Cancel</code> khi đã tạm ứng thì xử lý trả hàng thế nào?</li>
+      <li><strong>Record Type của SO tạm ứng:</strong> Dùng Record Type nào trên <code>Sales_Order__c</code>? Hiện có <code>CRS_Claim</code> và <code>FLS_Support</code> nhưng là SO claim tiền hỗ trợ, nên có thể cần Record Type riêng.</li>
+      <li><strong>Phân quyền thao tác:</strong> Ai được bấm nút Hoàn thành trên DMS; ai được sửa đơn giá và Main Account trên ERP trước khi Post Invoice?</li>
+    </ol>
+  </div>
+
   <footer class="doc-foot">
-    Ticket 6574 · [CRS] Tích hợp đặt hàng thăm khách (Visit Plan) ghi nhận chi phí · Tài liệu phân tích Codebase &amp; Thiết kế luồng (2026-11-30)
+    Ticket 6574 · [CRS] Tích hợp đặt hàng thăm khách (Visit Plan) ghi nhận chi phí · Tài liệu phân tích Codebase &amp; Thiết kế luồng (Cập nhật 2026-12-01)
   </footer>
 
 </main>
