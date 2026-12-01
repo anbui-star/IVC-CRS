@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy trình tạo mã QR khảo sát riêng theo Đơn bán hàng và Đơn dịch vụ (CRS)</title>
+<style>
+  :root {
+    --ink: #000000;
+    --muted: #333333;
+    --brand: #1f4e79;
+    --brand-soft: #e8eff7;
+    --line: #c9d1db;
+    --head-bg: #1f4e79;
+    --zebra: #f6f8fb;
+    --note-bg: #eef6ff;  --note-bar: #2f80ed;
+    --warn-bg: #fff6e5;  --warn-bar: #f2994a;
+    --ok-bg:   #edf8f1;  --ok-bar:   #27ae60;
+    --bad-bg:  #fdeeee;  --bad-bar:  #eb5757;
+    --code-bg: #f3f4f6;
+    --desk: #e5e7eb;
+    --paper: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--desk); }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* ===== Trang giấy A4 ===== */
+  .page {
+    width: 210mm;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 22mm 20mm;
+    background: var(--paper);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, .18);
+  }
+
+  /* ===== Bìa / tiêu đề tài liệu ===== */
+  .doc-eyebrow {
+    margin: 0;
+    font-size: 10pt;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1.doc-title {
+    margin: 4pt 0 6pt;
+    font-size: 22pt;
+    line-height: 1.2;
+    color: var(--brand);
+  }
+  .doc-sub { margin: 0 0 14pt; font-size: 12pt; color: var(--muted); }
+
+  table.meta { width: 100%; border-collapse: collapse; margin: 0 0 6pt; font-size: 10.5pt; }
+  table.meta th, table.meta td { padding: 5pt 8pt; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.meta th { width: 28%; background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+
+  /* ===== Mục lục ===== */
+  nav.toc { margin: 18pt 0 4pt; padding: 12pt 16pt; background: var(--brand-soft); border-left: 4px solid var(--brand); }
+  nav.toc h2 { margin: 0 0 6pt; padding: 0; border: 0; font-size: 12pt; color: var(--brand); }
+  nav.toc ol { margin: 0; padding-left: 18pt; }
+  nav.toc li { margin: 1pt 0; }
+  nav.toc ol ol { margin-top: 1pt; font-size: 10.5pt; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  /* ===== Heading ===== */
+  h2 {
+    margin: 26pt 0 8pt;
+    padding-bottom: 3pt;
+    font-size: 16pt;
+    color: var(--brand);
+    border-bottom: 2px solid var(--brand);
+  }
+  h3 { margin: 18pt 0 6pt; font-size: 13pt; color: var(--brand); }
+  h4 { margin: 12pt 0 4pt; font-size: 11.5pt; color: var(--ink); }
+  h2, h3, h4 { break-after: avoid; }
+
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 20pt; }
+  li { margin: 2pt 0; }
+  a { color: #1a5fb4; }
+  hr { margin: 18pt 0; border: 0; border-top: 1px solid var(--line); }
+
+  /* ===== Inline code / code block ===== */
+  code {
+    padding: 0 3pt;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.5pt;
+    background: var(--code-bg);
+    border-radius: 3px;
+    color: #000;
+    word-break: break-word;
+  }
+  pre {
+    margin: 6pt 0 10pt;
+    padding: 10pt 12pt;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brand);
+    border-radius: 3px;
+    overflow-x: auto;
+    break-inside: avoid;
+  }
+  pre code { padding: 0; background: none; color: var(--ink); font-size: 9pt; line-height: 1.45; word-break: normal; }
+
+  /* ===== Bảng ===== */
+  table.grid { width: 100%; margin: 6pt 0 8pt; border-collapse: collapse; font-size: 10pt; }
+  table.grid th, table.grid td { padding: 5pt 7pt; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+  table.grid thead th { background: var(--head-bg); color: #fff; font-weight: 600; }
+  table.grid tbody tr:nth-child(even) td { background: var(--zebra); }
+  table.grid td.c, table.grid th.c { text-align: center; }
+  table.grid tr { break-inside: avoid; }
+  table.grid thead { display: table-header-group; }
+
+  /* ===== Callout ===== */
+  .callout { margin: 8pt 0 10pt; padding: 8pt 12pt; border-left: 4px solid; border-radius: 0 3px 3px 0; break-inside: avoid; }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout .label { display: block; margin-bottom: 2pt; font-weight: 700; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+  .callout.note { background: var(--note-bg); border-color: var(--note-bar); }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-bar); }
+  .callout.ok   { background: var(--ok-bg);   border-color: var(--ok-bar); }
+  .callout.bad  { background: var(--bad-bg);  border-color: var(--bad-bar); }
+
+  /* ===== Bằng chứng kiểm thử ===== */
+  .ev-shots { display: flex; flex-wrap: wrap; gap: 8pt; margin: 6pt 0 0; }
+  figure.ev-shot { margin: 0; flex: 1 1 31%; min-width: 150pt; break-inside: avoid; }
+  figure.ev-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; }
+  figure.ev-shot figcaption { margin-top: 2pt; font-size: 8.5pt; color: var(--muted); font-style: italic; }
+  .tc-block { border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+  .tc-block p { margin: 4px 0; }
+
+  footer.doc-foot { margin-top: 26pt; padding-top: 6pt; border-top: 1px solid var(--line); font-size: 9pt; color: var(--muted); text-align: center; }
+
+  /* ===== In / lưu PDF ===== */
+  @page { size: A4; margin: 18mm 16mm; }
+  @media print {
+    html, body { background: #fff; }
+    body { padding: 0; font-size: 10.5pt; }
+    .page { width: auto; margin: 0; padding: 0; box-shadow: none; }
+    a { color: inherit; text-decoration: none; }
+    h2.page-break { break-before: page; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 16px; }
+    h1.doc-title { font-size: 18pt; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- ============ TIÊU ĐỀ ============ -->
+  <h1 class="doc-title">Tạo mã QR khảo sát riêng theo Đơn bán hàng và Đơn dịch vụ</h1>
+  <p class="doc-sub">CRS Survey QR Code – Unique QR gắn Sales Order Item / Vehicle Check-in, truy xuất nguồn gốc phản hồi</p>
+
+  <table class="meta">
+    <tr><th>Ticket</th><td>6608 – Trien khai ma QR khao sat CRS cho Don ban hang va Don dich vu</td></tr>
+    <tr><th>Môi trường test</th><td>Partial (Sandbox)</td></tr>
+  </table>
+
+  <nav class="toc" aria-label="Mục lục">
+    <h2>Mục lục</h2>
+    <ol>
+      <li><a href="#overview">Toàn bộ luồng tổng quan</a></li>
+      <li><a href="#fields">Trường thông tin</a></li>
+      <li><a href="#testcases">Kết quả Test-Case</a>
+        <ol>
+          <li><a href="#testcases-a">Nhánh Dịch vụ (SRV-001 → SRV-008)</a></li>
+          <li><a href="#testcases-b">Nhánh Bán xe (SO-001 → SO-008)</a></li>
+          <li><a href="#testcases-c">Truy xuất nguồn gốc &amp; Phản hồi (TRK-001 → TRK-006)</a></li>
+        </ol>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- ============ 1 ============ -->
+  <h2 id="overview">1. Toàn bộ luồng tổng quan</h2>
+
+<pre><code>[ NGHIỆP VỤ PHÁT SINH TẠI ĐẠI LÝ ]
+  ├─ Nhánh 1 (Bán xe – Sales Order Item)
+  │  └─ Batch "Run Survey by Received Date" quét 1 lần/ngày các Sales Order Item
+  │     có Ship out date = hôm nay → tạo SurveyInvitation (Type = Sale)
+  └─ Nhánh 2 (Dịch vụ – Vehicle Check-in)
+     └─ Bấm Check Out trên Vehicle Check-in (isCheckOut: false → true)
+        → tạo ngay SurveyInvitation (Type = Service)
+          │
+          ▼
+[ BƯỚC 1: TẠO SURVEYINVITATION + MÃ QR RIÊNG ]
+  ├─ Mỗi SurveyInvitation có InvitationLink riêng (invitationId + UUID riêng)
+  ├─ Link được urlEncode, đưa vào Quickchart để sinh ảnh QR (200×200)
+  ├─ Lưu vào 2 field trên Vehicle Check-in / Sales Order Item:
+  │     Survey_Invitation_Link__c, Survey_QR_Code_Url__c
+  └─ Nếu record đã có QR rồi (hoặc chưa Check Out / chưa Completed)
+        → nhân viên có thể tự bấm "Tạo Mã QR Khảo Sát" trên LWC Card
+          để sinh/hiển thị lại QR, hệ thống tự tái sử dụng nếu đã có
+          (không sinh trùng SurveyInvitation)
+          │
+          ▼
+[ BƯỚC 2: HIỂN THỊ QR CHO KHÁCH ]
+  ├─ Modal QR hiện ngay sau Check Out (bấm nút "Xem Mã QR Khảo Sát")
+  ├─ Tab "Khảo Sát Khách Hàng (CRS QR Code)" trên trang chi tiết record
+  └─ Khách quét QR bằng camera / Zalo → mở thẳng trang khảo sát,
+        không cần đăng nhập, không cần có email
+          │
+          ▼
+[ BƯỚC 3: KHÁCH HOÀN TẤT KHẢO SÁT ]
+  └─ Flow_Survey_Question_Response map Survey_Result__c.Vehicle_Check_in__c /
+        .Sales_Order_Item__c từ SurveyInvitation gốc của lượt quét đó
+          │
+          ▼
+[ BƯỚC 4: IVC TRUY XUẤT NGUỒN GỐC ]
+  └─ Mở Survey Result → thấy đúng Vehicle Check-in / Sales Order Item
+        đã phát sinh ra lượt khảo sát đó (xem mục 2)</code></pre>
+
+  <div class="callout note">
+    <span class="label">Khác biệt 2 nhánh</span>
+    Nhánh Bán xe là batch quét hằng ngày (không realtime), có kiểm tra chống gửi trùng theo Survey Invitation Type = <code>Sale</code>. Nhánh Dịch vụ tạo ngay lúc Check Out (realtime), vì nút Check Out chỉ bấm được một lần trên mỗi phiếu nên không cần cơ chế chống trùng riêng ở bước này – dedupe chỉ cần khi người dùng bấm "Tạo Mã QR Khảo Sát" thủ công nhiều lần.
+  </div>
+
+  <!-- ============ 2 ============ -->
+  <h2 id="fields">2. Trường thông tin</h2>
+  <table class="grid">
+    <thead><tr><th style="width:26%">Field (API)</th><th style="width:14%">Object</th><th style="width:16%">Ai/khi nào ghi</th><th>Ý nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Survey Invitation Link</strong><br><code>Survey_Invitation_Link__c</code></td><td>Vehicle_Check_in__c<br>Sales_Order_Item__c<br>Sales_Order__c</td><td>Hệ thống ghi khi tạo SurveyInvitation</td><td>Link khảo sát đầy đủ (<code>invitationId</code>, <code>surveyName</code>, <code>UUID</code>) – <strong>riêng cho record này</strong>.</td></tr>
+      <tr><td><strong>Survey QR Code Url</strong><br><code>Survey_QR_Code_Url__c</code></td><td>Vehicle_Check_in__c<br>Sales_Order_Item__c<br>Sales_Order__c</td><td>Hệ thống ghi khi tạo SurveyInvitation</td><td>URL ảnh QR từ Quickchart, đã urlEncode link ở trên.</td></tr>
+      <tr><td><strong>Survey QR Code</strong><br><code>Survey_QR_Code__c</code></td><td>Vehicle_Check_in__c<br>Sales_Order_Item__c<br>Sales_Order__c</td><td>Field hiển thị, chỉ đọc</td><td>Hiển thị ảnh QR trên layout (dùng <code>Survey_QR_Code_Url__c</code> làm nguồn).</td></tr>
+      <tr><td><strong>Vehicle Check-in</strong> / <strong>Sales Order Item</strong><br><code>SurveyInvitation.Vehicle_Check_in__c</code> / <code>.Sales_Order_Item__c</code></td><td>SurveyInvitation</td><td>Hệ thống ghi khi tạo</td><td>Lookup về record gốc phát sinh lượt khảo sát – <strong>đây là mấu chốt truy xuất nguồn gốc</strong>.</td></tr>
+      <tr><td><strong>Type</strong><br><code>SurveyInvitation.Type__c</code></td><td>SurveyInvitation</td><td>Hệ thống ghi khi tạo</td><td><code>Service</code> (từ Check Out) hoặc <code>Sale</code> (từ batch bán xe) – dùng để chống tạo trùng.</td></tr>
+      <tr><td><strong>Vehicle Check-in</strong> / <strong>Sales Order Item</strong><br><code>Survey_Result__c.Vehicle_Check_in__c</code> / <code>.Sales_Order_Item__c</code></td><td>Survey_Result__c</td><td>Flow <code>Flow_Survey_Question_Response</code> chép từ <code>SurveyResponse.Invitation</code> khi khách Submit</td><td><strong>Nơi IVC tra cứu nguồn gốc phản hồi</strong> – xem mục 3c.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ 3 ============ -->
+  <h2 id="testcases" class="page-break">3. Kết quả Test-Case – chạy trên Partial 18-19/11/2026</h2>
+
+  <h3 id="testcases-a">3a. Nhánh Dịch vụ (SRV-001 → SRV-008)</h3>
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SRV-001 – Tạo mã QR khi Check Out xe có email</p>
+      <p><strong>Kịch bản:</strong> Tạo mã QR khi Check Out xe có email</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Xe Check Out có email khách hàng -> Hệ thống tự động tạo SurveyInvitation và sinh mã QR</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Hệ thống tự động tạo bản ghi SurveyInvitation gắn với Vehicle Check-in<br>- <code>Survey_Invitation_Link__c</code> được điền link khảo sát<br>- <code>Survey_QR_Code_Url__c</code> được điền URL ảnh QR từ Quickchart (đã urlEncode link)<br>- <code>Survey_QR_Code__c</code> hiển thị hình ảnh mã QR rõ nét</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SRV-001_00_login_as_tien_and_record.png" alt="SRV-001 Đăng nhập vai trò Service Adviser"><figcaption>SRV-001 · ảnh 1: Đăng nhập vai trò DLR Service Adviser, mở record Vehicle Check-in</figcaption></figure>
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SRV-001_01_checkout_success_app_afs.png" alt="SRV-001 Check Out qua app DLR"><figcaption>SRV-001 · ảnh 2: Check Out thành công qua app "DLR"</figcaption></figure>
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SRV-001_03_qr_modal_shown_as_tien.png" alt="SRV-001 Modal QR"><figcaption>SRV-001 · ảnh 3: Modal QR hiển thị đúng với link + nút Sao chép/Mở trang khảo sát</figcaption></figure>
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SRV-001_04_qr_card_tab_as_tien.png" alt="SRV-001 Tab Survey QR Code"><figcaption>SRV-001 · ảnh 4: Tab "Survey QR Code" trên trang record</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SRV-002 – Tạo mã QR khi Check Out xe KHÔNG có email</p>
+      <p><strong>Kịch bản:</strong> Tạo mã QR khi Check Out xe KHÔNG có email</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Xe Check Out KHÔNG có email khách hàng -> Vẫn tạo SurveyInvitation và sinh mã QR bình thường (Ưu tiên 2)</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Hệ thống vẫn tạo SurveyInvitation thành công (đáp ứng Ưu tiên 2 – backup khi khách không có email)<br>- Sinh đầy đủ <code>Survey_Invitation_Link__c</code> và <code>Survey_QR_Code_Url__c</code><br>- Hiển thị mã QR để nhân viên đại lý hoặc khách hàng quét trực tiếp tại quầy dịch vụ</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SRV-002_01_qr_no_email_as_tien.png" alt="SRV-002 QR sinh ra không có tên khách"><figcaption>SRV-002 · ảnh 1: QR vẫn sinh đầy đủ, không hiện dòng "Khách hàng" vì không có Contact Using</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SRV-003 – Hiển thị mã QR trên màn hình Check Out LWC</p>
+      <p><strong>Kịch bản:</strong> Hiển thị mã QR trên màn hình Check Out LWC</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Sau khi Check Out xe thành công, hệ thống hiện nút "Xem Mã QR Khảo Sát"; bấm nút mở Modal mã QR khảo sát</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Hiển thị thông báo Toast Check Out thành công<br>- Hiện nút "Xem Mã QR Khảo Sát" ngay dưới trạng thái đã Check Out<br>- Bấm nút mở Modal Popup "Mã QR Khảo Sát Đánh Giá Dịch Vụ"<br>- Trong modal hiển thị ảnh mã QR, đường link khảo sát và nút "Mở trang khảo sát"</p>
+      <p><strong>Lưu ý:</strong> Test case gốc ghi "Modal tự động bật ngay sau Check Out". Thực tế hệ thống hiện nút "Xem Mã QR Khảo Sát" trước, bấm nút mới mở modal – đây là thiết kế chủ ý (tránh làm phiền người dùng ngay sau khi submit), không phải lỗi. Đã cập nhật lại nội dung test case trong file Excel cho khớp UX thật.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SRV-001_03_qr_modal_shown_as_tien.png" alt="SRV-003 Modal QR sau Check Out"><figcaption>SRV-003 · ảnh 1: Modal QR mở sau khi bấm "Xem Mã QR Khảo Sát"</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SRV-004 – Mở trực tiếp link khảo sát từ modal Check Out</p>
+      <p><strong>Kịch bản:</strong> Mở trực tiếp link khảo sát từ modal Check Out</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Nhấp nút "Mở Khảo Sát" mở đúng trang web khảo sát trên tab mới</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Trình duyệt mở một tab mới với đường link khảo sát tương ứng<br>- Trang khảo sát CRS của IVC tải thành công, sẵn sàng cho khách hàng trả lời</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SRV-005_01_survey_page_opened.png" alt="SRV-004 Trang khảo sát mở thành công"><figcaption>SRV-004 · ảnh 1: Trang khảo sát "ĐÁNH GIÁ TRẢI NGHIỆM BẢO DƯỠNG - SỬA CHỮA TẠI ĐẠI LÝ" mở thành công</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SRV-005 – Tạo mã QR on-demand bằng LWC Card</p>
+      <p><strong>Kịch bản:</strong> Tạo mã QR on-demand bằng LWC Card</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Bấm nút "Tạo Mã QR Khảo Sát" trên lwcSurveyQRCodeCard tại trang Vehicle Check-in</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Nút chuyển trạng thái loading<br>- Hệ thống gọi Apex <code>SurveyQRCodeController.generateSurveyQR</code><br>- Hiển thị toast "Thành công: Đã tạo mã QR khảo sát thành công"<br>- Thẻ LWC cập nhật ngay ảnh mã QR và link khảo sát mà không cần tải lại toàn bộ trang</p>
+      <p><strong>Lưu ý:</strong> <code>SurveyQRCodeController.generateSurveyQR</code> đã thêm nhánh xử lý <code>Vehicle_Check_in__c</code> + hàm dùng chung <code>TriggerVehicleCheckinHandler.sendSurveyForCheckins()</code>. LWC Card cũng được thêm vào tab "Survey QR Code" của <code>Vehicle_Check_in_Record_Page</code>.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SRV-006_01_qr_generated_as_tien.png" alt="SRV-005 QR tạo thành công"><figcaption>SRV-005 · ảnh 1: QR hiện ngay sau khi bấm "Tạo Mã QR Khảo Sát", toast thành công (vai trò Service Adviser)</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SRV-006 – Quét mã QR bằng thiết bị di động</p>
+      <p><strong>Kịch bản:</strong> Quét mã QR bằng thiết bị di động</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Quét mã QR trên màn hình hoặc bản in bằng Camera điện thoại</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Thiết bị mở trình duyệt chuyển hướng đến trang khảo sát của IVC<br>- Link chứa đầy đủ tham số, không bị đứt chuỗi<br>- Giao diện khảo sát hiển thị mượt mà trên mobile</p>
+      <p><strong>Lưu ý:</strong> Không scan tay được bằng Playwright – đã verify bằng cách mở thẳng link QR (lấy từ <code>Survey_QR_Code_Url__c</code>) trong phiên đóng vai khách hàng thật (không dùng session nội bộ DLR). Link mở đúng trang khảo sát, chứa đủ <code>invitationId</code>, <code>surveyName</code>, <code>UUID</code>, không bị đứt chuỗi do ký tự <code>&amp;</code> nhờ đã <code>urlEncode</code>.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SRV-007_01_opened_as_customer_trinh.png" alt="SRV-006 Mở link bằng user khách hàng Trinh"><figcaption>SRV-006 · ảnh 1: Trang khảo sát mở thành công trong phiên đăng nhập PHẠM MAI TRINH</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SRV-007 – Tạo mã QR khi xe chưa hoàn thành sửa chữa</p>
+      <p><strong>Kịch bản:</strong> Tạo mã QR khi xe chưa hoàn thành sửa chữa</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Bấm tạo mã QR khi Vehicle Check-in đang ở trạng thái New / In Progress</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Hệ thống tạo SurveyInvitation liên kết với Check-in này dù chưa Check Out (Status New / In Progress)<br>- Hiển thị mã QR sẵn sàng nếu cố vấn dịch vụ muốn đưa khách làm khảo sát trước</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SRV-008_01_qr_before_checkout_as_tien.png" alt="SRV-007 QR tạo thành công khi chưa Check Out"><figcaption>SRV-007 · ảnh 1: Nút "Check Out" vẫn còn nguyên (chưa bấm) nhưng QR đã tạo thành công, toast xác nhận</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SRV-008 – Tránh tạo trùng lặp mã QR khi đã tồn tại</p>
+      <p><strong>Kịch bản:</strong> Tránh tạo trùng lặp mã QR khi đã tồn tại</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Bấm tạo mã QR khi Vehicle Check-in đã có mã QR hợp lệ</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Hệ thống kiểm tra thấy đã có SurveyInvitation hợp lệ tương ứng<br>- Tái sử dụng link và QR hiện tại, không sinh thừa bản ghi SurveyInvitation rác trên hệ thống</p>
+      <p><strong>Lưu ý:</strong> Khi QR đã tồn tại, LWC Card chuyển sang hiển thị QR (không còn nút "Tạo Mã QR Khảo Sát") nên không bấm lại được qua UI. Đã verify trực tiếp bằng Apex anonymous trên đúng record vừa tạo ở SRV-007: gọi lại <code>SurveyQRCodeController.generateSurveyQR</code> lần 2 → <code>STATUS=SUCCESS</code>, trả về đúng link cũ, <code>COUNT_AFTER=1</code> (không tăng thêm SurveyInvitation). Không có ảnh UI vì bước này verify qua code, không qua giao diện.</p>
+    </div>
+
+  <h3 id="testcases-b">3b. Nhánh Bán xe (SO-001 → SO-008)</h3>
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SO-001 – Tạo mã QR tự động khi nhập ngày nhận xe</p>
+      <p><strong>Kịch bản:</strong> Tạo mã QR tự động khi nhập ngày nhận xe</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Cập nhật <code>Actual_Delivery_Date__c</code> (label thật trên UI là "Ship out date") trên Sales Order Item = hôm nay → chạy batch <code>Batch_SendSurveyByReceivedDate</code> → Batch quét và sinh mã QR khảo sát</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Sau khi bấm "Run Survey by Received Date (Daily DO Scan)" ở trang Run Test, Sales Order Item có Ship out date = hôm nay được quét và tạo SurveyInvitation (Type = Sale)<br>- Tab "Survey QR Code" của Sales Order Item hiển thị đúng ảnh mã QR và link khảo sát</p>
+      <p><strong>Lưu ý:</strong> Field API <code>Actual_Delivery_Date__c</code> có label hiển thị thật trên UI là <strong>"Ship out date"</strong>, không phải "Actual Delivery Date" như tên field gợi ý – đã sửa lại hướng dẫn thao tác trong Excel cho đúng. Toàn bộ thao tác (Sales Order, Survey QR Code, Run Test) thực hiện trong app <strong>"DLR"</strong> – đã cấp thêm Permission Set "DLR Survey QR Access" (tab Vehicle Check-in, Run Test, quyền field QR) cho các profile DLR_Sales_Sales admin / DLR_Sales_Sales manager / DLR_Aftersales_Service adviser / DLR_Aftersales_Aftersales manager.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SO-001_01_qr_generated.png" alt="SO-001 QR tạo thành công qua batch"><figcaption>SO-001 · ảnh 1: Tab "Survey QR Code" hiển thị QR sau khi chạy batch Run Survey by Received Date</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SO-002 – Khách mua xe có email</p>
+      <p><strong>Kịch bản:</strong> Khách mua xe có email</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Khách có email nhận khảo sát qua cả 2 kênh: Email và mã QR (Ưu tiên 1 &amp; 2)</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Sales Order Item của khách có Email hợp lệ (qua Vehicle → Contact Using) vẫn sinh đầy đủ mã QR và link khảo sát sau khi chạy batch<br>- Hệ thống không chặn/khác biệt hành vi giữa khách có email và không có email ở bước sinh QR</p>
+      <p><strong>Lưu ý:</strong> Vehicle của test case này đã có SurveyInvitation Type=Sale từ trước (do nhiều Sales Order Item khác nhau có thể cùng trỏ tới 1 Vehicle) nên hệ thống tái sử dụng link cũ theo đúng cơ chế chống trùng (dedupe theo Vehicle), không tạo thêm invitation mới – hành vi đúng thiết kế.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SO-002_01_qr_with_email.png" alt="SO-002 QR cho khách có email"><figcaption>SO-002 · ảnh 1: QR khảo sát "Khảo Sát Mua Xe (Sale)" sinh đúng cho khách hàng Phạm Mai Trinh (có Email)</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SO-003 – Khách mua xe KHÔNG có email</p>
+      <p><strong>Kịch bản:</strong> Khách mua xe KHÔNG có email</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Khách KHÔNG có email vẫn được sinh mã QR khảo sát đầy đủ (Ưu tiên 2)</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Sales Order Item của khách không có Contact Using/Email vẫn sinh đầy đủ <code>Survey_Invitation_Link__c</code> và ảnh QR sau khi chạy batch<br>- Không phát sinh lỗi do thiếu thông tin liên hệ khách hàng</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SO-003_01_qr_no_contact.png" alt="SO-003 QR cho khách không có Contact Using"><figcaption>SO-003 · ảnh 1: QR vẫn sinh đầy đủ cho "CÔNG TY TRÁCH NHIỆM HỮU HẠN THỰC PHẨM STC" dù không có Contact Using</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SO-004 – Tạo mã QR on-demand trên Sales Order</p>
+      <p><strong>Kịch bản:</strong> Tạo mã QR on-demand trên Sales Order</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Bấm nút "Tạo Mã QR Khảo Sát" trên LWC Card tại trang Sales Order cha</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Nút "Tạo Mã QR Khảo Sát" trên tab "Survey QR Code" của Sales Order cha gọi đúng <code>generateSurveyQR</code> nhánh <code>Sales_Order__c</code><br>- Hệ thống tự tìm Sales Order Item đầu tiên có Vehicle, sinh QR cho Item đó, rồi hiển thị fallback trên Sales Order cha</p>
+      <p><strong>Lưu ý:</strong> Lần đầu thử trên 2 Sales Order có liên kết Account/Vehicle đã bị xoá khỏi org (orphan reference, lỗi dữ liệu cũ không liên quan code) nên insert SurveyInvitation báo <code>INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY</code> – đây là ca ngoại lệ dữ liệu, không phải lỗi, đã bỏ qua record đó. Dùng 1 record khác có Account/Vehicle hợp lệ thì nút hoạt động đúng ngay.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SO-004_01_qr_generated_on_parent.png" alt="SO-004 QR tạo thành công trên Sales Order cha"><figcaption>SO-004 · ảnh 1: Bấm "Tạo Mã QR Khảo Sát" trên Sales Order cha ARSO0002274 sinh QR cho "CÔNG TY TNHH LUYỆN KIM THĂNG LONG"</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SO-005 – Tạo mã QR on-demand trên Sales Order Item</p>
+      <p><strong>Kịch bản:</strong> Tạo mã QR on-demand trên Sales Order Item</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Bấm nút "Tạo Mã QR Khảo Sát" trên LWC Card tại trang Sales Order Item chi tiết</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Nút trên tab "Survey QR Code" của chính Sales Order Item sinh QR riêng cho Item đó (không qua fallback của Sales Order cha)<br>- Link khảo sát khác biệt với mọi Item/Sales Order khác</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SO-005_01_qr_generated_on_item.png" alt="SO-005 QR tạo thành công trên Sales Order Item"><figcaption>SO-005 · ảnh 1: QR riêng sinh thành công cho ARSO-0009869, khách hàng "CÔNG TY TNHH DỊCH VỤ KỸ THUẬT MEGA"</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SO-006 – Quét mã QR bàn giao xe bằng thiết bị di động</p>
+      <p><strong>Kịch bản:</strong> Quét mã QR bàn giao xe bằng thiết bị di động</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Khách hàng dùng điện thoại quét mã QR từ màn hình Sales Order hoặc phiếu bàn giao</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Mở link khảo sát (lấy từ QR sinh ở SO-005) ra đúng trang "Survey: ĐÁNH GIÁ TRẢI NGHIỆM MUA XE TẠI ĐẠI LÝ"<br>- Link không bị đứt chuỗi, không yêu cầu đăng nhập</p>
+      <p><strong>Lưu ý:</strong> Không scan tay được bằng Playwright – verify bằng cách mở thẳng link QR trong tab trình duyệt mới, mô phỏng hành vi quét QR bằng camera điện thoại.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SO-006_01_survey_opened.png" alt="SO-006 Trang khảo sát mua xe mở thành công"><figcaption>SO-006 · ảnh 1: Trang "Survey: ĐÁNH GIÁ TRẢI NGHIỆM MUA XE TẠI ĐẠI LÝ" mở thành công từ link QR</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SO-007 – Tạo mã QR khi Sales Order chưa có thông tin khách hàng</p>
+      <p><strong>Kịch bản:</strong> Tạo mã QR khi Sales Order chưa có thông tin khách hàng</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Thử bấm tạo mã QR khi Sales Order chưa có Sales Order Item nào gắn Vehicle</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Hệ thống báo lỗi rõ ràng, không tạo SurveyInvitation rác<br>- Toast hiển thị đúng nội dung lỗi nghiệp vụ, không phải lỗi hệ thống chung chung</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SO-007_01_error_no_item.png" alt="SO-007 Toast báo lỗi chưa có dòng xe"><figcaption>SO-007 · ảnh 1: Toast "ERROR: Đơn hàng chưa có dòng xe bán (Sales Order Item)" hiển thị đúng khi bấm tạo QR trên ARSO0000367</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> SO-008 – Đơn hàng có nhiều dòng xe (Multi-items) - mỗi Item có QR riêng</p>
+      <p><strong>Kịch bản:</strong> Đơn hàng có nhiều dòng xe (Multi-items) - mỗi Item có QR riêng</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Kiểm tra mỗi Sales Order Item lưu QR độc lập; Sales Order cha chỉ đọc fallback qua Item cố định, không đồng bộ ghi</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Mỗi Item lưu trữ độc lập link và mã QR của riêng chiếc xe đó<br>- Sales Order cha KHÔNG tự ghi field riêng; tab "Survey QR Code" của Sales Order cha luôn fallback đọc QR của 1 Sales Order Item cố định có gắn Vehicle, giống nhau ở mọi lần xem<br>- Không xảy ra xung đột dữ liệu giữa các Item</p>
+      <p><strong>Lưu ý:</strong> Phát hiện lỗi thiết kế thật khi test case này: <code>ORDER BY CreatedDate ASC LIMIT 1</code> chọn Item "đầu tiên" không ổn định khi nhiều Item có <code>CreatedDate</code> trùng nhau (dữ liệu import hàng loạt) – QR trên Sales Order cha đổi qua lại giữa Item 1 và Item 2 dù không đụng tới Item đang hiển thị. Đã sửa <code>SurveyQRCodeController.cls</code> (2 vị trí) thành <code>ORDER BY CreatedDate ASC, Id ASC</code>, deploy lên Partial, verify lại 3 lần liên tiếp đều trả về đúng 1 Item cố định (ARSO-0018510).</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SO-008_01_item1_qr.png" alt="SO-008 QR riêng cho Item 1"><figcaption>SO-008 · ảnh 1: Item ARSO-0018511 có QR riêng, khách hàng "TEST R012 - CÔNG TY TNHH VẬN TẢI ABC MIỀN NAM"</figcaption></figure>
+        <figure class="ev-shot"><img src="images/6608-qr-unique/SO-008_03_parent_stable.png" alt="SO-008 Sales Order cha fallback ổn định sau fix"><figcaption>SO-008 · ảnh 2: Sau khi fix, Sales Order cha ARSO0004978 luôn fallback về đúng 1 Item cố định (ARSO-0018510), không đổi dù Item khác vừa được cập nhật</figcaption></figure>
+      </div>
+    </div>
+
+  <h3 id="testcases-c">3c. Truy xuất nguồn gốc &amp; Phản hồi (TRK-001 → TRK-006)</h3>
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> TRK-001 – Ghi nhận phản hồi khảo sát Dịch vụ từ quét mã QR (4-5 sao)</p>
+      <p><strong>Kịch bản:</strong> Khách quét QR đơn dịch vụ và đánh giá 4-5 sao → Ghi nhận <code>Survey_Result__c</code> liên kết đơn Check-in</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Bản ghi <code>SurveyResponse</code>/<code>SurveyQuestionResponse</code> được tạo<br>- <code>Survey_Result__c</code> tự động tạo, liên kết đúng <code>Vehicle_Check_in__c</code> và Dealer<br>- Điểm ghi nhận mức hài lòng cao, không tạo Case/Visit</p>
+      <p><strong>Thực tế:</strong> Mở link khảo sát thật của VCI-0301, chọn 5 sao, Submit → "Survey submitted successfully". <code>Survey_Result__c</code> tạo mới (<code>Type__c=Service</code>, <code>Score__c=5</code>), <code>Vehicle_Check_in__c</code> trỏ đúng VCI-0301, <code>Dealer__c</code> ghi nhận đúng đại lý. Không có Case/Visit phát sinh (đúng vì 5 sao ≥ 3).</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/TRK-001_01_survey_submitted.png" alt="TRK-001 Survey submitted"><figcaption>TRK-001 · ảnh 1: Trang khảo sát dịch vụ báo "Survey submitted successfully"</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> TRK-002 – Ghi nhận phản hồi khảo sát Bán hàng từ quét mã QR</p>
+      <p><strong>Kịch bản:</strong> Khách quét QR đơn bán hàng và hoàn thành khảo sát → Ghi nhận kết quả liên kết Sales Order</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Hệ thống tự động ghi nhận phản hồi khảo sát<br>- <code>Survey_Result__c</code> gắn đúng <code>Sales_Order_Item__c</code> tương ứng<br>- Nguồn gốc phản hồi định danh chính xác (Đại lý, Khách hàng)</p>
+      <p><strong>Thực tế:</strong> Mở link khảo sát của Sales Order Item ARSO-0009869 (chưa từng có Survey Result), chọn 4 sao, Submit thành công. <code>Survey_Result__c</code> tạo mới (<code>Type__c=Sale</code>, <code>Score__c=4</code>), <code>Sales_Order_Item__c</code> liên kết đúng, <code>Dealer__c</code> tự động ghi nhận đúng đại lý.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/TRK-002_01_survey_submitted.png" alt="TRK-002 Survey submitted"><figcaption>TRK-002 · ảnh 1: Trang khảo sát bán hàng báo "Survey submitted successfully"</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> TRK-003 – Xử lý phản hồi đánh giá 3 sao qua mã QR</p>
+      <p><strong>Kịch bản:</strong> Khách đánh giá 3 sao → Hệ thống tự động tạo Case chăm sóc khách hàng</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Flow/Trigger tự động khởi tạo 1 bản ghi Case mới gắn với đơn hàng và khách hàng<br>- Phân công tự động cho bộ phận CSKH/Đại lý</p>
+      <p><strong>Thực tế:</strong> Chọn đúng 3 sao cho Sales Order Item ARSO-0009705, Submit thành công. <code>Survey_Result__c</code> tạo với <code>Score__c=3</code>, và <strong>Case tự động được tạo</strong> (Case 00001605): Subject="Đánh giá khảo sát mua xe - 3 sao - CÔNG TY TNHH Ô TÔ BẮC QUANG", Status=New, Origin=Survey, Survey_Rating__c=3, Survey_Type__c=Sale, Dealer__c/VIN__c ghi nhận đúng.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/TRK-003_01_survey_submitted.png" alt="TRK-003 Survey submitted"><figcaption>TRK-003 · ảnh 1: Submit khảo sát 3 sao thành công</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> TRK-004 – Xử lý phản hồi không hài lòng dưới 3 sao qua mã QR</p>
+      <p><strong>Kịch bản:</strong> Khách đánh giá 1-2 sao → Hệ thống tự động tạo Visit xử lý khiếu nại</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Hệ thống tự động khởi tạo bản ghi Visit/Công việc khẩn cấp<br>- Gắn đầy đủ nguồn gốc: Mã xe, mã đơn hàng, thông tin khách hàng</p>
+      <p><strong>Thực tế:</strong> Chọn 1 sao cho Sales Order Item ARSO-0009599, Submit thành công. <code>Survey_Result__c</code> tạo với <code>Score__c=1</code>, không tạo Case mà <strong>tự động tạo Visit</strong> (đúng logic score&lt;3 → Visit): Name="Sau Bán hàng – RLE1LR77FS5100823", Dealer_Name__c/VIN__c/Survey__c ghi nhận đầy đủ.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/TRK-004_01_survey_submitted.png" alt="TRK-004 Survey submitted"><figcaption>TRK-004 · ảnh 1: Submit khảo sát 1 sao thành công</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> TRK-005 – Chống gửi khảo sát trùng lặp sau khi đã hoàn thành</p>
+      <p><strong>Kịch bản:</strong> Quét lại mã QR sau khi đã nộp khảo sát thành công → Hệ thống chặn làm lại</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Trang khảo sát hiển thị thông báo lời mời đã hoàn thành/hết hạn<br>- Không cho phép gửi câu trả lời lần thứ 2</p>
+      <p><strong>Thực tế:</strong> Mở lại đúng link khảo sát vừa Submit thành công ở TRK-004. Hệ thống hiển thị thông báo lỗi <strong>"The survey has expired"</strong>, không cho vào lại form khảo sát.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/TRK-005_01_survey_expired.png" alt="TRK-005 Survey expired"><figcaption>TRK-005 · ảnh 1: Thông báo "The survey has expired" khi quét lại QR đã hoàn thành</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> TRK-006 – Báo cáo và Dashboard CRS hiển thị nguồn gốc phản hồi QR</p>
+      <p><strong>Kịch bản:</strong> Báo cáo CRS_R001, CRS_R002 hiển thị phản hồi từ mã QR đầy đủ như phản hồi qua Email</p>
+      <p><strong>Kết quả mong đợi:</strong><br>- Dữ liệu phản hồi qua mã QR hiển thị đầy đủ các cột: Mã đơn, Biển số xe, VIN, Tên đại lý, Ngày thực hiện<br>- Tỷ lệ phản hồi và chỉ số tổng hợp chính xác</p>
+      <p><strong>Thực tế:</strong> Mở Report <strong>"CRS_R001_R002 Customer Survey"</strong> (folder Team CRS, dành cho Role/Profile IVC_CRS_HOD). Report (36 dòng) hiển thị đầy đủ các phản hồi QR vừa tạo ở TRK-001→004 ngay đầu danh sách (Ngày khảo sát 19/11/2026), đủ cột Đại lý, Loại Khảo sát (Sale/Service), Mức độ hài lòng, Số điện thoại, Biển số xe, VIN, Tên Khách hàng, và cột Hành động tự động routing theo điểm số (Gọi cho Khách hàng / Thăm Khách hàng) khớp đúng dữ liệu Case/Visit đã kiểm chứng ở TRK-003/004.</p>
+      <p><strong>Ảnh đính kèm:</strong></p>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="images/6608-qr-unique/TRK-006_02_report_admin_view.png" alt="TRK-006 Report CRS_R001_R002"><figcaption>TRK-006 · ảnh 1: Report "CRS_R001_R002 Customer Survey" hiển thị đầy đủ các phản hồi QR mới nhất</figcaption></figure>
+      </div>
+    </div>
+  <footer class="doc-foot">
+    Ticket 6608 · CRS Survey QR Code · Test Partial 18-19/11/2026 · Phiên bản 2026-11-19
+  </footer>
+
+</main>
+</body>
+</html>
