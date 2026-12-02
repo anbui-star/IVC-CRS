@@ -76,7 +76,6 @@
   table.grid thead th { background: var(--head-bg); color: #fff; font-weight: 600; }
   table.grid tbody tr:nth-child(even) td { background: var(--zebra); }
   table.grid td.c, table.grid th.c { text-align: center; }
-  table.grid td.r, table.grid th.r { text-align: right; }
   table.grid tr { break-inside: avoid; }
   table.grid thead { display: table-header-group; }
   table.grid tbody tr.phase td { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
@@ -87,10 +86,6 @@
   .callout.note { background: var(--note-bg); border-color: var(--note-bar); }
   .callout.warn { background: var(--warn-bg); border-color: var(--warn-bar); }
   .callout.ok   { background: var(--ok-bg);   border-color: var(--ok-bar); }
-  .callout.bad  { background: var(--bad-bg);  border-color: var(--bad-bar); }
-
-  .tag { display: inline-block; padding: 0 6pt; border-radius: 3px; background: var(--brand); color: #fff; font-size: 9.5pt; font-weight: 700; }
-  .tag.alt { background: #7a4b00; }
 
   figure.path-fig { margin: 8pt 0 12pt; padding: 10pt; border: 1px solid var(--line); border-radius: 3px; break-inside: avoid; }
   figure.path-fig svg { display: block; width: 100%; height: auto; font-family: Calibri, "Segoe UI", Arial, sans-serif; }
@@ -102,32 +97,82 @@
   .p-red { fill: #c0392b; font-weight: 600; }
   .p-leg { font-size: 10px; fill: #333; }
 
-  .new { color: #c0392b; font-weight: 600; font-size: 9pt; white-space: nowrap; }
   .ok-txt { color: #27ae60; font-weight: 600; font-size: 9pt; white-space: nowrap; }
   .src { display: inline-block; padding: 0 4pt; border-radius: 3px; font-size: 8.5pt; font-weight: 600; white-space: nowrap; }
-  .s-conv { background: #e6eefb; color: #1f4e79; }
-  .s-pol { background: #f1f1f1; color: #666; }
-  .s-dx { background: #fff1dc; color: #8a5300; }
   .s-sync { background: #fde8e8; color: #a12020; }
-  .sync-box { margin: 3pt 0 0; padding: 4pt 8pt; border-left: 3px solid #c0392b; background: #fdf3f3; font-size: 9pt; }
-  .to { margin: 4pt 0 1pt; font-weight: 700; color: var(--brand); }
-  .to:first-of-type { margin-top: 0; }
-  ul.cond-list { margin: 0 0 4pt; padding-left: 14pt; }
-  ul.cond-list > li { margin: 1pt 0; }
-  ul.cond-list ul { margin: 1pt 0 0; padding-left: 14pt; list-style: circle; }
   table.grid.path-tb td { font-size: 9.5pt; }
   table.grid.path-tb tbody tr td { background: #fff; }
-  table.grid.path-tb tr.st-a > td:nth-child(2) code { white-space: nowrap; word-break: normal; }
   table.grid.path-tb tr.st-a > td { border-top: 2px solid var(--brand); }
   table.grid.path-tb tr.st-b > td { background: var(--zebra); }
   table.grid.path-tb tr.st-a, table.grid.path-tb tr.st-b { break-inside: auto; }
-  .sub { display: block; margin-bottom: 2pt; font-size: 8.5pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--brand); }
-  .role { display: inline-block; padding: 0 6pt; border-radius: 3px; color: #fff; font-size: 9.5pt; font-weight: 700; white-space: nowrap; }
-  .r-dlr { background: #2e7d32; }
-  .r-ivc { background: #1f4e79; }
-  .r-sys { background: #8e44ad; }
-  .r-acc { background: #b45309; }
-  .r-end { background: #6b7280; }
+
+  .code-add { margin-top: 4pt; padding: 3pt 6pt; background: #fdeeee; border-left: 3px solid #eb5757; font-size: 9pt; }
+  .code-add ul { margin: 2pt 0 0; padding-left: 14pt; }
+  .code-add.none { background: #edf8f1; border-left-color: #27ae60; }
+
+  /* ---- Mock-up giao diện (phong cách Lightning) ---- */
+  .mk { margin: 8pt 0 4pt; border: 1px solid #c9d1db; border-radius: 6px; background: #f3f3f3; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.5pt; line-height: 1.35; color: #181818; overflow: hidden; break-inside: avoid; }
+  .mk-top { display: flex; justify-content: space-between; align-items: center; padding: 4px 10px; background: #032d60; color: #fff; font-size: 8pt; }
+  .mk-body { padding: 8px; }
+  .mk-card { margin-bottom: 8px; background: #fff; border: 1px solid #dddbda; border-radius: 4px; }
+  .mk-card:last-child { margin-bottom: 0; }
+  .mk-card-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #dddbda; font-weight: 700; font-size: 9pt; }
+  .mk-card-h small { font-weight: 400; color: #706e6b; font-size: 8pt; }
+  .mk-obj { display: block; font-weight: 400; color: #706e6b; font-size: 7.5pt; }
+  .mk-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+  .mk-btn { display: inline-block; padding: 2px 9px; border: 1px solid #c9c9c9; border-radius: 4px; background: #fff; color: #0176d3; font-size: 8pt; font-weight: 600; white-space: nowrap; }
+  .mk-btn.brand { background: #0176d3; border-color: #0176d3; color: #fff; }
+  .mk-btn.off { background: #f3f3f3; color: #a8a8a8; border-color: #e5e5e5; text-decoration: line-through; }
+  .mk-path { display: flex; gap: 3px; padding: 8px 10px; }
+  .mk-path span { flex: 1; padding: 4px 0 4px 6px; background: #ecebea; color: #3e3e3c; font-size: 8pt; font-weight: 600; text-align: center; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%); }
+  .mk-path span:first-child { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%); }
+  .mk-path span.done { background: #3ba755; color: #fff; }
+  .mk-path span.cur { background: #014486; color: #fff; }
+  .mk-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 18px; padding: 8px 10px; }
+  .mk-fields div { padding-bottom: 3px; border-bottom: 1px solid #f0f0f0; }
+  .mk-fields label { display: block; color: #706e6b; font-size: 7.5pt; }
+  .mk-tbl { width: 100%; border-collapse: collapse; font-size: 8pt; }
+  .mk-tbl th { padding: 4px 6px; background: #fafaf9; border-bottom: 1px solid #dddbda; color: #444; font-weight: 600; text-align: left; white-space: nowrap; }
+  .mk-tbl td { padding: 4px 6px; border-bottom: 1px solid #eee; vertical-align: middle; }
+  .mk-tbl td.c, .mk-tbl th.c { text-align: center; }
+  .mk-tbl td.r, .mk-tbl th.r { text-align: right; }
+  .mk-tbl tr.sel td { background: #eef4ff; }
+  .mk-new { outline: 2px dashed #f2994a; outline-offset: -2px; }
+  .mk-fields div.mk-new { padding: 2px 6px; }
+  .mk-n { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin: 0 2px; border-radius: 50%; background: #c0392b; color: #fff; font-size: 7.5pt; font-weight: 700; vertical-align: middle; font-style: normal; }
+  .mk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #0176d3; }
+  .mk-muted { color: #706e6b; }
+  .mk-err { color: #ba0517; font-weight: 600; }
+  .mk-pill { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 7.5pt; font-weight: 700; }
+  .mk-pill.yes { background: #e3f3e6; color: #2e844a; }
+  .mk-pill.no { background: #fde8e8; color: #a12020; }
+  .mk-pill.lock { background: #ecebea; color: #706e6b; }
+  .mk-pill.st { background: #e5effa; color: #014486; }
+  .mk-seg { display: inline-flex; border: 1px solid #c9c9c9; border-radius: 4px; overflow: hidden; font-size: 7.5pt; font-weight: 700; }
+  .mk-seg b { padding: 1px 8px; background: #fff; color: #706e6b; }
+  .mk-seg b.on { background: #0176d3; color: #fff; }
+  .mk-input { display: block; padding: 3px 8px; border: 1px solid #c9c9c9; border-radius: 4px; background: #fff; color: #706e6b; }
+  .mk-drop { margin-top: 2px; border: 1px solid #dddbda; border-radius: 4px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+  .mk-drop div { padding: 3px 8px; border-bottom: 1px solid #f3f3f3; }
+  .mk-drop div:last-child { border-bottom: 0; }
+  .mk-drop b { display: inline-block; min-width: 44px; }
+  .mk-split { display: grid; grid-template-columns: 36% 1fr; gap: 8px; }
+  .mk-list div { padding: 5px 10px; border-bottom: 1px solid #eee; }
+  .mk-list div.sel { background: #eef4ff; border-left: 3px solid #0176d3; padding-left: 7px; }
+  .mk-list small { display: block; color: #706e6b; }
+  .mk-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-top: 1px solid #dddbda; background: #fafaf9; }
+  .mk-banner { margin: 0 10px 8px; padding: 5px 8px; border-left: 3px solid #f2994a; background: #fff6e5; border-radius: 3px; }
+  .mk-notes { margin: 4pt 0 12pt; padding-left: 0; list-style: none; font-size: 9.5pt; }
+  .mk-notes li { margin: 2pt 0; }
+  @media (max-width: 720px) { .mk-split { grid-template-columns: 1fr; } .mk { overflow-x: auto; } }
+
+  .tag { display: inline-block; margin: 1pt 2pt 1pt 0; padding: 0 5pt; border-radius: 3px; font-size: 8.5pt; font-weight: 600; white-space: nowrap; }
+  .t-code { background: #fde8e8; color: #a12020; }
+  .t-cfg  { background: #e8eff7; color: #1f4e79; }
+  .t-data { background: #fff1d6; color: #8a5300; }
+  .t-ask  { background: #efe6fb; color: #5b2a9e; }
+  .t-none { background: #edf8f1; color: #1e7b45; }
+  .t-add  { background: #f2994a; color: #fff; }
 
   footer.doc-foot { margin-top: 26pt; padding-top: 6pt; border-top: 1px solid var(--line); font-size: 9pt; color: var(--muted); text-align: center; }
 
@@ -151,946 +196,996 @@
 <main class="page">
 
   <h1 class="doc-title">Tích hợp đặt hàng thăm khách (Visit Plan) ghi nhận chi phí</h1>
-  <p class="doc-sub">Đối chiếu toàn diện Luồng cũ hiện tại trong hệ thống DMS &amp; Luồng mới dự định thiết kế theo thảo luận Ticket #6574</p>
+  <p class="doc-sub">Luồng nghiệp vụ đã thống nhất trong cuộc họp – Ticket #6574</p>
 
   <table class="meta">
     <tr><th>Ticket DevOps</th><td><a href="https://isuzu-it.visualstudio.com/DMS/_workitems/edit/6574">Issue 6574 – [CRS] Tích hợp đặt hàng thăm khách (Visit plan) ghi nhận chi phí</a></td></tr>
-    <tr><th>Các bên tham gia</th><td>IVC (Đào Thị Xuân Hiếu, Phạm Mai Trinh – ACC, Nguyễn Văn Khôi – CRS, Sam Nguyen, Lâm Thị Hòa) &amp; Omn1 (Như Lê, An Bùi)</td></tr>
-    <tr><th>Phạm vi khảo sát</th><td>Quét thực tế mã nguồn DMS (Objects, Triggers, Apex Handlers, LWC, Approval Processes, D365FO Hooks), đối chiếu dữ liệu thực tế trên org Partial (<code>01/12/2026</code>) và chuỗi thảo luận Ticket #6574 (26/10 → 19/11)</td></tr>
+    <tr><th>Phạm vi tài liệu</th><td>Luồng chính thức đã chốt trong cuộc họp: <code>Visit Plan → Chọn khách thăm (AccountNumber) → POSM (Xuất hóa đơn Yes/No) → Duyệt POSM → SO (RT: POSM) → Manual DO (RT: DLR part, Type: POSM) → Pick/Pack → GI (không auto-complete) → Complete GI → ERP</code></td></tr>
+    <tr><th>Ngày cập nhật</th><td>01/12/2026</td></tr>
   </table>
 
   <nav class="toc" aria-label="Mục lục">
     <h2>Mục lục</h2>
     <ol>
-      <li><a href="#old-flow">Luồng cũ hiện tại (Đã có trong hệ thống DMS &amp; Nghiệp vụ trước đây)</a>
+      <li><a href="#s1">Toàn bộ luồng đã chốt (Tóm tắt theo App &amp; Profile)</a>
         <ol type="a">
-          <li><a href="#old-manual">Quy trình nghiệp vụ thủ công trước khi lên DMS</a></li>
-          <li><a href="#old-dms-path">Sơ đồ luồng đã được code sẵn trong hệ thống DMS hiện tại</a></li>
-          <li><a href="#old-dms-detail">Chi tiết từng bước luồng hiện tại (Góc nhìn nghiệp vụ)</a></li>
-          <li><a href="#old-partial-check">Thực tế trên org Partial (01/12/2026): Visit Plan, Visit, Validation &amp; Số liệu</a></li>
+          <li><a href="#s1-pre">Sơ đồ luồng từng bước (App &amp; Profile)</a></li>
+          <li><a href="#s1-svg">Path trạng thái của từng object (Visit Plan → Visit → POSM → SO → DO → GI)</a></li>
         </ol>
       </li>
-      <li><a href="#new-flow">Luồng mới dự định thiết kế (Theo thảo luận Ticket #6574)</a>
-        <ol type="a">
-          <li><a href="#new-opt1">Phương án A: Luồng CRS đã thống nhất ngày 28/10 (Xuất kho trước khi đi thăm)</a></li>
-          <li><a href="#new-opt2">Phương án B: Đề xuất thống nhất theo luồng FLS (06/11 – 19/11: Tạm ứng trước, hoàn thành thăm mới trừ kho ERP)</a></li>
-          <li><a href="#compare">Bảng so sánh trực diện: Code DMS hiện tại vs. Phương án CRS (28/10) vs. Phương án FLS</a></li>
-          <li><a href="#webhooks">Chi tiết các bước đồng bộ DMS ↔ ERP &amp; Trạng thái Webhook trong Codebase</a></li>
-          <li><a href="#todo-code">Các hạng mục kỹ thuật cần bổ sung / chỉnh sửa khi triển khai</a></li>
+      <li><a href="#s2">Chi tiết từng bước từ đầu đến cuối</a></li>
+      <li><a href="#s3">Các hạng mục kỹ thuật cần triển khai trên DMS</a></li>
+      <li><a href="#s4">Các câu hỏi cần chốt &amp; Đề xuất trả lời</a></li>
+      <li><a href="#s5">Phân tích GAP (Luồng mới so với hệ thống hiện tại)</a></li>
+      <li><a href="#s6">Mock-up giao diện</a>
+        <ol>
+          <li><a href="#s6-1">Visit Plan – chọn khách thăm (Bước 2)</a></li>
+          <li><a href="#s6-2">POSM – thêm quà theo khách (Bước 3)</a></li>
+          <li><a href="#s6-3">POSM đã duyệt – danh sách SO được sinh (Bước 4–5)</a></li>
+          <li><a href="#s6-4">Sales Order POSM (Bước 5–6)</a></li>
+          <li><a href="#s6-5">Delivery Order &amp; phiếu GI (Bước 6–7)</a></li>
         </ol>
       </li>
     </ol>
   </nav>
 
   <!-- ========================================================================= -->
-  <!-- 1. LUỒNG CŨ HIỆN TẠI                                                      -->
+  <!-- 1. TOÀN BỘ LUỒNG ĐÃ CHỐT                                                  -->
   <!-- ========================================================================= -->
-  <h2 id="old-flow">1. Luồng cũ hiện tại (Đã có trong hệ thống DMS &amp; Nghiệp vụ trước đây)</h2>
+  <h2 id="s1">1. Toàn bộ luồng đã chốt (Tóm tắt theo App &amp; Profile)</h2>
 
   <div class="callout note">
-    <span class="label">Nhận định từ kết quả quét Codebase</span>
-    Nhận định của BA là <strong>ĐÚNG về mặt khung luồng hệ thống</strong>: Trong codebase DMS hiện tại <strong>đã xây dựng sẵn luồng đặt hàng quà tặng / POSM từ Visit Plan → duyệt tạo Delivery Order (DO) → xuất kho Goods Issue → tự động đẩy Hook tạo Sales Order &amp; Post Packing Slip sang ERP</strong>. Tuy nhiên, hệ thống hiện dùng trực tiếp object <code>POSM__c</code> sinh ra <code>Delivery_Order__c</code> (bỏ qua <code>Sales_Order__c</code> trên DMS) và đang thiếu một số mapping tài chính quan trọng (như mã khách lẻ đại diện <code>C0055</code>, <code>DefaultDimension</code> theo phòng ban/CV/LCV).
+    <span class="label">Quy tắc cốt lõi của luồng đã chốt</span>
+    <ul>
+      <li><strong>Khách hàng thăm:</strong> Khi chọn khách thăm trên Visit Plan / Visit, hệ thống phải <strong>hiển thị <code>AccountNumber</code></strong> của khách hàng để dễ nhận diện.</li>
+      <li><strong>Phân nhánh xuất hóa đơn tại POSM:</strong> Trên dòng chọn quà cho từng khách của <code>POSM__c</code> có field <strong>Xuất hóa đơn</strong> (mặc định là <strong><code>Yes</code></strong>). Khi POSM được duyệt, hệ thống sinh <strong>SO riêng cho từng khách</strong> (Record Type = <code>POSM</code>) trên DMS:
+        <ul>
+          <li>Nếu chọn <strong><code>Yes</code></strong> → SO sinh ra gán <strong><code>Account__c</code> giống khách hàng trên Visit</strong>.</li>
+          <li>Nếu chọn <strong><code>No</code></strong> → SO sinh ra gán <strong><code>Account__c = C0055</code></strong> (Account khách lẻ đại diện).</li>
+        </ul>
+      </li>
+      <li><strong>Tạo DO thủ công &amp; kiểm soát GI:</strong> Từ mỗi SO, user tạo <strong>manual DO</strong> (Record Type = <code>DLR part</code>, Type = <code>POSM</code>), owner/nhân viên tự <strong>Picking &amp; Packing</strong>. Khi tạo <strong>GI</strong> thì <strong>KHÔNG tự động Complete GI</strong>; chỉ sau khi <strong>Complete GI</strong> mới kích hoạt đồng bộ lên ERP.</li>
+    </ul>
   </div>
 
-  <h3 id="old-manual">1a. Quy trình nghiệp vụ thủ công trước khi lên DMS</h3>
-  <p>Theo tóm tắt của chị <strong>Đào Thị Xuân Hiếu</strong> (comment ngày 28/10), trước khi đưa lên luồng tích hợp DMS – ERP, quy trình xuất quà tặng đi thăm khách hàng cuối diễn ra thủ công như sau:</p>
-  <ul>
-    <li><strong>Bước 1 (Xuất kho Movement):</strong> Các bộ phận đi thăm khách gửi thông tin phụ tùng / quà tặng (Part / POSM) cho bộ phận <strong>AFS</strong> để thực hiện xuất <em>Movement</em> trừ kho.</li>
-    <li><strong>Bước 2 (Xuất hóa đơn Free Text Invoice):</strong> Kế toán (<strong>ACC – chị Trinh</strong>) lập <em>Free Text Invoice</em> trực tiếp trên ERP để xuất hóa đơn cho <strong>1 Account khách lẻ đại diện</strong> cho các khách hàng lẻ ở ERP.</li>
-  </ul>
+  <h3 id="s1-pre">1a. Sơ đồ luồng từng bước (App &amp; Profile)</h3>
 
-  <h3 id="old-dms-path">1b. Sơ đồ luồng đã được code sẵn trong hệ thống DMS hiện tại</h3>
-  <p>Luồng có <strong>4 nhóm người dùng chính</strong> (<code>IVC_SAL_CRS_CRS_Staff</code>, <code>IVC_SAL_CRS_HOD</code>, <code>IVC_AFS_PBO_IAC_HOS</code>, <code>IVC_SAL_MPR_MPR_Staff_Public relations</code>) cùng <strong>Kho</strong>, <strong>Hệ thống DMS–ERP</strong> và <strong>Kế toán (ACC)</strong>. App &amp; Profile của từng bước ghi ngay dưới bước đó (dòng <strong>↳ App / Profile</strong>):</p>
-
-<pre><code>┌─ GIAI ĐOẠN 1: ĐỀ XUẤT &amp; DUYỆT POSM (Object POSM__c, process POSM_Process)
-│ Bước 1–2  Tạo Visit Plan → Tạo POSM &amp; thêm POSM Item .............. Draft
-│           ↳ App: CRS (Visit Plan → tab POSM) | Profile: IVC_SAL_CRS_CRS_Staff
-│ Bước 3    Bấm "Submit for Approval" (bắt buộc có Budget Code) ....... Submitting
-│           ↳ App: CRS (POSM) | Profile: IVC_SAL_CRS_CRS_Staff
-│ Bước 4    Manager CRS duyệt POSM → Hệ thống tự sinh DO (Draft) ..... Approved
-│           ↳ App: CRS (POSM → Approval History) | Profile: IVC_SAL_CRS_HOD (Nguyễn Văn Khôi)
+<pre><code>┌─ GIAI ĐOẠN 1: LẬP VISIT PLAN, CHỌN KHÁCH THĂM &amp; ĐỀ XUẤT POSM (App CRS)
+│ Bước 1    Tạo Visit Plan .......................................... Draft → Planned
+│           ├─ Tạo Visit_Plan__c (Start Date, End Date) và chuyển sang Planned
+│           ↳ App: CRS (Visit Plan)
+│           ↳ Profile: IVC_SAL_CRS_CRS_Staff (Phạm Mai Trinh / Hồ Thiên Quốc)
+│
+│ Bước 2    Chọn khách thăm (hiển thị AccountNumber) ................ Planned (tạo Visit)
+│           ├─ Chọn danh sách khách hàng đi thăm; giao diện hiển thị rõ AccountNumber của từng khách
+│           ↳ App: CRS (Visit Plan → Master Plan / Visit)
+│           ↳ Profile: IVC_SAL_CRS_CRS_Staff (Phạm Mai Trinh / Hồ Thiên Quốc)
+│
+│ Bước 3    Tạo POSM &amp; chọn quà cho từng khách ...................... Draft
+│           ├─ Tạo POSM__c gắn Visit_Plan__c; chọn quà cho từng khách hàng
+│           ├─ Có field chọn "Xuất hóa đơn" cho từng khách (mặc định = Yes)
+│           ↳ App: CRS (Visit Plan → tab POSM)
+│           ↳ Profile: IVC_SAL_CRS_CRS_Staff (Phạm Mai Trinh / Hồ Thiên Quốc)
+│
+│ Bước 4    Trình &amp; Duyệt POSM (POSM_Process) ....................... Submitting → Approved (Reject → Denied)
+│           ├─ Người đề xuất bấm "Submit for Approval"
+│           ├─ Manager CRS mở Approval History bấm Approve
+│           ↳ App: CRS (POSM → Approval History)
+│           ↳ Profile trình: IVC_SAL_CRS_CRS_Staff | Profile duyệt: IVC_SAL_CRS_HOD (Nguyễn Văn Khôi)
 └─
 
-┌─ GIAI ĐOẠN 2: DUYỆT &amp; XUẤT KHO DELIVERY ORDER (Object Delivery_Order__c)
-│ Bước 5    Trình &amp; duyệt DO (Posm DO / Accessery DO) ................ Approval
-│           ↳ App: CRS / AFS / MPR (Delivery Order)
-│           ↳ Profile: IVC_AFS_PBO_IAC_HOS (Huỳnh Hữu Phúc – Posm DO)
-│                      IVC_SAL_MPR_MPR_Staff_Public relations (Phan Ngọc Minh Thư – Accessery DO)
-│ Bước 6    Kho thực hiện Picking → Packing → Good Issue ............. Good Issue
-│           ↳ App: AFS / CRS (Delivery Order)
-│           ↳ Profile: IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities (Nguyễn Văn Tín) / IVC_AFS_PBO_IAC_HOS (Lê Văn Tâm – khophutung@)
+┌─ GIAI ĐOẠN 2: HỆ THỐNG SINH SO (DMS) &amp; TẠO MANUAL DO, PICK/PACK (App CRS / AFS)
+│ Bước 5    Hệ thống tự động sinh SO trên DMS cho từng khách ........ SO (RT: POSM) – Open/Draft
+│           ├─ Duyệt POSM xong, hệ thống tự sinh SO riêng cho từng khách hàng (kể cả khách dùng C0055)
+│           ├─ Record Type của SO = POSM
+│           ├─ Nếu "Xuất hóa đơn" = Yes → SO gán Account__c giống Account trên Visit
+│           ├─ Nếu "Xuất hóa đơn" = No  → SO gán Account__c = C0055
+│           ↳ Hệ thống tự động (TriggerPOSM)
+│
+│ Bước 6    Tạo Manual DO tại SO &amp; tự Pick / Pack ................... DO: Draft → Picking → Packing
+│           ├─ Tại từng SO, user tạo manual Delivery Order (Record Type = DLR part, Type = POSM)
+│           ├─ Owner SO / nhân viên tự thực hiện Picking và Packing trên DO
+│           ↳ App: CRS / AFS (Sales Order → Delivery Order)
+│           ↳ Profile: IVC_SAL_CRS_CRS_Staff (Owner) / IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities (Nguyễn Văn Tín)
+│                      / IVC_AFS_PBO_IAC_HOS (Lê Văn Tâm)
 └─
 
-┌─ GIAI ĐOẠN 3: ĐỒNG BỘ ERP &amp; HÓA ĐƠN
-│ Bước 7    Hệ thống đẩy tạo SO sang ERP &amp; nhận lại mã SalesId ....... Good Issue
-│           ↳ Hệ thống tự động | Profile: D365FO profile (d365fo.integration@isuzu.com)
-│ Bước 8a   DO tự chuyển In Transit &amp; đẩy trừ kho ERP ................ In Transit
-│           ↳ Hệ thống tự động | Profile: D365FO profile (d365fo.integration@isuzu.com)
-│ Bước 8b   ACC Post Invoice trên ERP → đồng bộ về DMS ............... (Hóa đơn về DMS)
-│           ↳ App: ERP (D365FO) | Profile: IVC_COA_ACC_HOD / IVC_COA_ACC_ACC_Staff_Accounting
+┌─ GIAI ĐOẠN 3: GOODS ISSUE (KHÔNG AUTO-COMPLETE) &amp; ĐỒNG BỘ ERP (DMS ↔ ERP D365FO)
+│ Bước 7    Tạo GI cho DO (KHÔNG tự động Complete GI) ............... Packing → GI (Draft/Open) → Completed
+│           ├─ Tạo phiếu Goods Issue (Inventory_Transaction__c) cho DO
+│           ├─ Hệ thống KHÔNG tự động Complete GI; người phụ trách kiểm tra &amp; thực hiện Complete GI
+│           ↳ App: AFS / CRS (Delivery Order → Goods Issue)
+│           ↳ Profile: IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities / IVC_AFS_PBO_IAC_HOS / Owner
+│
+│ Bước 8    Sau khi Complete GI → Đồng bộ lên ERP &amp; Hóa đơn ......... Good Issue → In Transit → Invoiced
+│           ├─ Function: CreateDOPart (DMS → ERP)      — Luồng: DO DMS → SO ERP (tạo SO trên ERP theo Account trên SO DMS)
+│           ├─ Function: Sync_ResultSO (ERP → DMS)   — Luồng: SO ERP → DO DMS (trả SalesId về DO, DO sang In Transit)
+│           ├─ Function: PostPackingSlip (DMS → ERP) — Luồng: DO DMS → Packing Slip ERP (xuất trừ kho trên ERP)
+│           ├─ ACC trên ERP kiểm tra / Post Invoice (nếu có)
+│           ├─ Function: 9_PostInvoice (ERP → DMS)   — Luồng: Invoice ERP → DO DMS (đồng bộ hóa đơn về DMS)
+│           ↳ Hệ thống tích hợp: D365FO profile (d365fo.integration@isuzu.com)
+│           ↳ ACC trên ERP: IVC_COA_ACC_HOD / IVC_COA_ACC_ACC_Staff_Accounting
 └─</code></pre>
 
-  <ul>
-    <li><strong>Chuỗi Status <code>POSM__c</code>:</strong> <code>Draft</code> → <code>Submitting</code> → <code>Approved</code> (Reject → <code>Denied</code>).</li>
-    <li><strong>Chuỗi Status <code>Delivery_Order__c</code>:</strong> <code>Draft</code> → <code>Approval</code> → <code>Picking</code> → <code>Packing</code> → <code>Good Issue</code> → <code>In Transit</code> (Reject/Hủy → <code>Rejected</code> / <code>Cancelled</code>).</li>
-  </ul>
-
-  <p>Sơ đồ trực quan của luồng đi từ <strong>Visit Plan</strong> qua <strong>POSM</strong> đến <strong>Delivery Order (DO)</strong> và đồng bộ <strong>D365FO (ERP)</strong>:</p>
+  <h3 id="s1-svg">1b. Path trạng thái của từng object (Visit Plan → Visit → POSM → SO → DO → GI)</h3>
 
   <figure class="path-fig">
-    <svg viewBox="0 0 740 365" role="img" aria-labelledby="oldFlowTitle oldFlowDesc">
-      <title id="oldFlowTitle">Path Status POSM__c và Delivery_Order__c (Posm DO / Accessery DO) trong Codebase hiện tại</title>
-      <desc id="oldFlowDesc">POSM__c: 1 Draft, 2 Submitting, 3 Approved (nhánh Reject xuống Denied). Khi POSM sang Approved hệ thống tự sinh Delivery_Order__c ở trạng thái D1 Draft. Delivery_Order__c: D1 Draft, D2 Approval, D3 Picking, D4 Packing, D5 Good Issue, D6 In Transit; nhánh Rejected / Cancelled. Ở D5 Good Issue đẩy hook CreateDOPart lên ERP, nhận SalesId tự chuyển sang D6 In Transit và đẩy PostPackingSlip.</desc>
-      <defs>
-        <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
-        <marker id="arr1R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
-      </defs>
-
-      <!-- ===== OBJECT 1: POSM__c (3 chevrons) ===== -->
-      <text x="4" y="20" class="p-title">POSM (POSM__c · gắn lookup Visit_Plan__c · Approval Process: POSM_Process)</text>
-      <polygon points="4,36 164,36 176,58 164,80 4,80" fill="#1f4e79"/>
-      <polygon points="178,36 338,36 350,58 338,80 178,80 190,58" fill="#1f4e79"/>
-      <polygon points="352,36 512,36 524,58 512,80 352,80 364,58" fill="#8e44ad"/>
-
-      <text x="86" y="52" class="p-no">1 (B1–B2)</text><text x="86" y="68" class="p-st">Draft</text>
-      <text x="266" y="52" class="p-no">2 (B3)</text><text x="266" y="68" class="p-st">Submitting</text>
-      <text x="440" y="52" class="p-no">3 (B4)</text><text x="440" y="68" class="p-st">Approved</text>
-
-      <!-- Nhánh Reject của POSM: Submitting -> Denied -->
-      <line x1="266" y1="80" x2="266" y2="108" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arr1R)"/>
-      <text x="258" y="99" class="p-lbl p-red" text-anchor="end">Approver Reject</text>
-      <rect x="216" y="110" width="100" height="26" rx="4" fill="#6b7280"/>
-      <text x="266" y="127" class="p-st">Denied</text>
-
-      <!-- Tự động sinh DO từ POSM Approved xuống DO Draft -->
-      <path d="M440 80 V156 H62 V196" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr1)"/>
-      <text x="446" y="122" class="p-lbl">TriggerPOSMHandler tự sinh Delivery_Order__c (Draft)</text>
-      <text x="446" y="136" class="p-lbl">• SP là POSM → RT Posm_DO (kho Marketing)</text>
-      <text x="446" y="150" class="p-lbl">• SP khác (Part/Acc) → RT Accessery_DO (kho IVC)</text>
-
-      <!-- ===== OBJECT 2: Delivery_Order__c (6 chevrons) ===== -->
-      <text x="4" y="182" class="p-title">Delivery Order (Delivery_Order__c · RT Posm_DO / Accessery_DO · Path: Delivery_Status__c)</text>
-      <polygon points="4,198 114,198 126,220 114,242 4,242" fill="#1f4e79"/>
-      <polygon points="128,198 238,198 250,220 238,242 128,242 140,220" fill="#1f4e79"/>
-      <polygon points="252,198 362,198 374,220 362,242 252,242 264,220" fill="#1f4e79"/>
-      <polygon points="376,198 486,198 498,220 486,242 376,242 388,220" fill="#1f4e79"/>
-      <polygon points="500,198 610,198 622,220 610,242 500,242 512,220" fill="#8e44ad"/>
-      <polygon points="624,198 726,198 736,220 726,242 624,242 636,220" fill="#6b7280"/>
-
-      <text x="62" y="214" class="p-no">D1 (B5)</text><text x="62" y="230" class="p-st">Draft</text>
-      <text x="190" y="214" class="p-no">D2 (B5)</text><text x="190" y="230" class="p-st">Approval</text>
-      <text x="314" y="214" class="p-no">D3 (B6)</text><text x="314" y="230" class="p-st">Picking</text>
-      <text x="438" y="214" class="p-no">D4 (B6)</text><text x="438" y="230" class="p-st">Packing</text>
-      <text x="562" y="214" class="p-no">D5 (B6–B7)</text><text x="562" y="230" class="p-st">Good Issue</text>
-      <text x="682" y="214" class="p-no">D6 (B8)</text><text x="682" y="230" class="p-st">In Transit</text>
-
-      <!-- Nhánh Reject / Cancel của DO -->
-      <line x1="62" y1="242" x2="62" y2="272" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arr1R)"/>
-      <rect x="4" y="274" width="132" height="26" rx="4" fill="#6b7280"/>
-      <text x="70" y="291" class="p-st">Rejected / Cancelled</text>
-
-      <!-- Luồng tự động B7 -> B8 giữa D5 Good Issue và D6 In Transit -->
-      <path d="M562 242 V276 H682 V246" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr1)"/>
-      <text x="622" y="292" class="p-lbl" text-anchor="middle">B7: IT Completed → Hook CreateDOPart (tạo SO ERP)</text>
-      <text x="622" y="305" class="p-lbl" text-anchor="middle">B8: ERP trả SalesId → tự chuyển In Transit &amp; PostPackingSlip</text>
-
-      <!-- Legend -->
-      <rect x="4" y="336" width="14" height="14" rx="2" fill="#1f4e79"/><text x="24" y="348" class="p-leg">IVC (Requester / Manager / Kho) thao tác</text>
-      <rect x="260" y="336" width="14" height="14" rx="2" fill="#8e44ad"/><text x="280" y="348" class="p-leg">Hệ thống tự động / Đồng bộ ERP</text>
-      <rect x="470" y="336" width="14" height="14" rx="2" fill="#6b7280"/><text x="490" y="348" class="p-leg">Kết thúc</text>
-      <line x1="555" y1="343" x2="585" y2="343" stroke="#c0392b" stroke-width="1.5"/><text x="591" y="348" class="p-leg">Reject / Hủy</text>
-      <line x1="665" y1="343" x2="691" y2="343" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4"/><text x="697" y="348" class="p-leg">Tự động</text>
-    </svg>
-    <figcaption>Hình 1 – Path Status của 2 Object <code>POSM__c</code> và <code>Delivery_Order__c</code> trong luồng hiện tại trên DMS. Màu chevron = role thao tác ở state đó.</figcaption>
+    <svg viewBox="0 0 960 700" role="img" aria-labelledby="pathFlowTitle pathFlowDesc">
+      <title id="pathFlowTitle">Path trạng thái của từng object trong luồng 6574</title>
+      <desc id="pathFlowDesc">Visit_Plan__c Draft → Planned sinh Visit__c (Plan → In Progress → Completed). POSM__c Draft → Submitting → Approved sinh Sales_Order__c (Part_Sales_Order, SO_Type POSM) ở Open; user tạo Delivery_Order__c (Part_Delivery_Order) Draft → Picking → Packing → Good Issue, SO chuyển Delivery. Tạo GI (Inventory_Transaction__c Part_Issue_Note) ở Draft, không auto-complete; Complete GI thủ công đẩy CreateDOPart và Sync_ResultSO, DO sang In Transit, PostPackingSlip, ACC Post Invoice qua 9_PostInvoice, DO sang Invoiced.</desc>
+      <defs><marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+      <text x="12" y="22" class="p-title" style="font-size:13.5px">Path theo từng object (giá trị Status trên DMS, đúng thứ tự hiển thị trên Path)</text>
+      <line x1="150" y1="34" x2="150" y2="630" stroke="#c9d1db" stroke-width="1"/>
+      <text x="12" y="55" style="font-size:13px;font-weight:700;fill:#1f4e79">Visit_Plan__c</text>
+      <text x="12" y="69" style="font-size:10px;fill:#333">Status__c</text>
+      <text x="12" y="81" style="font-size:10px;fill:#666">Khác: Cancel</text>
+      <path d="M160,44 L242,44 L252,64 L242,84 L160,84 Z" fill="#1f4e79"/>
+      <text x="206" y="59" class="p-no" style="font-size:10px">Bước 1</text>
+      <text x="206" y="74" class="p-st" style="font-size:13px">Draft</text>
+      <path d="M256,44 L338,44 L348,64 L338,84 L256,84 L266,64 Z" fill="#1f4e79"/>
+      <text x="306" y="59" class="p-no" style="font-size:10px">Bước 1</text>
+      <text x="306" y="74" class="p-st" style="font-size:13px">Planned</text>
+      <line x1="12" y1="138" x2="948" y2="138" stroke="#eef1f5" stroke-width="1"/>
+      <text x="12" y="163" style="font-size:13px;font-weight:700;fill:#1f4e79">Visit__c</text>
+      <text x="12" y="177" style="font-size:10px;fill:#333">Visit_Status__c</text>
+      <text x="12" y="189" style="font-size:10px;fill:#666">Khác: Cancelled</text>
+      <path d="M256,152 L338,152 L348,172 L338,192 L256,192 Z" fill="#8e44ad"/>
+      <text x="302" y="167" class="p-no" style="font-size:10px">Bước 2</text>
+      <text x="302" y="182" class="p-st" style="font-size:13px">Plan</text>
+      <path d="M352,152 L434,152 L444,172 L434,192 L352,192 L362,172 Z" fill="#1f4e79"/>
+      <text x="402" y="167" class="p-no" style="font-size:10px">Đi thăm</text>
+      <text x="402" y="182" class="p-st" style="font-size:13px">In Progress</text>
+      <path d="M448,152 L530,152 L540,172 L530,192 L448,192 L458,172 Z" fill="#1f4e79"/>
+      <text x="498" y="167" class="p-no" style="font-size:10px">Đi thăm</text>
+      <text x="498" y="182" class="p-st" style="font-size:13px">Completed</text>
+      <line x1="12" y1="246" x2="948" y2="246" stroke="#eef1f5" stroke-width="1"/>
+      <text x="12" y="271" style="font-size:13px;font-weight:700;fill:#1f4e79">POSM__c</text>
+      <text x="12" y="285" style="font-size:10px;fill:#333">Status__c</text>
+      <text x="12" y="297" style="font-size:10px;fill:#666">Khác: Denied (Reject)</text>
+      <path d="M160,260 L242,260 L252,280 L242,300 L160,300 Z" fill="#1f4e79"/>
+      <text x="206" y="275" class="p-no" style="font-size:10px">Bước 3</text>
+      <text x="206" y="290" class="p-st" style="font-size:13px">Draft</text>
+      <path d="M256,260 L338,260 L348,280 L338,300 L256,300 L266,280 Z" fill="#1f4e79"/>
+      <text x="306" y="275" class="p-no" style="font-size:10px">Bước 4</text>
+      <text x="306" y="290" class="p-st" style="font-size:13px">Submitting</text>
+      <path d="M352,260 L434,260 L444,280 L434,300 L352,300 L362,280 Z" fill="#1f4e79"/>
+      <text x="402" y="275" class="p-no" style="font-size:10px">Bước 4</text>
+      <text x="402" y="290" class="p-st" style="font-size:13px">Approved</text>
+      <line x1="12" y1="354" x2="948" y2="354" stroke="#eef1f5" stroke-width="1"/>
+      <text x="12" y="379" style="font-size:13px;font-weight:700;fill:#1f4e79">Sales_Order__c</text>
+      <text x="12" y="393" style="font-size:10px;fill:#333">Status__c</text>
+      <text x="12" y="405" style="font-size:10px;fill:#666">RT Part_Sales_Order</text>
+      <text x="12" y="417" style="font-size:10px;fill:#666">SO_Type = POSM · Khác: Cancelled</text>
+      <path d="M352,368 L434,368 L444,388 L434,408 L352,408 Z" fill="#8e44ad"/>
+      <text x="398" y="383" class="p-no" style="font-size:10px">Bước 5</text>
+      <text x="398" y="398" class="p-st" style="font-size:13px">Open</text>
+      <path d="M448,368 L530,368 L540,388 L530,408 L448,408 L458,388 Z" fill="#8e44ad"/>
+      <text x="498" y="383" class="p-no" style="font-size:10px">Bước 6</text>
+      <text x="498" y="398" class="p-st" style="font-size:13px">Delivery</text>
+      <path d="M544,368 L626,368 L636,388 L626,408 L544,408 L554,388 Z" fill="#8e44ad"/>
+      <text x="594" y="393" class="p-st" style="font-size:13px">Completed</text>
+      <line x1="12" y1="462" x2="948" y2="462" stroke="#eef1f5" stroke-width="1"/>
+      <text x="12" y="487" style="font-size:13px;font-weight:700;fill:#1f4e79">Delivery_Order__c</text>
+      <text x="12" y="501" style="font-size:10px;fill:#333">Delivery_Status__c</text>
+      <text x="12" y="513" style="font-size:10px;fill:#666">RT Part_Delivery_Order</text>
+      <text x="12" y="525" style="font-size:10px;fill:#666">Khác: Cancelled</text>
+      <path d="M352,476 L434,476 L444,496 L434,516 L352,516 Z" fill="#1f4e79"/>
+      <text x="398" y="491" class="p-no" style="font-size:10px">Bước 6</text>
+      <text x="398" y="506" class="p-st" style="font-size:13px">Draft</text>
+      <path d="M448,476 L530,476 L540,496 L530,516 L448,516 L458,496 Z" fill="#1f4e79"/>
+      <text x="498" y="491" class="p-no" style="font-size:10px">Bước 6</text>
+      <text x="498" y="506" class="p-st" style="font-size:13px">Picking</text>
+      <path d="M544,476 L626,476 L636,496 L626,516 L544,516 L554,496 Z" fill="#1f4e79"/>
+      <text x="594" y="491" class="p-no" style="font-size:10px">Bước 6</text>
+      <text x="594" y="506" class="p-st" style="font-size:13px">Packing</text>
+      <path d="M640,476 L722,476 L732,496 L722,516 L640,516 L650,496 Z" fill="#1f4e79"/>
+      <text x="690" y="491" class="p-no" style="font-size:10px">Bước 7</text>
+      <text x="690" y="506" class="p-st" style="font-size:13px">Good Issue</text>
+      <path d="M736,476 L818,476 L828,496 L818,516 L736,516 L746,496 Z" fill="#8e44ad"/>
+      <text x="786" y="491" class="p-no" style="font-size:10px">Bước 8a–8c</text>
+      <text x="786" y="506" class="p-st" style="font-size:13px">In Transit</text>
+      <path d="M832,476 L914,476 L924,496 L914,516 L832,516 L842,496 Z" fill="#b9560f"/>
+      <text x="882" y="491" class="p-no" style="font-size:10px">Bước 8d</text>
+      <text x="882" y="506" class="p-st" style="font-size:13px">Invoiced</text>
+      <line x1="12" y1="570" x2="948" y2="570" stroke="#eef1f5" stroke-width="1"/>
+      <text x="12" y="595" style="font-size:11.5px;font-weight:700;fill:#1f4e79">Inventory_Transaction__c</text>
+      <text x="12" y="609" style="font-size:10px;fill:#333">Phiếu GI · Status__c</text>
+      <text x="12" y="621" style="font-size:10px;fill:#666">RT Part_Issue_Note</text>
+      <text x="12" y="633" style="font-size:10px;fill:#666">Khác: Cancelled</text>
+      <path d="M640,584 L722,584 L732,604 L722,624 L640,624 Z" fill="#1f4e79"/>
+      <text x="686" y="599" class="p-no" style="font-size:10px">Bước 7</text>
+      <text x="686" y="614" class="p-st" style="font-size:13px">Draft</text>
+      <path d="M736,584 L818,584 L828,604 L818,624 L736,624 L746,604 Z" fill="#1f4e79" stroke="#c0392b" stroke-width="2.5"/>
+      <text x="786" y="599" class="p-no" style="font-size:10px">Thủ công</text>
+      <text x="786" y="614" class="p-st" style="font-size:13px">Completed</text>
+      <line x1="302" y1="86" x2="302" y2="149" stroke="#444" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arrP)"/>
+      <text x="309" y="114" class="p-lbl" text-anchor="start" style="font-size:11.5px">Planned → hệ thống sinh <tspan font-weight="700">Visit__c</tspan> theo Master Plan</text>
+      <text x="160" y="222" class="p-leg" text-anchor="start" style="font-size:11px">POSM gắn lookup Visit Plan; mỗi dòng quà chọn khách (Visit) + <tspan font-weight="700">Xuất hóa đơn</tspan> (mặc định Yes)</text>
+      <line x1="398" y1="302" x2="398" y2="365" stroke="#444" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arrP)"/>
+      <text x="405" y="322" class="p-lbl" text-anchor="start" style="font-size:11.5px"><tspan font-weight="700">Bước 5:</tspan> sinh SO theo khách + kho</text>
+      <text x="405" y="336" class="p-lbl" text-anchor="start" style="font-size:11.5px">Yes → Account khách · No → C0055</text>
+      <line x1="398" y1="410" x2="398" y2="473" stroke="#444" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arrP)"/>
+      <text x="405" y="430" class="p-lbl" text-anchor="start" style="font-size:11.5px"><tspan font-weight="700">Bước 6:</tspan> user tạo DO thủ công từ SO</text>
+      <text x="405" y="444" class="p-lbl" text-anchor="start" style="font-size:11.5px">tạo DO → SO chuyển Delivery</text>
+      <text x="644" y="393" class="p-leg" text-anchor="start" style="font-size:11px">Completed: khi giao đủ / đóng phần dư (câu hỏi 11)</text>
+      <text x="548" y="177" class="p-leg" text-anchor="start" style="font-size:11px">Check-in / Check-out khi đi thăm</text>
+      <line x1="686" y1="518" x2="686" y2="581" stroke="#444" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arrP)"/>
+      <text x="679" y="538" class="p-lbl" text-anchor="end" style="font-size:11.5px"><tspan font-weight="700">Bước 7:</tspan> tạo GI → DO = Good Issue</text>
+      <text x="679" y="552" class="p-lbl" text-anchor="end" style="font-size:11.5px"><tspan class="p-red">GI ở Draft, KHÔNG auto-complete</tspan></text>
+      <line x1="782" y1="581" x2="782" y2="518" stroke="#444" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arrP)"/>
+      <text x="789" y="538" class="p-lbl" text-anchor="start" style="font-size:11.5px">Complete GI → CreateDOPart</text>
+      <text x="789" y="552" class="p-lbl" text-anchor="start" style="font-size:11.5px">→ Sync_ResultSO (SalesId)</text>
+      <text x="924" y="456" class="p-leg" text-anchor="end" style="font-size:11px">In Transit → PostPackingSlip · ACC Post Invoice → 9_PostInvoice → Invoiced</text>
+      <rect x="12" y="646" width="16" height="12" fill="#1f4e79"/>
+      <text x="34" y="656" class="p-leg" style="font-size:11px">Người dùng thao tác</text>
+      <rect x="188" y="646" width="16" height="12" fill="#8e44ad"/>
+      <text x="210" y="656" class="p-leg" style="font-size:11px">Hệ thống tự động / ERP</text>
+      <rect x="382" y="646" width="16" height="12" fill="#b9560f"/>
+      <text x="404" y="656" class="p-leg" style="font-size:11px">ACC Post Invoice (ERP)</text>
+      <rect x="576" y="646" width="16" height="12" fill="#1f4e79" stroke="#c0392b" stroke-width="2.5"/>
+      <text x="598" y="656" class="p-leg" style="font-size:11px">Complete thủ công (không auto)</text>
+      </svg>
+    <figcaption>Hình 1 – Path trạng thái của từng object trong luồng 6574. Mũi tên đứt nét là thao tác / sự kiện làm phát sinh hoặc chuyển trạng thái object tiếp theo. SO sinh tự động bắt đầu ở <code>Open</code> (không qua <code>Draft</code>).</figcaption>
   </figure>
 
-  <h3 id="old-dms-detail">1c. Chi tiết từng bước luồng hiện tại (Góc nhìn nghiệp vụ)</h3>
+  <!-- ========================================================================= -->
+  <!-- 2. CHI TIẾT TỪNG BƯỚC TỪ ĐẦU ĐẾN CUỐI                                     -->
+  <!-- ========================================================================= -->
+  <h2 id="s2">2. Chi tiết từng bước từ đầu đến cuối</h2>
 
   <table class="grid path-tb">
     <thead>
       <tr>
-        <th class="c" style="width:6%">Bước</th>
+        <th class="c" style="width:7%">Bước</th>
         <th style="width:18%">Đối tượng &amp; Trạng thái</th>
-        <th style="width:22%">Người thực hiện</th>
-        <th>Mô tả nghiệp vụ &amp; Kết quả xử lý</th>
+        <th style="width:22%">Người thực hiện (Profile)</th>
+        <th>Mô tả nghiệp vụ &amp; Quy tắc</th>
       </tr>
     </thead>
     <tbody>
-      <tr class="phase"><td colspan="4">Giai đoạn 1 – Đề xuất &amp; duyệt POSM (<code>POSM__c</code>, process <code>POSM_Process</code>)</td></tr>
+      <tr class="phase"><td colspan="4">Giai đoạn 1 – Lập Visit Plan, chọn khách thăm &amp; đề xuất POSM (App CRS)</td></tr>
       <tr class="st-a">
-        <td class="c"><strong>B1–B2</strong></td>
-        <td><strong>Visit Plan → POSM</strong><br>(<code>Draft</code>)</td>
+        <td class="c"><strong>Bước 1</strong></td>
+        <td><strong>Visit Plan</strong><br><code>Draft</code> → <code>Planned</code></td>
         <td><code>IVC_SAL_CRS_CRS_Staff</code><br>(Phạm Mai Trinh / Hồ Thiên Quốc)</td>
         <td>
           <ul style="margin:0;padding-left:14pt">
-            <li>Vào <strong>App CRS → Visit Plan → tab POSM → New</strong> để tạo đề xuất xuất hàng/quà tặng, nhập <em>Using Purpose</em>, <em>Mã ngân sách (Budget Code)</em> và chọn Phòng ban.</li>
-            <li>Mở phiếu POSM, bấm thêm sản phẩm (<strong>POSM Item</strong>): màn hình chỉ hiển thị các sản phẩm (Part / POSM) còn tồn kho khả dụng, đồng thời kiểm tra không cho nhập vượt quá số tồn kho hiện có.</li>
+            <li>Tạo <code>Visit_Plan__c</code> (API status: <code>Hiệu Chỉnh</code> → <code>Duyệt Kế Hoạch</code>), validate <code>End Date &gt;= Start Date</code> (<code>Validate_Date</code>) và giới hạn dời ngày trong <code>TriggerVisitPlanHandler</code>.</li>
+            <li>Khi chuyển <code>Planned</code>, hệ thống tự sinh <code>Visit__c</code> (tên bắt đầu bằng <code>V</code>) cho các ngày đã chọn trên Master Plan.</li>
           </ul>
+          <div style="margin-top:4pt;padding:3pt 6pt;background:#fff6e5;border-left:3px solid #f2994a;font-size:9pt">
+            <strong>Cần clear:</strong> Hiện <code>Visit_Plan__c</code> <strong>chưa có field</strong> lưu <code>CV/LCV</code> hay <code>Phòng ban</code> (<code>POSM__c</code> mới có <code>Department__c</code>; còn trên <code>Sales_Order__c</code> đã có sẵn <code>Visit_Type__c</code> [<code>CVV/LCV</code>], <code>SO_Department__c</code> và <code>ERP_Default_Dimension__c</code>). Nếu bắt buộc khai báo ngay từ Visit Plan thì <strong>cần tạo mới 2 field</strong> (ví dụ <code>Visit_Type__c</code>, <code>Department__c</code>) trên <code>Visit_Plan__c</code> để copy xuống <code>POSM__c</code> → <code>Sales_Order__c</code>.
+          </div>
+          <div class="code-add none">
+            <strong>Cần bổ sung code:</strong> Không có ở bước này. Chỉ tạo 2 field mới trên <code>Visit_Plan__c</code> và đưa lên layout; logic copy xuống SO nằm ở Bước 5.
+          </div>
         </td>
       </tr>
       <tr class="st-b">
-        <td class="c"><strong>B3</strong></td>
-        <td><strong>POSM</strong><br><code>Draft</code> → <code>Submitting</code></td>
+        <td class="c"><strong>Bước 2</strong></td>
+        <td><strong>Chọn khách thăm</strong><br>(<code>Visit__c</code>)</td>
         <td><code>IVC_SAL_CRS_CRS_Staff</code><br>(Phạm Mai Trinh / Hồ Thiên Quốc)</td>
         <td>
           <ul style="margin:0;padding-left:14pt">
-            <li>Bấm <strong>Submit for Approval</strong> để trình duyệt phiếu POSM.</li>
-            <li>Hệ thống bắt buộc phải điền <em>Mã ngân sách (Budget Code)</em> trước khi cho gửi duyệt.</li>
+            <li>Trên màn hình chọn khách thăm (Master Plan / <code>Visit__c</code>), bổ sung query và hiển thị kèm trường <code>Account.AccountNumber</code> để nhân viên đối chiếu đúng mã khách ERP.</li>
           </ul>
+          <div style="margin-top:4pt;padding:3pt 6pt;background:#fff6e5;border-left:3px solid #f2994a;font-size:9pt">
+            <strong>Cần clear:</strong> Khách thăm được chọn ở bước này có bắt buộc phải có sẵn <code>AccountNumber</code> đồng bộ ERP không (nếu chưa có thì có chặn chọn <code>Xuất hóa đơn = Yes</code> ở Bước 3 không)?
+          </div>
+          <div class="code-add">
+            <strong>Cần bổ sung code:</strong>
+            <ul>
+              <li><code>BuildVisitplanController.getVendors()</code>: thêm <code>AccountNumber</code> vào câu SELECT (hiện chỉ lấy <code>Id, Name, RecordType.DeveloperName</code>, không có WHERE / LIMIT → nên thêm điều kiện lọc hoặc LIMIT để tránh vượt giới hạn 50.000 dòng).</li>
+              <li><code>BuildVisitplanController</code> – các query <code>Visit__c</code> trả về lưới Visit: thêm <code>Vendor__r.AccountNumber</code>.</li>
+              <li>Aura <code>BuildVisitPlanComponent</code>: hiển thị <code>AccountNumber</code> cạnh tên khách trong danh sách chọn và lưới Visit; cho phép tìm theo mã khách.</li>
+            </ul>
+          </div>
         </td>
       </tr>
       <tr class="st-a">
-        <td class="c"><strong>B4</strong></td>
-        <td><strong>POSM</strong><br><code>Submitting</code> → <code>Approved</code></td>
-        <td><code>IVC_SAL_CRS_HOD</code><br>(Nguyễn Văn Khôi)<br>→ Hệ thống tự sinh DO</td>
+        <td class="c"><strong>Bước 3</strong></td>
+        <td><strong>POSM &amp; Chọn quà</strong><br>(<code>Draft</code>)</td>
+        <td><code>IVC_SAL_CRS_CRS_Staff</code><br>(Phạm Mai Trinh / Hồ Thiên Quốc)</td>
         <td>
           <ul style="margin:0;padding-left:14pt">
-            <li>Manager mở thông báo chuông và bấm <strong>Approve</strong> (hoặc Reject → <code>Denied</code>).</li>
-            <li>Khi POSM được duyệt, hệ thống <strong>không tạo Sales Order trên DMS</strong> mà tự động sinh thẳng <strong>Delivery Order (DO)</strong> ở trạng thái <code>Draft</code>, tách theo nhóm sản phẩm:
+            <li>Tạo <code>POSM__c</code> gắn lookup <code>Visit_Plan__c</code>, nhập <code>Using_Purpose__c</code>, <code>Budget_Code__c</code>, <code>Department__c</code>.</li>
+            <li>Trên giao diện thêm quà (<code>lwcAddPosmItemController</code>): chọn sản phẩm cho từng khách hàng (hiển thị tồn <code>Available__c &gt; 0</code>, chặn nhập vượt tồn kho).</li>
+            <li>Bổ sung field <strong><code>Xuất hóa đơn</code></strong> (Checkbox hoặc Picklist <code>Yes / No</code>, <strong>mặc định = <code>Yes</code></strong>).</li>
+          </ul>
+          <div style="margin-top:4pt;padding:3pt 6pt;background:#fff6e5;border-left:3px solid #f2994a;font-size:9pt">
+            <strong>Lưu ý &amp; Cần clear:</strong> Hiện <code>POSM__c</code> mới có <code>Visit_Plan__c</code>, <code>Department__c</code>, <code>Budget_Code__c</code>, <code>Using_Purpose__c</code>, <code>From_Warehouse__c</code>, <code>Warehouse__c</code>, <code>Status__c</code>; còn <code>POSM_Item__c</code> chỉ có <code>POSM__c</code>, <code>Product__c</code>, <code>Product_Code__c</code>, <code>Quantity__c</code>. <strong>Cả 2 object đều chưa có field chọn Khách hàng và field <code>Xuất hóa đơn</code> (mặc định <code>Yes</code>)</strong> → cần tạo mới và chốt đặt ở cấp <code>POSM_Item__c</code> hay object con theo từng khách.
+          </div>
+          <div class="code-add">
+            <strong>Cần bổ sung code:</strong>
+            <ul>
+              <li><code>lwcAddPosmItemController</code>: thêm method lấy danh sách khách của Visit Plan (<code>Visit__c WHERE Visit_Plan__c = POSM.Visit_Plan__c</code>, trả về <code>Vendor__c</code>, <code>Vendor__r.Name</code>, <code>Vendor__r.AccountNumber</code>); method lưu nhận thêm khách và <code>Xuất hóa đơn</code> cho từng dòng <code>POSM_Item__c</code>.</li>
+              <li><code>lwcAddPosmItemController</code> – kiểm tra tồn kho: cộng dồn số lượng cùng sản phẩm của <strong>tất cả khách</strong> trong POSM rồi mới so với <code>Available__c</code>.</li>
+              <li>LWC <code>lwcAddPOSMItem</code>: thêm cột chọn khách (hiện tên + <code>AccountNumber</code>) và cột <code>Xuất hóa đơn</code> (mặc định <code>Yes</code>) trên từng dòng quà.</li>
+              <li>Chặn chọn <code>Xuất hóa đơn = Yes</code> khi khách chưa có <code>AccountNumber</code> (báo lỗi ngay trên giao diện và kiểm tra lại ở Apex khi lưu).</li>
+            </ul>
+          </div>
+        </td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>Bước 4</strong></td>
+        <td><strong>Duyệt POSM</strong><br><code>Submitting</code> → <code>Approved</code></td>
+        <td>Trình: <code>IVC_SAL_CRS_CRS_Staff</code><br>Duyệt: <code>IVC_SAL_CRS_HOD</code> (Nguyễn Văn Khôi)</td>
+        <td>
+          <ul style="margin:0;padding-left:14pt">
+            <li>Submit qua Approval Process <code>POSM_Process</code>; <code>TriggerPOSMHandler.validateSubmit</code> bắt buộc <code>Budget_Code__c != null</code>.</li>
+            <li>Approver duyệt trên tab <strong>Approval History</strong> → <code>Status__c = 'Approved'</code> (hoặc Reject → <code>Denied</code>).</li>
+          </ul>
+          <div class="code-add">
+            <strong>Cần bổ sung code:</strong>
+            <ul>
+              <li><code>TriggerPOSMHandler.validateSubmit</code>: ngoài kiểm tra <code>Budget_Code__c</code>, chặn Submit khi có dòng <code>POSM_Item__c</code> chưa chọn khách, hoặc dòng <code>Xuất hóa đơn = Yes</code> mà khách chưa có <code>AccountNumber</code>.</li>
+            </ul>
+          </div>
+        </td>
+      </tr>
+      <tr class="phase"><td colspan="4">Giai đoạn 2 – Sinh SO (DMS) &amp; Tạo Manual DO, Pick/Pack (App CRS / AFS)</td></tr>
+      <tr class="st-a">
+        <td class="c"><strong>Bước 5</strong></td>
+        <td><strong>Sales Order (DMS)</strong><br>Record Type: <code>POSM</code></td>
+        <td>Hệ thống tự động</td>
+        <td>
+          <ul style="margin:0;padding-left:14pt">
+            <li>Trong <code>TriggerPOSMHandler.onAfterUpdate</code>, khi <code>POSM__c.Status__c == 'Approved'</code>: thay vì tạo thẳng DO như cũ, hệ thống gom/tách theo từng khách hàng để insert <strong><code>Sales_Order__c</code></strong> (<code>RecordType = POSM</code>) + <strong><code>Sales_Order_Item__c</code></strong> (<code>RecordType = Part_Sale_Order_Item</code>):
               <ul>
-                <li><strong>Hàng POSM:</strong> Tạo <em>Posm DO</em> (xuất từ kho Marketing).</li>
-                <li><strong>Hàng Part / Accessory:</strong> Tạo <em>Accessery DO</em> (xuất từ kho IVC).</li>
+                <li><strong><code>Xuất hóa đơn = Yes</code>:</strong> gán <code>Account__c</code> = Account của khách trên Visit.</li>
+                <li><strong><code>Xuất hóa đơn = No</code>:</strong> gán <code>Account__c</code> = Account <code>C0055</code> (query theo <code>AccountNumber = 'C0055'</code>).</li>
               </ul>
             </li>
+            <li>Mapping kèm: <code>Warehouse__c</code>, <code>Price_Book__c</code>, <code>ERP_Default_Dimension__c</code>, <code>OwnerId = posm.OwnerId</code>, lookup <code>POSM__c</code> / <code>Visit_Plan__c</code>.</li>
           </ul>
+          <div style="margin-top:4pt;padding:3pt 6pt;background:#fff6e5;border-left:3px solid #f2994a;font-size:9pt">
+            <strong>Cần clear:</strong> Hiện trên <code>Sales_Order__c</code> <strong>chưa có Record Type <code>POSM</code></strong> (mới có <code>Part_Sales_Order</code>, <code>CRS_Claim</code>, <code>FLS_Support</code>...) và <strong>chưa có lookup <code>POSM__c</code> / <code>Visit_Plan__c</code></strong> (các field đích đã có sẵn là <code>Account__c</code>, <code>Warehouse__c</code>, <code>Price_Book__c</code>, <code>Visit_Type__c</code>, <code>SO_Department__c</code>, <code>ERP_Default_Dimension__c</code>, <code>SO_Type__c</code>). Cần chốt: (1) Tạo mới RT <code>POSM</code> hay dùng <code>Part_Sales_Order</code>? (2) Nhiều khách chọn <code>No</code> có tách từng SO <code>C0055</code> riêng hay gom 1 SO? (3) Nguồn lấy <code>Warehouse__c</code>, <code>Price_Book__c</code>, <code>Unit_Price__c</code>?
+          </div>
+          <div class="code-add">
+            <strong>Cần bổ sung code:</strong>
+            <ul>
+              <li><code>TriggerPOSMHandler.onAfterUpdate</code>: bỏ gọi <code>createInventoryTransactionWhenApproved</code> (phiếu xuất <code>POSM_ISSUE_NOTE</code>) và <code>createDOWhenWhenApproved</code> (DO <code>Posm_DO</code> / <code>Accessery_DO</code>) cho luồng mới.</li>
+              <li>Viết method mới <code>createSOWhenApproved</code> (bulk, không dùng <code>listNew[0]</code> như code cũ):
+                <ul>
+                  <li>Query <code>POSM_Item__c</code> của các POSM vừa <code>Approved</code>, kèm khách, <code>Xuất hóa đơn</code>, loại sản phẩm.</li>
+                  <li>Gom nhóm theo <strong>khách + kho</strong>: Account đích (<code>Yes</code> → khách trên Visit; <code>No</code> → <code>C0055</code>) và kho xuất (hàng POSM → kho <code>Marketing</code>, hàng khác → kho <code>IVC</code>, theo đúng quy tắc cũ).</li>
+                  <li>Insert <code>Sales_Order__c</code>: RT theo câu hỏi 1 (đề xuất <code>Part_Sales_Order</code> + <code>SO_Type__c = POSM</code>), <code>Account__c</code>, <code>Warehouse__c</code>, <code>Price_Book__c</code>, <code>Visit_Type__c</code>, <code>SO_Department__c</code> (từ Visit Plan), <code>ERP_Default_Dimension__c</code> (bắt buộc, nếu trống thì không tạo được DO ở Bước 6), lookup <code>POSM__c</code> / <code>Visit__c</code>, <code>OwnerId = POSM.OwnerId</code>.</li>
+                  <li>Insert <code>Sales_Order_Item__c</code> (RT <code>Part_Sale_Order_Item</code>): <code>Product__c</code>, <code>Quantity__c</code>, <code>Unit_Price__c</code> lấy từ Price Book, đơn vị tính.</li>
+                </ul>
+              </li>
+              <li>Lấy Account <code>C0055</code> từ Custom Metadata / Custom Label; không tìm thấy thì <code>addError</code> để rollback việc duyệt.</li>
+              <li>Kiểm tra <code>TriggerSalesOrder</code> và validation rule của <code>Sales_Order__c</code> khi SO được insert tự động (field bắt buộc, trạng thái mặc định).</li>
+              <li>Cập nhật <code>TriggerPOSMHandlerTest</code> cho logic mới.</li>
+            </ul>
+          </div>
         </td>
       </tr>
-      <tr class="phase"><td colspan="4">Giai đoạn 2 – Duyệt &amp; xuất kho Delivery Order (<code>Delivery_Order__c</code>)</td></tr>
       <tr class="st-b">
-        <td class="c"><strong>B5</strong></td>
-        <td><strong>Delivery Order</strong><br><code>Draft</code> → <code>Approval</code></td>
-        <td><code>IVC_AFS_PBO_IAC_HOS</code> (Huỳnh Hữu Phúc – <em>Posm DO</em>)<br><code>IVC_SAL_MPR_MPR_Staff_Public relations</code> (Phan Ngọc Minh Thư – <em>Accessery DO</em>)</td>
+        <td class="c"><strong>Bước 6</strong></td>
+        <td><strong>Manual DO &amp; Pick/Pack</strong><br><code>Draft</code> → <code>Packing</code></td>
+        <td><code>IVC_SAL_CRS_CRS_Staff</code> (Owner)<br><code>IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities</code> (Nguyễn Văn Tín)<br><code>IVC_AFS_PBO_IAC_HOS</code> (Lê Văn Tâm)</td>
         <td>
           <ul style="margin:0;padding-left:14pt">
-            <li>Vào <strong>App CRS / AFS / MPR → Delivery Order</strong>, trình duyệt phiếu DO và Approver thực hiện Approve (hoặc Reject → <code>Rejected</code>).</li>
+            <li>Tại <code>Sales_Order__c</code>, user tạo thủ công <code>Delivery_Order__c</code> (Record Type = <code>DLR part</code> / <code>Part_Delivery_Order</code>, <code>Type__c = 'POSM'</code>) và các dòng <code>Delivery_Order_Item__c</code>.</li>
+            <li>Owner SO hoặc nhân viên Kho tự thực hiện <strong>Picking</strong> &amp; <strong>Packing</strong> (sinh <code>Picking_List_History__c</code>).</li>
           </ul>
+          <div style="margin-top:4pt;padding:3pt 6pt;background:#fff6e5;border-left:3px solid #f2994a;font-size:9pt">
+            <strong>Cần clear:</strong> Hiện trên <code>Delivery_Order__c</code> <strong>chưa có Record Type tên <code>DLR part</code></strong> (các RT hiện có: <code>Part_Delivery_Order</code>, <code>Posm_DO</code>, <code>Accessery_DO</code>), và field loại đơn hiện có là <code>SO_Type__c</code> / <code>PO_Type__c</code>. Cần chốt: (1) Dùng <code>Part_Delivery_Order</code> + <code>SO_Type__c = 'POSM'</code> hay tạo field/RT mới? (2) DO loại này có cần chạy Approval Process trước khi Pick/Pack không? (3) Có cần mở quyền tạo/Pick/Pack DO cho Profile <code>IVC_SAL_CRS_CRS_Staff</code> không?
+          </div>
+          <div class="code-add none">
+            <strong>Cần bổ sung code:</strong> Không có, nếu SO dùng <code>Part_Sales_Order</code>: nút tạo DO từ SO (<code>lwcCreateDeliveryOrderController</code> / <code>lwcCreateDOAutoController</code>) đã tự gán RT <code>Part_Delivery_Order</code>, Pick/Pack dùng lại luồng Part. Loại POSM của DO đọc qua <code>Delivery_Order__c.SO_Type__c</code> (công thức lấy từ SO), không cần field <code>Type__c</code> mới.
+            Nếu chọn tạo RT <code>POSM</code> mới cho SO thì phải bổ sung RT này vào các chỗ đang kiểm tra cứng <code>Part_Sales_Order</code> trong 2 controller trên.
+          </div>
         </td>
       </tr>
+      <tr class="phase"><td colspan="4">Giai đoạn 3 – Goods Issue (Không Auto-Complete) &amp; Đồng bộ ERP (DMS ↔ ERP D365FO)</td></tr>
       <tr class="st-a">
-        <td class="c"><strong>B6</strong></td>
-        <td><strong>Delivery Order</strong><br><code>Approval</code> → <code>Good Issue</code></td>
-        <td><code>IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities</code> (Nguyễn Văn Tín)<br><code>IVC_AFS_PBO_IAC_HOS</code> (Lê Văn Tâm – <code>khophutung@</code>)</td>
+        <td class="c"><strong>Bước 7</strong></td>
+        <td><strong>Tạo &amp; Complete GI</strong><br><code>Packing</code> → <code>Good Issue</code></td>
+        <td><code>IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities</code> / <code>IVC_AFS_PBO_IAC_HOS</code> / Owner</td>
         <td>
           <ul style="margin:0;padding-left:14pt">
-            <li>Kho vào <strong>App AFS / CRS → Delivery Order</strong> thực hiện lần lượt <strong>Picking → Packing → Good Issue</strong> để xuất kho trên DMS.</li>
+            <li>Khi tạo GI (<code>lwcCreateGoodsIssueController.processGoodsIssue</code>) sinh bản ghi <code>Inventory_Transaction__c</code> (Record Type <code>PART_ISSUE_NOTE</code>).</li>
+            <li><strong>Quy tắc bắt buộc:</strong> Với DO có <code>Type__c = 'POSM'</code>, <strong>KHÔNG gọi Queueable <code>AutoCompletePartIssueNote</code></strong> — giữ GI ở trạng thái chờ để người phụ trách kiểm tra và bấm <strong>Complete GI</strong> thủ công.</li>
           </ul>
+          <div style="margin-top:4pt;padding:3pt 6pt;background:#fff6e5;border-left:3px solid #f2994a;font-size:9pt">
+            <strong>Cần clear:</strong> Hiện <code>lwcCreateGoodsIssueController.processGoodsIssue</code> đang tự gọi <code>AutoCompletePartIssueNote</code>; cần chặn theo điều kiện DO <code>POSM</code>. Cần chốt: (1) Ai có quyền bấm <code>Complete GI</code> và điều kiện bấm (khi xuất kho hay sau khi đi thăm xong)? (2) Nếu số lượng thực xuất ít hơn SO ban đầu thì phần dư trên SO đóng/hủy thế nào?
+          </div>
+          <div class="code-add">
+            <strong>Cần bổ sung code:</strong>
+            <ul>
+              <li><code>lwcCreateGoodsIssueController.processGoodsIssue</code>: query thêm <code>Sales_Order__r.SO_Type__c</code>; nếu là SO POSM thì <strong>không</strong> <code>enqueueJob(AutoCompletePartIssueNote)</code>, phiếu GI giữ ở <code>Draft</code> chờ Complete thủ công.</li>
+              <li>Nút <strong>Auto Complete</strong> (<code>lwcDOAutoCompleteController</code>): không cần sửa, vì hiện chỉ cho phép DO <code>Customer_Part_DO</code> và DO của SO Dropship Return. Lưu ý không mở rộng nút này cho DO POSM.</li>
+              <li>Cập nhật <code>lwcCreateGoodsIssueControllerTest</code>.</li>
+            </ul>
+          </div>
         </td>
       </tr>
-      <tr class="phase"><td colspan="4">Giai đoạn 3 – Đồng bộ ERP &amp; Hóa đơn (<code>D365FO_Hook__c</code>)</td></tr>
       <tr class="st-b">
-        <td class="c"><strong>B7</strong></td>
-        <td><strong>Tạo SO ERP &amp; nhận SalesId</strong><br><span class="src s-sync">["DMS ↔ ERP"]</span></td>
+        <td class="c"><strong>Bước 8a</strong></td>
+        <td><strong>Tạo SO trên ERP</strong><br><code>Good Issue</code><br><span class="src s-sync">["DMS → ERP"]</span></td>
         <td>Hệ thống tự động<br>(<code>D365FO profile</code>)</td>
         <td>
           <ul style="margin:0;padding-left:14pt">
-            <li><strong>Function:</strong> <code>CreateDOPart</code> (<code>DMS → ERP</code>) — <strong>Luồng: DO DMS → SO ERP.</strong> Khi phiếu xuất kho trên DMS hoàn tất, hệ thống đẩy dữ liệu sang ERP để tạo Sales Order (SO).</li>
-            <li><strong>Function:</strong> <code>Sync_ResultSO</code> (<code>ERP → DMS</code>) — <strong>Luồng: SO ERP → DO DMS.</strong> Nhận lại mã <code>SalesId</code> từ ERP lưu về Delivery Order trên DMS.</li>
+            <li><strong>Function:</strong> <code>CreateDOPart</code> — <strong>Luồng: DO DMS → SO ERP.</strong></li>
+            <li>Chỉ kích hoạt sau khi <code>Inventory_Transaction__c</code> chuyển <code>Completed</code>: <code>TriggerInventoryTransactionHandler.completePXK_Parts</code> tạo hook → <code>Batch13_SF_CreateDOPart</code> gọi <code>OMN1_ServiceAPI_CreateOrder/createSalesOrder</code>.</li>
+            <li><code>CustAccount</code> lấy theo Account trên SO DMS (Account của Visit nếu <code>Yes</code>, hoặc <code>C0055</code> nếu <code>No</code>) kèm <code>DefaultDimension</code>.</li>
           </ul>
+          <div class="code-add none">
+            <strong>Cần bổ sung code:</strong> Không có, nếu DO là <code>Part_Delivery_Order</code>: <code>TriggerInventoryTransactionHandler.completePXK_Parts</code> đã lấy <code>CustAccount</code> từ <code>Sales_Order__r.Account__r.AccountNumber</code>, <code>DefaultDimension</code> từ <code>Sales_Order__r.ERP_Default_Dimension__c</code>, <code>SalesPrice</code> từ <code>Delivery_Order_Item__c.Unit_Price__c</code>.
+            Chỉ phải sửa khi: (1) SO dùng RT mới → bổ sung RT vào điều kiện lấy <code>SalesUnit</code>; (2) câu hỏi 14 chốt đẩy Budget Code lên ERP → thêm vào payload.
+          </div>
         </td>
       </tr>
       <tr class="st-a">
-        <td class="c"><strong>B8a</strong></td>
-        <td><strong>Xuất trừ kho trên ERP</strong><br><span class="src s-sync">["DMS → ERP"]</span></td>
+        <td class="c"><strong>Bước 8b</strong></td>
+        <td><strong>Nhận mã SO ERP về DMS</strong><br><code>Good Issue</code> → <code>In Transit</code><br><span class="src s-sync">["ERP → DMS"]</span></td>
+        <td>Hệ thống tự động<br>(<code>D365FO profile</code>)</td>
+        <td>
+          <ul style="margin:0;padding-left:14pt">
+            <li><strong>Function:</strong> <code>Sync_ResultSO</code> — <strong>Luồng: SO ERP → DO DMS.</strong></li>
+            <li><code>Batch13_SF_CreateDOPart</code> / <code>Batch_SF_SyncResultSO</code> lưu mã <code>SalesId__c</code> về <code>Delivery_Order__c</code> và tự động chuyển DO sang <code>In Transit</code>.</li>
+          </ul>
+          <div class="code-add none">
+            <strong>Cần bổ sung code:</strong> Không có (dùng lại luồng Part).
+          </div>
+        </td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>Bước 8c</strong></td>
+        <td><strong>Xuất trừ kho trên ERP</strong><br><code>In Transit</code><br><span class="src s-sync">["DMS → ERP"]</span></td>
         <td>Hệ thống tự động<br>(<code>D365FO profile</code>)</td>
         <td>
           <ul style="margin:0;padding-left:14pt">
             <li><strong>Function:</strong> <code>PostPackingSlip</code> — <strong>Luồng: DO DMS → Packing Slip ERP.</strong></li>
-            <li>Khi đã có mã SO ERP, DO tự động chuyển sang <code>In Transit</code> và đẩy lệnh sang ERP để xuất trừ kho trên ERP.</li>
+            <li>Khi DO sang <code>In Transit</code> và có <code>SalesId__c</code>, <code>TriggerDeliveryOrderHandler.createHookForDO</code> tạo hook → <code>Batch_SF_IssueComplete</code> gọi <code>OMN1_ServicePackingSlip/postPackingSlip</code> để xuất trừ kho trên ERP.</li>
           </ul>
+          <div class="code-add none">
+            <strong>Cần bổ sung code:</strong> Không có (<code>createHookForDO</code> đã áp dụng cho <code>Part_Delivery_Order</code>).
+          </div>
         </td>
       </tr>
-      <tr class="st-b">
-        <td class="c"><strong>B8b</strong></td>
-        <td><strong>Đồng bộ Hóa đơn ERP</strong><br><span class="src s-sync">["ERP → DMS"]</span></td>
+      <tr class="st-a">
+        <td class="c"><strong>Bước 8d</strong></td>
+        <td><strong>Đồng bộ Hóa đơn ERP</strong><br><code>In Transit</code> → <code>Invoiced</code><br><span class="src s-sync">["ERP → DMS"]</span></td>
         <td>ACC trên ERP (<code>IVC_COA_ACC_HOD</code> / <code>IVC_COA_ACC_ACC_Staff_Accounting</code>)<br>&amp; Hệ thống (<code>D365FO profile</code>)</td>
         <td>
           <ul style="margin:0;padding-left:14pt">
             <li><strong>Function:</strong> <code>9_PostInvoice</code> — <strong>Luồng: Invoice ERP → DO DMS.</strong></li>
-            <li>Khi Kế toán (ACC) xuất hóa đơn (Post Invoice) trên ERP, thông tin hóa đơn được đồng bộ ngược về DMS.</li>
+            <li>ACC Post Invoice trên ERP → <code>TriggerHookD365FOHandle</code> chạy <code>Batch9_PostInvoice</code> gắn <code>Invoice__c</code> về DO <code>Part_Delivery_Order</code> trên DMS và cập nhật <code>ERP_Status__c = 'Invoiced'</code>.</li>
           </ul>
+          <div style="margin-top:4pt;padding:3pt 6pt;background:#fff6e5;border-left:3px solid #f2994a;font-size:9pt">
+            <strong>Cần clear:</strong> Với đơn chọn <code>No</code> (<code>C0055</code>), ERP chỉ trừ kho hay vẫn xuất hóa đơn về <code>C0055</code> (và có cần <code>9_PostInvoice</code> cho đơn không xuất hóa đơn không)?
+          </div>
+          <div class="code-add none">
+            <strong>Cần bổ sung code:</strong> Không có nếu ERP vẫn xuất hóa đơn cho cả đơn <code>C0055</code> (<code>Batch9_PostInvoice</code> đã xử lý DO <code>Part_Delivery_Order</code>).
+            Nếu câu hỏi 12 chốt đơn <code>C0055</code> không xuất hóa đơn, DO sẽ dừng ở <code>In Transit</code> → cần thêm logic đóng DO / SO cho loại đơn này.
+          </div>
         </td>
       </tr>
     </tbody>
   </table>
-
-  <h3 id="old-partial-check">1d. Thực tế trên org Partial (01/12/2026): Visit Plan, Visit, Validation &amp; Số liệu</h3>
-  <p>Kết quả đối chiếu thực tế trên org <strong>Partial</strong> (ngày <code>01/12/2026</code>) giữa dữ liệu đang chạy, hướng dẫn sử dụng hiện hành và mã nguồn trong repo:</p>
-
-  <ul>
-    <li><strong>Thứ tự tạo (Visit có trước POSM):</strong> Kiểm tra 19 phiếu <code>POSM__c</code> có gắn <code>Visit_Plan__c</code> cho thấy <strong>18 phiếu được tạo sau Visit</strong> (cùng ngày hoặc muộn hơn), 1 phiếu (<code>POSM-0028</code>) thuộc Plan chưa có Visit nào, và <strong>0 phiếu</strong> tạo trước Visit. Nguyên nhân: <code>Visit__c</code> tự sinh khi <code>Visit_Plan__c</code> chuyển sang <code>Planned</code> (API value: <code>Duyệt Kế Hoạch</code>; <code>Draft</code> có API value: <code>Hiệu Chỉnh</code>), còn <code>POSM__c</code> do người dùng tạo sau ở tab POSM của Plan (chưa có validation buộc phải có Visit).</li>
-    <li><strong>Hành vi &amp; ràng buộc trên <code>Visit_Plan__c</code> và <code>Visit__c</code>:</strong>
-      <ul>
-        <li><code>Visit_Plan__c</code>: <code>Start Date</code> chỉ được dời trong khoảng từ hôm nay đến Start Date hiện tại; <code>End Date</code> chỉ được tăng (<code>TriggerVisitPlanHandler</code>). Hủy Plan thì mọi Visit bị xóa <code>Planned Action</code>; đổi Owner gửi email cho Owner mới.</li>
-        <li><code>Visit__c</code>: Tên bắt đầu bằng <code>"V"</code> là Visit có kế hoạch, <code>"O"</code> là Visit không kế hoạch; trạng thái <code>Plan → In Progress → Completed</code> (hoặc <code>Cancelled</code>). Gán Member 1/2 gửi chuông <code>Visit_Member_Assigned</code>; đổi Owner gửi chuông <code>Visit_Owner_Changed</code>; Visit từ Survey gửi chuông <code>Visit_Survey_Created</code> cho user Dealer &amp; nhóm <code>Crs_Group</code>. Case tạo từ Visit tự điền Account, Contact, VIN, Survey, Customer Basic Data và <code>Origin = Visit Plan</code>.</li>
-        <li><strong>POSM Locate:</strong> Hiện tạm thời bỏ khỏi luồng vận hành thực tế.</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h4>Validation Rules đang cấu hình trên org Partial</h4>
-  <table class="grid">
-    <thead>
-      <tr>
-        <th style="width:16%">Object</th>
-        <th style="width:32%">Validation Rule</th>
-        <th class="c" style="width:12%">Hiệu lực</th>
-        <th>Nội dung kiểm tra</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><code>Visit__c</code></td><td><code>Prevent_Visit_Edit_Without_Approval</code></td><td class="c"><span class="ok-txt">Bật</span></td><td>Không thăm khách khi kế hoạch chưa được duyệt (chưa <code>Planned</code>).</td></tr>
-      <tr><td><code>Visit__c</code></td><td><code>Prevent_Status_Change</code></td><td class="c"><span class="ok-txt">Bật</span></td><td>Không tự chuyển sang trạng thái duyệt và đánh dấu hoàn tất.</td></tr>
-      <tr><td><code>Visit__c</code></td><td><code>Validate_Complete</code></td><td class="c"><span class="ok-txt">Bật</span></td><td>Phải nhập <code>Checkout</code> khi Complete Visit.</td></tr>
-      <tr><td><code>Visit__c</code></td><td><code>Validate_Cancel</code></td><td class="c"><span class="ok-txt">Bật</span></td><td>Phải nhập <code>Cancel Reason</code> khi hủy Visit.</td></tr>
-      <tr><td><code>Visit__c</code></td><td><code>Cannot_Modify_Day_in_Past</code></td><td class="c"><span class="new">Tắt</span></td><td>Không sửa lịch đã qua hoặc đã hoàn thành.</td></tr>
-      <tr><td><code>Visit_Plan__c</code></td><td><code>Validate_Cancel</code></td><td class="c"><span class="ok-txt">Bật</span></td><td>Phải nhập <code>Note</code> khi hủy Visit Plan.</td></tr>
-      <tr><td><code>Visit_Plan__c</code></td><td><code>Validate_Date</code></td><td class="c"><span class="ok-txt">Bật</span></td><td><code>End Date</code> phải lớn hơn hoặc bằng <code>Start Date</code>.</td></tr>
-      <tr><td><code>Visit_Plan__c</code></td><td><code>Prevent_Manual_Change_of_S2_Status</code></td><td class="c"><span class="new">Tắt</span></td><td>Không tự đổi S2 Status, phải submit duyệt.</td></tr>
-    </tbody>
-  </table>
-
-  <h4>Số liệu thực tế &amp; các điểm lệch giữa Repo – Org Partial (01/12/2026)</h4>
-  <table class="grid">
-    <thead>
-      <tr>
-        <th style="width:30%">Hạng mục</th>
-        <th>Số liệu thực tế trên org Partial</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Visit Plan</strong></td><td>65 bản ghi (38 <code>Planned</code>, 27 <code>Draft</code>)</td></tr>
-      <tr><td><strong>Visit (<code>Planned Action = V</code>)</strong></td><td>215 bản ghi (<code>Plan</code> 108, <code>Completed</code> 79, <code>In Progress</code> 27, <code>Cancelled</code> 1)</td></tr>
-      <tr><td><strong>Visit (<code>Planned Action</code> khác <code>V</code>)</strong></td><td>791 bản ghi (<code>Plan</code> 774, <code>Completed</code> 14, <code>In Progress</code> 3; 773 Visit trống Planned Action, 1 là <code>O</code>)</td></tr>
-      <tr><td><strong>POSM (phiếu xuất)</strong></td><td>20 phiếu (<code>Approved</code> 14, <code>Draft</code> 6), trong đó 19 phiếu có gắn <code>Visit_Plan__c</code></td></tr>
-      <tr><td><strong>Delivery Order của POSM</strong></td><td>15 phiếu (<code>Draft</code> 7, <code>Approval</code> 4, <code>Picking</code> 2, <code>Packing</code> 1, <code>Good Issue</code> 1); các DO kiểm tra đều không gắn <code>Sales_Order__c</code></td></tr>
-    </tbody>
-  </table>
-
-  <div class="callout warn">
-    <span class="label">Điểm cần lưu ý khi đối chiếu Repo &amp; Org</span>
-    <ul>
-      <li><strong>Comment lệch code ở <code>TriggerVisitHandler.validateComplete</code>:</strong> Comment ghi <em>"đã vô hiệu hóa tạm thời"</em> nhưng code vẫn đang chạy và vẫn chặn Complete Visit khi thiếu <code>Customer Basic Data</code>.</li>
-      <li><strong>Metadata chưa có đủ trong repo local:</strong> Trigger <code>TriggerPOSM</code> và metadata <code>Visit__c</code> đang nằm trên org Partial (chưa pull về repo); số DO thực tế sinh ra trên từng POSM và dữ liệu trên Prod (khác Record Id với Partial) chưa được đối chiếu.</li>
-    </ul>
-  </div>
 
   <!-- ========================================================================= -->
-  <!-- 2. LUỒNG MỚI DỰ ĐỊNH THIẾT KẾ                                             -->
+  <!-- 3. CÁC HẠNG MỤC KỸ THUẬT CẦN TRIỂN KHAI                                   -->
   <!-- ========================================================================= -->
-  <h2 id="new-flow" class="page-break">2. Luồng mới dự định thiết kế (Theo thảo luận Ticket #6574)</h2>
+  <h2 id="s3">3. Các hạng mục kỹ thuật cần triển khai trên DMS</h2>
 
-  <p>Trong chuỗi thảo luận trên Ticket #6574 từ ngày 26/10 đến 19/11, có <strong>2 phương án luồng mới</strong> được đưa ra bàn thảo giữa các phòng ban IVC (CRS, ACC, FLS, ITM) và đội dự án Omn1:</p>
-  <ul>
-    <li><strong>Phương án A (Đã họp &amp; thống nhất ngày 28/10 cho CRS):</strong> Xuất kho trên DMS trước khi đi thăm khách → khi DO Complete trên DMS thì đẩy sang ERP tạo SO cho Account đại diện <code>C0055</code> để xuất kho ERP → Kế toán (ACC) điều chỉnh giá, chỉnh Main Account và Post Invoice trên ERP.</li>
-    <li><strong>Phương án B (Đề xuất ngày 06/11 – 10/11 bởi anh Sam Nguyen &amp; chị Trinh ACC, muốn giống FLS):</strong> Khi đi thăm chỉ làm bước <em>tạm ứng lấy hàng</em>; sau khi đi thăm về và <strong>bấm nút Hoàn thành (Completed) trên DMS</strong> thì mới đẩy qua ERP để xuất trừ kho và xuất hóa đơn. <em>(Theo phản hồi của Như Lê ngày 19/11: phương án này hai bên chưa bàn giải pháp kỹ thuật và chưa chốt yêu cầu).</em></li>
-  </ul>
-
-  <!-- 2a -->
-  <h3 id="new-opt1">2a. Phương án A: Luồng CRS đã thống nhất ngày 28/10 (Xuất kho trước khi đi thăm)</h3>
-
-  <p>Tóm tắt toàn bộ luồng Phương án A theo <strong>App</strong> và <strong>Profile / Bộ phận</strong> thao tác ở từng bước:</p>
-
-<pre><code>┌─ GIAI ĐOẠN 1: LẬP KẾ HOẠCH &amp; DUYỆT POSM (App CRS)
-│ Bước 1    Tạo Visit Plan (bắt buộc chọn CV/LCV &amp; Phòng ban) ........ Planned
-│           ↳ App: CRS (Visit Plan) | Profile: IVC_SAL_CRS_CRS_Staff
-│ Bước 2a   Tạo POSM, thêm POSM Item &amp; bấm "Submit for Approval" ..... Submitting
-│           ↳ App: CRS (Visit Plan → tab POSM) | Profile: IVC_SAL_CRS_CRS_Staff
-│ Bước 2b   Manager CRS duyệt → Tự sinh DO (gán C0055 &amp; Dimension) ... Approved (DO: Draft)
-│           ↳ App: CRS (POSM) | Profile: IVC_SAL_CRS_HOD (Nguyễn Văn Khôi)
-│           ↳ Hệ thống tự bắn Notification: Part → AFS | Accessory/POSM → CRS
-└─
-
-┌─ GIAI ĐOẠN 2: DUYỆT &amp; XUẤT KHO TRÊN DMS (App CRS / AFS)
-│ Bước 3a   Trình &amp; duyệt DO (Marketing duyệt Posm DO / AFS duyệt Accessery DO) .. Approval
-│           ↳ App: CRS / AFS / MPR (Delivery Order)
-│           ↳ Profile: IVC_AFS_PBO_IAC_HOS (Huỳnh Hữu Phúc) / IVC_SAL_MPR_MPR_Staff_Public relations (Phan Ngọc Minh Thư)
-│ Bước 3b   Kho thực hiện Picking → Packing → Good Issue ............. Good Issue
-│           ↳ App: AFS / CRS (Delivery Order)
-│           ↳ Profile: IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities (Nguyễn Văn Tín) / IVC_AFS_PBO_IAC_HOS (Lê Văn Tâm)
-└─
-
-┌─ GIAI ĐOẠN 3: ĐỒNG BỘ ERP &amp; XUẤT HÓA ĐƠN (DMS ↔ ERP D365FO)
-│ Bước 4    DO Complete → Đẩy tạo SO Account C0055 &amp; trừ kho ERP ...... In Transit
-│           ↳ Hệ thống tự động | Profile: D365FO profile (d365fo.integration@isuzu.com)
-│ Bước 5    ACC chỉnh đơn giá, sửa Main Account &amp; Post Invoice ....... Invoiced
-│           ↳ App: ERP (D365FO) → đồng bộ về DMS | Profile: IVC_COA_ACC_HOD / IVC_COA_ACC_ACC_Staff_Accounting
-└─</code></pre>
-
-  <ul>
-    <li><strong>Chuỗi Status <code>Delivery_Order__c</code> (Phương án A):</strong> <code>Draft</code> → <code>Approval</code> → <code>Picking</code> → <code>Packing</code> → <code>Good Issue</code> → <code>In Transit</code> → <code>Invoiced</code> (Reject/Hủy → <code>Rejected</code> / <code>Cancelled</code>).</li>
-    <li>Dòng sản phẩm <strong>Tờ rơi</strong>: vẫn xuất trừ kho bình thường trên ERP nhưng <strong>không xuất hóa đơn</strong> khi Post Invoice.</li>
-  </ul>
-
-  <figure class="path-fig">
-    <svg viewBox="0 0 740 385" role="img" aria-labelledby="newFlowATitle newFlowADesc">
-      <title id="newFlowATitle">Phương án A (Chốt ngày 28/10): Path Status của POSM__c và Delivery_Order__c</title>
-      <desc id="newFlowADesc">POSM__c (gắn Visit_Plan__c có CV/LCV và Phòng ban): 1 Draft, 2 Submitting, 3 Approved. Khi POSM Approved tự sinh DO (Draft, gán Account C0055 + DefaultDimension) và bắn Noti cho AFS/CRS. Delivery_Order__c: D1 Draft, D2 Approval, D3 Picking, D4 Packing, D5 Good Issue, D6 In Transit, D7 Invoiced.</desc>
-      <defs>
-        <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
-        <marker id="arr2R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
-      </defs>
-
-      <!-- ===== OBJECT 1: POSM__c (3 chevrons) ===== -->
-      <text x="4" y="20" class="p-title">POSM (POSM__c · gắn Visit_Plan__c bắt buộc có CV/LCV &amp; Phòng ban · Path: Status__c)</text>
-      <polygon points="4,36 164,36 176,58 164,80 4,80" fill="#1f4e79"/>
-      <polygon points="178,36 338,36 350,58 338,80 178,80 190,58" fill="#1f4e79"/>
-      <polygon points="352,36 512,36 524,58 512,80 352,80 364,58" fill="#8e44ad"/>
-
-      <text x="86" y="52" class="p-no">1 (Bước 1)</text><text x="86" y="68" class="p-st">Draft</text>
-      <text x="266" y="52" class="p-no">2 (Bước 2a)</text><text x="266" y="68" class="p-st">Submitting</text>
-      <text x="440" y="52" class="p-no">3 (Bước 2b)</text><text x="440" y="68" class="p-st">Approved</text>
-
-      <!-- Nhánh Reject của POSM -->
-      <line x1="266" y1="80" x2="266" y2="108" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arr2R)"/>
-      <text x="258" y="99" class="p-lbl p-red" text-anchor="end">Reject</text>
-      <rect x="216" y="110" width="100" height="26" rx="4" fill="#6b7280"/>
-      <text x="266" y="127" class="p-st">Denied</text>
-
-      <!-- Tự động sinh DO + Bắn Noti khi POSM Approved -->
-      <path d="M440 80 V158 H54 V196" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr2)"/>
-      <text x="446" y="110" class="p-lbl"><strong>Bước 2b:</strong> Hệ thống tự sinh DO (<code>Draft</code>) + check tồn kho:</text>
-      <text x="446" y="124" class="p-lbl">• Gán sẵn <code>Dealer__c = C0055</code> &amp; <code>DefaultDimension</code> (CV/LCV + Phòng ban)</text>
-      <text x="446" y="138" class="p-lbl">• Bắn Notification: Hàng <strong>Part</strong> → user <strong>AFS</strong> | <strong>Accessory/POSM</strong> → user <strong>CRS</strong></text>
-
-      <!-- ===== OBJECT 2: Delivery_Order__c (7 chevrons) ===== -->
-      <text x="4" y="182" class="p-title">Delivery Order (Delivery_Order__c · RT Posm_DO / Accessery_DO · Path: Delivery_Status__c)</text>
-      <polygon points="4,198 100,198 110,220 100,242 4,242" fill="#1f4e79"/>
-      <polygon points="112,198 208,198 218,220 208,242 112,242 122,220" fill="#1f4e79"/>
-      <polygon points="220,198 316,198 326,220 316,242 220,242 230,220" fill="#1f4e79"/>
-      <polygon points="328,198 424,198 434,220 424,242 328,242 338,220" fill="#1f4e79"/>
-      <polygon points="436,198 532,198 542,220 532,242 436,242 446,220" fill="#8e44ad"/>
-      <polygon points="544,198 638,198 648,220 638,242 544,242 554,220" fill="#b45309"/>
-      <polygon points="650,198 726,198 736,220 726,242 650,242 660,220" fill="#6b7280"/>
-
-      <text x="54" y="214" class="p-no">D1 (Bước 3)</text><text x="54" y="230" class="p-st">Draft</text>
-      <text x="166" y="214" class="p-no">D2 (Bước 3)</text><text x="166" y="230" class="p-st">Approval</text>
-      <text x="274" y="214" class="p-no">D3 (Bước 3)</text><text x="274" y="230" class="p-st">Picking</text>
-      <text x="382" y="214" class="p-no">D4 (Bước 3)</text><text x="382" y="230" class="p-st">Packing</text>
-      <text x="490" y="214" class="p-no">D5 (Bước 4a)</text><text x="490" y="230" class="p-st">Good Issue</text>
-      <text x="596" y="214" class="p-no">D6 (Bước 4b–5)</text><text x="596" y="230" class="p-st">In Transit</text>
-      <text x="694" y="214" class="p-no">D7 (Bước 5)</text><text x="694" y="230" class="p-st">Invoiced</text>
-
-      <!-- Nhánh Reject / Cancel của DO -->
-      <line x1="54" y1="242" x2="54" y2="272" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arr2R)"/>
-      <rect x="4" y="274" width="132" height="26" rx="4" fill="#6b7280"/>
-      <text x="70" y="291" class="p-st">Rejected / Cancelled</text>
-
-      <!-- Bước 4a -> 4b: Good Issue -> In Transit -->
-      <path d="M490 242 V276 H596 V246" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr2)"/>
-      <text x="540" y="291" class="p-lbl" text-anchor="middle"><strong>Bước 4 (DMS → ERP):</strong> CreateDOPart (SO C0055)</text>
-      <text x="540" y="304" class="p-lbl" text-anchor="middle">→ Sync_ResultSO → Auto In Transit &amp; PostPackingSlip</text>
-
-      <!-- Bước 5: In Transit -> Invoiced -->
-      <path d="M615 242 V320 H694 V246" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr2)"/>
-      <text x="654" y="335" class="p-lbl" text-anchor="middle"><strong>Bước 5 (ACC trên ERP → DMS):</strong> Chỉnh giá + MA &amp; Post Invoice → Hook 9_PostInvoice</text>
-
-      <!-- Legend -->
-      <rect x="4" y="356" width="14" height="14" rx="2" fill="#1f4e79"/><text x="24" y="368" class="p-leg">IVC / PIC Kho (AFS/CRS)</text>
-      <rect x="172" y="356" width="14" height="14" rx="2" fill="#8e44ad"/><text x="192" y="368" class="p-leg">Hệ thống / Đồng bộ ERP</text>
-      <rect x="348" y="356" width="14" height="14" rx="2" fill="#b45309"/><text x="368" y="368" class="p-leg">ACC (ERP Post Invoice)</text>
-      <rect x="510" y="356" width="14" height="14" rx="2" fill="#6b7280"/><text x="530" y="368" class="p-leg">Kết thúc</text>
-      <line x1="590" y1="363" x2="616" y2="363" stroke="#c0392b" stroke-width="1.5"/><text x="622" y="368" class="p-leg">Reject</text>
-      <line x1="668" y1="363" x2="692" y2="363" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4"/><text x="698" y="368" class="p-leg">Tự động</text>
-    </svg>
-    <figcaption>Hình 2 – Phương án A (Chốt ngày 28/10): Path Status của <code>POSM__c</code> và <code>Delivery_Order__c</code> kèm các bước đồng bộ ERP.</figcaption>
-  </figure>
-
-  <p><strong>Chi tiết các quy tắc nghiệp vụ của Phương án A (chốt ngày 28/10):</strong></p>
-  <ol>
-    <li><strong>Trên từng Visit Plan (ngày / tuần / tháng):</strong>
-      <ul>
-        <li>Bắt buộc định nghĩa theo <strong>CV / LCV</strong> và định nghĩa <strong>thông tin phòng ban (Department)</strong>. Đây là thông tin bắt buộc để truyền <code>DefaultDimension</code> qua API sang ERP cũng như phục vụ báo cáo Visit trên DMS.</li>
-        <li>Người đi thăm (IVC) cập nhật danh sách quà tặng / POSM khi đi thăm khách.</li>
-      </ul>
-    </li>
-    <li><strong>Khi POSM được phê duyệt (Approved):</strong>
-      <ul>
-        <li>Hệ thống tự động tạo đơn đặt/xuất hàng và kiểm tra thông tin tồn kho trước khi tạo DO.</li>
-        <li>Hệ thống gửi thông báo (Notification) đúng PIC phụ trách kho: nếu là <strong>Part</strong> thì thông báo cho user <strong>AFS</strong>; nếu là <strong>Accessory / POSM</strong> thì thông báo cho user <strong>CRS</strong>.</li>
-      </ul>
-    </li>
-    <li><strong>Thực hiện DO xuất kho trên DMS &amp; Đẩy tích hợp ERP:</strong>
-      <ul>
-        <li>PIC liên quan thực hiện DO để xuất kho trên DMS.</li>
-        <li>Khi <strong>DO Complete</strong> (xuất kho hoàn tất) → gọi API sang ERP tự động tạo <strong>Sales Order (SO)</strong> đứng tên Account khách lẻ đại diện <strong><code>C0055</code></strong> và thực hiện xuất kho trên ERP.</li>
-      </ul>
-    </li>
-    <li><strong>Xử lý hóa đơn &amp; hạch toán chi phí của Kế toán (ACC) trên ERP:</strong>
-      <ul>
-        <li>Đối với mặt hàng <strong>Tờ rơi</strong>: trên ERP vẫn xuất trừ kho bình thường, nhưng đến bước xuất hóa đơn (Vacom) sẽ <strong>không xuất hóa đơn cho dòng (line) tờ rơi</strong>.</li>
-        <li>Trước khi Post Invoice trên ERP, Kế toán (ACC) thực hiện:
-          <ul>
-            <li>Review và cập nhật lại <strong>đơn giá</strong> trên SO line (ITM phân quyền cập nhật giá cho ACC trên ERP).</li>
-            <li>Điều chỉnh <strong>Main Account (MA)</strong> trên SO line ERP để ghi nhận đúng tài khoản chi phí trước khi Post Invoice.</li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ol>
-
-  <h4>Chi tiết từng bước Phương án A (đồng bộ theo sơ đồ &amp; Profile)</h4>
-  <table class="grid path-tb">
-    <thead>
-      <tr>
-        <th class="c" style="width:7%">Bước</th>
-        <th style="width:18%">Đối tượng &amp; Trạng thái</th>
-        <th style="width:22%">Người thực hiện</th>
-        <th>Mô tả nghiệp vụ &amp; Kết quả xử lý</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="phase"><td colspan="4">Giai đoạn 1 – Lập kế hoạch &amp; duyệt POSM (App CRS)</td></tr>
-      <tr class="st-a">
-        <td class="c"><strong>Bước 1</strong></td>
-        <td><strong>Visit Plan</strong><br>(<code>Planned</code>)</td>
-        <td><code>IVC_SAL_CRS_CRS_Staff</code><br>(Phạm Mai Trinh / Hồ Thiên Quốc)</td>
-        <td>Vào <strong>App CRS → Visit Plan</strong> tạo kế hoạch thăm khách; bắt buộc chọn phân loại <strong>CV/LCV</strong> và <strong>Phòng ban</strong> để truyền <code>DefaultDimension</code> sang ERP và phục vụ báo cáo.</td>
-      </tr>
-      <tr class="st-b">
-        <td class="c"><strong>Bước 2a</strong></td>
-        <td><strong>POSM</strong><br><code>Draft</code> → <code>Submitting</code></td>
-        <td><code>IVC_SAL_CRS_CRS_Staff</code><br>(Phạm Mai Trinh / Hồ Thiên Quốc)</td>
-        <td>Vào <strong>App CRS → Visit Plan → tab POSM</strong>, tạo phiếu POSM, thêm sản phẩm (<strong>POSM Item</strong>), nhập Budget Code và bấm <strong>Submit for Approval</strong>.</td>
-      </tr>
-      <tr class="st-a">
-        <td class="c"><strong>Bước 2b</strong></td>
-        <td><strong>POSM</strong><br><code>Submitting</code> → <code>Approved</code></td>
-        <td><code>IVC_SAL_CRS_HOD</code><br>(Nguyễn Văn Khôi)<br>→ Hệ thống tự sinh DO</td>
-        <td>Manager CRS duyệt POSM. Hệ thống kiểm tồn kho, tự sinh DO (<code>Draft</code>) gán sẵn Account đại diện <code>C0055</code> + <code>DefaultDimension</code>, đồng thời bắn Notification: hàng <strong>Part</strong> → AFS, hàng <strong>Accessory/POSM</strong> → CRS.</td>
-      </tr>
-      <tr class="phase"><td colspan="4">Giai đoạn 2 – Duyệt &amp; xuất kho trên DMS (App CRS / AFS / MPR)</td></tr>
-      <tr class="st-b">
-        <td class="c"><strong>Bước 3a</strong></td>
-        <td><strong>Delivery Order</strong><br><code>Draft</code> → <code>Approval</code></td>
-        <td><code>IVC_AFS_PBO_IAC_HOS</code> (Huỳnh Hữu Phúc – <em>Posm DO</em>)<br><code>IVC_SAL_MPR_MPR_Staff_Public relations</code> (Phan Ngọc Minh Thư – <em>Accessery DO</em>)</td>
-        <td>Vào <strong>App CRS / AFS / MPR → Delivery Order</strong>, trình và duyệt DO theo nhóm hàng (Marketing duyệt <em>Posm DO</em>, AFS duyệt <em>Accessery DO</em>).</td>
-      </tr>
-      <tr class="st-a">
-        <td class="c"><strong>Bước 3b</strong></td>
-        <td><strong>Delivery Order</strong><br><code>Approval</code> → <code>Good Issue</code></td>
-        <td><code>IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities</code> (Nguyễn Văn Tín)<br><code>IVC_AFS_PBO_IAC_HOS</code> (Lê Văn Tâm)</td>
-        <td>Kho vào <strong>App AFS / CRS → Delivery Order</strong> thực hiện <strong>Picking → Packing → Good Issue</strong> (xuất kho trên DMS trước khi đi thăm).</td>
-      </tr>
-      <tr class="phase"><td colspan="4">Giai đoạn 3 – Đồng bộ ERP &amp; xuất hóa đơn (DMS ↔ ERP D365FO)</td></tr>
-      <tr class="st-b">
-        <td class="c"><strong>Bước 4</strong></td>
-        <td><strong>Tạo SO C0055 &amp; trừ kho ERP</strong><br><span class="src s-sync">["DMS ↔ ERP"]</span></td>
-        <td>Hệ thống tự động<br>(<code>D365FO profile</code>)</td>
-        <td>
-          <ul style="margin:0;padding-left:14pt">
-            <li><strong>Function:</strong> <code>CreateDOPart</code> (<code>DMS → ERP</code>) — <strong>Luồng: DO DMS → SO ERP.</strong> Tạo SO đứng tên Account đại diện <code>C0055</code> trên ERP kèm <code>DefaultDimension</code>.</li>
-            <li><strong>Function:</strong> <code>Sync_ResultSO</code> (<code>ERP → DMS</code>) — <strong>Luồng: SO ERP → DO DMS.</strong> Nhận mã <code>SalesId</code> từ ERP về DO và tự chuyển DO sang <code>In Transit</code>.</li>
-            <li><strong>Function:</strong> <code>PostPackingSlip</code> (<code>DMS → ERP</code>) — <strong>Luồng: DO DMS → Packing Slip ERP.</strong> Xuất trừ kho trên ERP.</li>
-          </ul>
-        </td>
-      </tr>
-      <tr class="st-a">
-        <td class="c"><strong>Bước 5</strong></td>
-        <td><strong>Hóa đơn ERP → DMS</strong><br><code>In Transit</code> → <code>Invoiced</code><br><span class="src s-sync">["ERP → DMS"]</span></td>
-        <td>ACC trên ERP (<code>IVC_COA_ACC_HOD</code> / <code>IVC_COA_ACC_ACC_Staff_Accounting</code>)<br>&amp; Hệ thống (<code>D365FO profile</code>)</td>
-        <td>
-          <ul style="margin:0;padding-left:14pt">
-            <li>Trên ERP, ACC cập nhật đơn giá, chỉnh Main Account trên SO line và Post Invoice (không xuất hóa đơn cho dòng <strong>Tờ rơi</strong>).</li>
-            <li><strong>Function:</strong> <code>9_PostInvoice</code> (<code>ERP → DMS</code>) — <strong>Luồng: Invoice ERP → DO DMS.</strong> Đồng bộ hóa đơn về DO trên DMS và chuyển trạng thái <code>Invoiced</code>.</li>
-          </ul>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <!-- 2b -->
-  <h3 id="new-opt2">2b. Phương án B: Đề xuất thống nhất theo luồng FLS (06/11 – 19/11: Tạm ứng trước, hoàn thành thăm mới trừ kho ERP)</h3>
-
-  <div class="callout warn">
-    <span class="label">Bối cảnh phát sinh đề xuất (Comment ngày 06/11 của anh Sam Nguyen &amp; 10/11 của chị Trinh ACC)</span>
-    <ul>
-      <li><strong>Vấn đề bất cập giữa các phòng ban:</strong> Cùng một nghiệp vụ đi thăm khách hàng nhưng giữa <strong>CRS</strong> và <strong>các phòng ban còn lại (FLS)</strong> đang có quy trình ngược nhau ở công đoạn xuất hàng hóa:
+  <div class="callout ok">
+    <span class="label">Danh sách công việc kỹ thuật theo luồng đã chốt</span>
+    <ol>
+      <li><strong>Hiển thị <code>AccountNumber</code> khi chọn khách thăm:</strong> Cập nhật giao diện/lookup chọn khách thăm trong Visit Plan / Visit để hiển thị kèm <code>AccountNumber</code>.</li>
+      <li><strong>Bổ sung field <code>Xuất hóa đơn</code> trên POSM / dòng quà theo khách:</strong> Kiểu Checkbox hoặc Picklist <code>Yes / No</code>, <strong>giá trị mặc định là <code>Yes</code></strong>.</li>
+      <li><strong>Record Type <code>POSM</code> trên <code>Sales_Order__c</code> &amp; logic tự sinh SO khi duyệt POSM:</strong>
         <ul>
-          <li><strong>Luồng CRS (Phương án A):</strong> Xuất kho ngay trước khi đi thăm khách, nhưng đến cuối tháng mới tập hợp để xuất hóa đơn thăm khách → dẫn đến <strong>xảy ra lệch kho trên hệ thống</strong> và phải tạo tới 2 quy trình khác nhau trên hệ thống.</li>
-          <li><strong>Luồng FLS:</strong> Khi đi thăm chỉ làm thủ tục <strong>tạm ứng lấy hàng đi thăm khách</strong>. Khi đi thăm về xong và <strong>bấm nút Hoàn thành (Completed) bên DMS</strong> thì lúc này hệ thống mới chạy tích hợp qua ERP để <strong>xuất trừ kho và xuất hóa đơn</strong> theo số thực tế.</li>
+          <li>Khi <code>POSM__c</code> chuyển <code>Approved</code>, tự động sinh SO (<code>RecordType = POSM</code>) riêng cho từng khách hàng (kể cả <code>C0055</code>).</li>
+          <li><code>Xuất hóa đơn = Yes</code> → gán <code>Account__c</code> của khách trên Visit; <code>Xuất hóa đơn = No</code> → gán <code>Account__c = C0055</code>.</li>
         </ul>
       </li>
-      <li><strong>Ý kiến từ ACC (Chị Phạm Mai Trinh – 10/11):</strong> <em>"@Nhu Le (Omn1) e xây dựng luồng theo giống FLS giúp chị nha"</em>.</li>
-      <li><strong>Phản hồi từ BA Omn1 (Như Lê – 19/11):</strong> Buổi họp 28/10 mới chỉ thống nhất giải pháp cho luồng CRS (Phương án A). Việc thống nhất quy trình giữa CRS và FLS theo hướng tạm ứng hàng – hoàn thành thăm khách mới trừ kho và xuất hóa đơn thì <strong>hai bên chưa bàn giải pháp kỹ thuật và chưa chốt yêu cầu</strong>.</li>
-    </ul>
+      <li><strong>Tạo manual DO từ SO (<code>RecordType = DLR part</code>, <code>Type = POSM</code>):</strong> Cho phép user tạo DO thủ công từ SO <code>POSM</code> và owner/nhân viên tự thực hiện Picking, Packing.</li>
+      <li><strong>Tắt tự động Complete GI:</strong> Khi tạo Goods Issue (<code>Inventory_Transaction__c</code>) cho DO thuộc luồng này, không chạy Queueable/trigger tự động Complete GI; chỉ đẩy hook <code>CreateDOPart</code> lên ERP sau khi user/kho thực hiện <strong>Complete GI</strong>.</li>
+      <li><strong>Đảm bảo đồng bộ ERP &amp; <code>9_PostInvoice</code>:</strong> Kiểm tra payload <code>CreateDOPart</code> truyền đúng Account (<code>AccountNumber</code> của khách hoặc <code>C0055</code>), Dimension và <code>Batch9_PostInvoice</code> gắn được hóa đơn về DO <code>DLR part (POSM)</code>.</li>
+    </ol>
   </div>
 
-  <p>Tóm tắt toàn bộ luồng Phương án B (mô hình tạm ứng giống FLS) theo <strong>App</strong> và <strong>Profile / Bộ phận</strong> thao tác ở từng bước:</p>
-
-<pre><code>┌─ GIAI ĐOẠN 1: LẬP KẾ HOẠCH &amp; TẠM ỨNG HÀNG ĐI THĂM (Chưa đẩy ERP)
-│ Bước 1    Tạo Visit Plan (CV/LCV &amp; Phòng ban) → Duyệt Planned ...... Planned (tự sinh Visit)
-│           ↳ App: CRS (Visit Plan) | Profile: IVC_SAL_CRS_CRS_Staff
-│ Bước 2a   Tạo POSM, thêm POSM Item &amp; bấm "Submit for Approval" ..... Submitting
-│           ↳ App: CRS (Visit Plan → tab POSM) | Profile: IVC_SAL_CRS_CRS_Staff
-│ Bước 2b   Manager CRS duyệt → Tự tạo SO tạm ứng &amp; DO (nếu đủ tồn) .. Approved (DO: Draft)
-│           ↳ App: CRS (POSM) | Profile: IVC_SAL_CRS_HOD (Nguyễn Văn Khôi)
-│           ↳ Hệ thống tự báo AFS (Part) / CRS (Accessory)
-│ Bước 2c   Duyệt DO, Picking, Packing &amp; giao hàng Tạm ứng (giữ chỗ) . Packing (giữ chỗ DMS)
-│           ↳ App: CRS / AFS / MPR (Delivery Order)
-│           ↳ Profile: IVC_AFS_PBO_IAC_HOS (Huỳnh Hữu Phúc) / IVC_SAL_MPR_MPR_Staff_Public relations (Phan Ngọc Minh Thư)
-│                      Kho: IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities (Nguyễn Văn Tín) / IVC_AFS_PBO_IAC_HOS (Lê Văn Tâm)
-└─
-
-┌─ GIAI ĐOẠN 2: ĐI THĂM KHÁCH &amp; GHI NHẬN QUÀ THỰC TẾ (App CRS)
-│ Bước 3a   Thực hiện từng Visit &amp; ghi số quà thực tế tặng khách ..... In Progress → Completed
-│           ↳ App: CRS (Visit Plan → Visit) | Profile: IVC_SAL_CRS_CRS_Staff
-│ Bước 3b   Hệ thống kiểm tra mọi Visit của Plan đã Completed/Cancelled
-└─
-
-┌─ GIAI ĐOẠN 3: BẤM HOÀN THÀNH, TRỪ KHO &amp; ĐỒNG BỘ ERP
-│ Bước 4    Người có quyền bấm nút "Hoàn thành" ...................... Good Issue → In Transit
-│           ↳ App: CRS (Visit Plan) | Profile: IVC_SAL_CRS_CRS_Staff / IVC_SAL_CRS_HOD (theo phân quyền)
-│           ↳ Hệ thống (D365FO profile) trừ kho DMS theo tổng quà thực tế, nhả giữ chỗ dư &amp; đẩy tạo SO C0055 + trừ kho ERP
-└─
-
-┌─ GIAI ĐOẠN 4: XUẤT HÓA ĐƠN TRÊN ERP (ERP D365FO → DMS)
-│ Bước 5    ACC chỉnh đơn giá, sửa Main Account &amp; Post Invoice ....... Invoiced
-│           ↳ App: ERP (D365FO) → đồng bộ về DMS | Profile: IVC_COA_ACC_HOD / IVC_COA_ACC_ACC_Staff_Accounting
-└─</code></pre>
-
-  <ul>
-    <li><strong>Điểm khác biệt cốt lõi so với Phương án A:</strong> Toàn bộ giai đoạn xuất hàng đi thăm chỉ <strong>tạm ứng &amp; giữ chỗ tồn kho trên DMS</strong>; chỉ khi mọi <code>Visit__c</code> hoàn tất và bấm <strong>Hoàn thành</strong> thì DMS mới trừ kho thực tế và đẩy sang ERP.</li>
-  </ul>
-
-  <figure class="path-fig">
-    <svg viewBox="0 0 740 465" role="img" aria-labelledby="newFlowBTitle newFlowBDesc">
-      <title id="newFlowBTitle">Phương án B (Đề xuất theo luồng FLS): Path Status của POSM__c, Visit__c và Delivery_Order__c</title>
-      <desc id="newFlowBDesc">POSM__c: 1 Draft, 2 Submitting, 3 Approved (duyệt tạm ứng hàng đi thăm, chưa đẩy ERP). Visit__c: V1 Plan, V2 In Progress (phân bổ quà thực tế POSM_Locate__c), V3 Completed. Khi Visit sang Completed mới kích hoạt Delivery_Order__c ở D5 Good Issue đẩy hook CreateDOPart lên ERP tạo SO C0055, sang D6 In Transit trừ kho ERP và D7 Invoiced.</desc>
-      <defs>
-        <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
-        <marker id="arr3R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
-      </defs>
-
-      <!-- ===== OBJECT 1: POSM__c (3 chevrons) ===== -->
-      <text x="4" y="20" class="p-title">POSM (POSM__c · gắn Visit_Plan__c · Bước 1: Duyệt tạm ứng hàng đi thăm, CHƯA đẩy ERP)</text>
-      <polygon points="4,34 154,34 166,56 154,78 4,78" fill="#1f4e79"/>
-      <polygon points="168,34 318,34 330,56 318,78 168,78 180,56" fill="#1f4e79"/>
-      <polygon points="332,34 482,34 494,56 482,78 332,78 344,56" fill="#1f4e79"/>
-
-      <text x="80" y="50" class="p-no">1 (Bước 1a)</text><text x="80" y="66" class="p-st">Draft</text>
-      <text x="248" y="50" class="p-no">2 (Bước 1b)</text><text x="248" y="66" class="p-st">Submitting</text>
-      <text x="412" y="50" class="p-no">3 (Bước 1c)</text><text x="412" y="66" class="p-st">Approved</text>
-
-      <!-- POSM Approved -> Tạm ứng hàng đi thăm -->
-      <path d="M412 78 V106 H248 V140" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr3)"/>
-      <text x="420" y="96" class="p-lbl"><strong>Bước 1c:</strong> Kho giao hàng <strong>Tạm ứng</strong> cho người đi thăm (chưa gọi ERP)</text>
-
-      <!-- ===== OBJECT 2: Visit__c (3 chevrons) ===== -->
-      <text x="4" y="128" class="p-title">Visit (Visit__c · Path: Visit_Status__c · Bước 2 &amp; 3: Đi thăm khách, ghi nhận số quà thực tặng &amp; bấm Hoàn thành)</text>
-      <polygon points="4,142 154,142 166,164 154,186 4,186" fill="#1f4e79"/>
-      <polygon points="168,142 338,142 350,164 338,186 168,186 180,164" fill="#1f4e79"/>
-      <polygon points="352,142 512,142 524,164 512,186 352,186 364,164" fill="#8e44ad"/>
-
-      <text x="80" y="158" class="p-no">V1 (Bước 2a)</text><text x="80" y="174" class="p-st">Plan</text>
-      <text x="258" y="158" class="p-no">V2 (Bước 2b: POSM_Locate__c)</text><text x="258" y="174" class="p-st">In Progress</text>
-      <text x="438" y="158" class="p-no">V3 (Bước 3: Bấm Hoàn thành)</text><text x="438" y="174" class="p-st">Completed</text>
-
-      <!-- Nhánh Cancel của Visit -->
-      <line x1="80" y1="186" x2="80" y2="210" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arr3R)"/>
-      <rect x="30" y="212" width="100" height="24" rx="4" fill="#6b7280"/>
-      <text x="80" y="228" class="p-st">Cancelled</text>
-
-      <!-- Visit Completed -> Kích hoạt DO xuất trừ kho & đẩy ERP -->
-      <path d="M438 186 V250 H490 V284" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr3)"/>
-      <text x="446" y="216" class="p-lbl"><strong>Bước 3 → Bước 4:</strong> Khi bấm <code>Completed</code> trên Visit / Visit Plan</text>
-      <text x="446" y="230" class="p-lbl">→ Chốt số lượng thực xuất trên DO &amp; kích hoạt đẩy sang ERP</text>
-
-      <!-- ===== OBJECT 3: Delivery_Order__c (7 chevrons) ===== -->
-      <text x="4" y="272" class="p-title">Delivery Order (Delivery_Order__c · RT Posm_DO / Accessery_DO · Path: Delivery_Status__c)</text>
-      <polygon points="4,286 100,286 110,308 100,330 4,330" fill="#1f4e79"/>
-      <polygon points="112,286 208,286 218,308 208,330 112,330 122,308" fill="#1f4e79"/>
-      <polygon points="220,286 316,286 326,308 316,330 220,330 230,308" fill="#1f4e79"/>
-      <polygon points="328,286 424,286 434,308 424,330 328,330 338,308" fill="#1f4e79"/>
-      <polygon points="436,286 532,286 542,308 532,330 436,330 446,308" fill="#8e44ad"/>
-      <polygon points="544,286 638,286 648,308 638,330 544,330 554,308" fill="#b45309"/>
-      <polygon points="650,286 726,286 736,308 726,330 650,330 660,308" fill="#6b7280"/>
-
-      <text x="54" y="302" class="p-no">D1 (Tạm ứng)</text><text x="54" y="318" class="p-st">Draft</text>
-      <text x="166" y="302" class="p-no">D2 (Tạm ứng)</text><text x="166" y="318" class="p-st">Approval</text>
-      <text x="274" y="302" class="p-no">D3 (Tạm ứng)</text><text x="274" y="318" class="p-st">Picking</text>
-      <text x="382" y="302" class="p-no">D4 (Tạm ứng)</text><text x="382" y="318" class="p-st">Packing</text>
-      <text x="490" y="302" class="p-no">D5 (Bước 4a)</text><text x="490" y="318" class="p-st">Good Issue</text>
-      <text x="596" y="302" class="p-no">D6 (Bước 4b)</text><text x="596" y="318" class="p-st">In Transit</text>
-      <text x="694" y="302" class="p-no">D7 (Bước 5)</text><text x="694" y="318" class="p-st">Invoiced</text>
-
-      <!-- Bước 4a -> 4b -> 5 ở dưới thanh DO -->
-      <path d="M490 330 V362 H596 V334" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr3)"/>
-      <text x="540" y="376" class="p-lbl" text-anchor="middle"><strong>Bước 4 (DMS → ERP):</strong> CreateDOPart (SO C0055)</text>
-      <text x="540" y="389" class="p-lbl" text-anchor="middle">→ Sync_ResultSO → Auto In Transit &amp; PostPackingSlip</text>
-
-      <path d="M615 330 V405 H694 V334" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr3)"/>
-      <text x="654" y="420" class="p-lbl" text-anchor="middle"><strong>Bước 5 (ACC trên ERP → DMS):</strong> Post Invoice → 9_PostInvoice</text>
-
-      <!-- Legend -->
-      <rect x="4" y="440" width="14" height="14" rx="2" fill="#1f4e79"/><text x="24" y="452" class="p-leg">IVC (Người đi thăm / Kho)</text>
-      <rect x="178" y="440" width="14" height="14" rx="2" fill="#8e44ad"/><text x="198" y="452" class="p-leg">Hệ thống / Đồng bộ ERP</text>
-      <rect x="350" y="440" width="14" height="14" rx="2" fill="#b45309"/><text x="370" y="452" class="p-leg">ACC (ERP Post Invoice)</text>
-      <rect x="510" y="440" width="14" height="14" rx="2" fill="#6b7280"/><text x="530" y="452" class="p-leg">Kết thúc</text>
-      <line x1="590" y1="447" x2="616" y2="447" stroke="#c0392b" stroke-width="1.5"/><text x="622" y="452" class="p-leg">Hủy</text>
-      <line x1="658" y1="447" x2="684" y2="447" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4"/><text x="690" y="452" class="p-leg">Tự động</text>
-    </svg>
-    <figcaption>Hình 3 – Phương án B (Đề xuất giống FLS): Path Status của 3 Object <code>POSM__c</code>, <code>Visit__c</code> và <code>Delivery_Order__c</code> (chỉ đẩy ERP khi Visit chuyển sang <code>Completed</code>).</figcaption>
-  </figure>
-
-  <h4>Chi tiết từng bước Phương án B (đồng bộ theo sơ đồ &amp; Profile)</h4>
-  <table class="grid path-tb">
-    <thead>
-      <tr>
-        <th class="c" style="width:7%">Bước</th>
-        <th style="width:22%">Người thực hiện</th>
-        <th>Mô tả nghiệp vụ &amp; Kết quả xử lý</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="phase"><td colspan="3">Giai đoạn 1 – Lập kế hoạch &amp; tạm ứng hàng đi thăm (chưa đẩy ERP)</td></tr>
-      <tr class="st-a"><td class="c"><strong>Bước 1</strong></td><td><code>IVC_SAL_CRS_CRS_Staff</code><br>(Phạm Mai Trinh / Hồ Thiên Quốc)</td><td>Lập <code>Visit_Plan__c</code> trong <strong>App CRS</strong>, khai báo loại <strong>CV/LCV</strong> và <strong>Phòng ban</strong>, chuyển trạng thái sang <code>Planned</code>. Hệ thống tự sinh các <code>Visit__c</code> (mỗi khách một Visit; Visit là đơn vị đi thăm và là nơi ghi nhận quà thực tế tặng khách).</td></tr>
-      <tr class="st-b"><td class="c"><strong>Bước 2a</strong></td><td><code>IVC_SAL_CRS_CRS_Staff</code><br>(Phạm Mai Trinh / Hồ Thiên Quốc)</td><td>Song song với Visit: vào <strong>App CRS → Visit Plan → tab POSM</strong>, tạo <code>POSM__c</code>, thêm <code>POSM_Item__c</code> và bấm Submit.</td></tr>
-      <tr class="st-a"><td class="c"><strong>Bước 2b</strong></td><td><code>IVC_SAL_CRS_HOD</code> (Nguyễn Văn Khôi)<br>→ Hệ thống tự động</td><td>Manager CRS duyệt POSM (<code>Approved</code>). Hệ thống tự tạo <strong>SO tạm ứng (<code>Sales_Order__c</code>)</strong> gắn <code>POSM__c</code> &amp; <code>Visit_Plan__c</code>, tách Part &amp; Accessory, copy CV/LCV và Phòng ban sang SO; báo <strong>AFS</strong> (Part) / <strong>CRS</strong> (Accessory). Kiểm tồn kho từng dòng: đủ thì tạo DO, thiếu thì báo người phụ trách và không tạo DO cho dòng thiếu.</td></tr>
-      <tr class="st-b"><td class="c"><strong>Bước 2c</strong></td><td>Duyệt: <code>IVC_AFS_PBO_IAC_HOS</code> / <code>IVC_SAL_MPR_MPR_Staff_Public relations</code><br>Kho: <code>IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities</code> / <code>IVC_AFS_PBO_IAC_HOS</code></td><td>Duyệt DO, Picking, Packing, giao hàng cho người đi thăm (<strong>tạm ứng</strong>). Tồn kho DMS chỉ <strong>giữ chỗ</strong>; chưa gửi ERP, chưa xuất hóa đơn.</td></tr>
-      <tr class="phase"><td colspan="3">Giai đoạn 2 – Đi thăm khách &amp; ghi nhận quà thực tế (App CRS)</td></tr>
-      <tr class="st-a"><td class="c"><strong>Bước 3a</strong></td><td><code>IVC_SAL_CRS_CRS_Staff</code><br>(Phạm Mai Trinh / Hồ Thiên Quốc)</td><td>Thực hiện từng Visit (<code>In Progress → Completed</code>) trong <strong>App CRS → Visit Plan → Visit</strong>. Mỗi Visit ghi số quà thực tế đã tặng khách của Visit đó, gắn với Visit và khách hàng.</td></tr>
-      <tr class="st-b"><td class="c"><strong>Bước 3b</strong></td><td>Hệ thống tự động</td><td>Kiểm tra mọi Visit của Plan đã <code>Completed</code> hoặc <code>Cancelled</code>. Còn Visit chưa xong thì chưa cho bấm Hoàn thành.</td></tr>
-      <tr class="phase"><td colspan="3">Giai đoạn 3 – Bấm Hoàn thành, trừ kho &amp; đồng bộ ERP</td></tr>
-      <tr class="st-a"><td class="c"><strong>Bước 4</strong></td><td><code>IVC_SAL_CRS_CRS_Staff</code> / <code>IVC_SAL_CRS_HOD</code> (theo phân quyền) &amp; Hệ thống (<code>D365FO profile</code>)</td><td>
-        <ul style="margin:0;padding-left:14pt">
-          <li>Bấm nút <strong>Hoàn thành</strong> trên Visit Plan. Số trừ kho DMS bằng tổng quà thực tế ghi trên các Visit; phần tạm ứng còn dư được <strong>nhả giữ chỗ</strong>; DO sang <code>Good Issue</code>.</li>
-          <li><strong>Function:</strong> <code>CreateDOPart</code> (<code>DMS → ERP</code>) — <strong>Luồng: DO DMS → SO ERP.</strong> Tạo SO trên ERP cho Account đại diện <code>C0055</code>.</li>
-          <li><strong>Function:</strong> <code>Sync_ResultSO</code> (<code>ERP → DMS</code>) — <strong>Luồng: SO ERP → DO DMS.</strong> Nhận mã <code>SalesId</code> về DO và chuyển <code>In Transit</code>.</li>
-          <li><strong>Function:</strong> <code>PostPackingSlip</code> (<code>DMS → ERP</code>) — <strong>Luồng: DO DMS → Packing Slip ERP.</strong> Xuất trừ kho trên ERP.</li>
-        </ul>
-      </td></tr>
-      <tr class="phase"><td colspan="3">Giai đoạn 4 – Xuất hóa đơn trên ERP (ERP D365FO → DMS)</td></tr>
-      <tr class="st-b"><td class="c"><strong>Bước 5</strong></td><td>ACC trên ERP<br>(<code>IVC_COA_ACC_HOD</code> / <code>IVC_COA_ACC_ACC_Staff_Accounting</code>)<br>&amp; Hệ thống (<code>D365FO profile</code>)</td><td>
-        <ul style="margin:0;padding-left:14pt">
-          <li>Trên ERP: ACC xem lại và cập nhật đơn giá, chỉnh Main Account trên SO line, Post Invoice. Dòng <strong>Tờ rơi</strong> xuất kho nhưng không xuất hóa đơn.</li>
-          <li><strong>Function:</strong> <code>9_PostInvoice</code> (<code>ERP → DMS</code>) — <strong>Luồng: Invoice ERP → DO DMS.</strong> Đồng bộ hóa đơn về DO trên DMS và chuyển trạng thái <code>Invoiced</code>.</li>
-        </ul>
-      </td></tr>
-    </tbody>
-  </table>
-
-  <h4>Hiện trạng trên Partial vs. Việc cần làm nếu triển khai Phương án B</h4>
-  <table class="grid">
-    <thead>
-      <tr>
-        <th style="width:20%">Hạng mục</th>
-        <th style="width:38%">Hiện trạng trên org Partial</th>
-        <th>Cần bổ sung / chỉnh sửa</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>POSM duyệt → SO</strong></td><td>Duyệt xong tự tạo DO trực tiếp; các DO kiểm tra không gắn SO.</td><td>Thêm bước tạo SO tạm ứng, thêm lookup <code>POSM__c</code> &amp; <code>Visit_Plan__c</code> trên <code>Sales_Order__c</code>.</td></tr>
-      <tr><td><strong>CV/LCV &amp; Phòng ban</strong></td><td><code>Visit_Plan__c</code> chưa có trường này; <code>POSM__c</code> có <code>Department__c</code>; <code>Sales_Order__c</code> có <code>Visit_Type</code> (<code>CVV/LCV</code>), <code>SO_Department</code> &amp; <code>ERP_Default_Dimension</code>.</td><td>Thêm field loại xe và phòng ban trên <code>Visit_Plan__c</code>, copy xuống POSM, SO, DO để gửi API ERP và làm báo cáo.</td></tr>
-      <tr><td><strong>Kiểm tồn kho</strong></td><td><code>POSM_Item__c</code> hiển thị On Hand khi thêm sản phẩm; chưa chặn khi tạo DO.</td><td>Kiểm tồn kho từng dòng trước khi tạo DO, báo khi thiếu hàng.</td></tr>
-      <tr><td><strong>Quà thực tế theo Visit</strong></td><td>Chưa có chỗ ghi quà tặng theo từng Visit đang dùng (<code>POSM_Locate__c</code> tạm bỏ). Object con của Visit hiện có: Case, Customer Basic Data, Survey Result, Visit Information, <code>Sales_Order_Line_Temp__c</code>.</td><td>Thêm bản ghi quà thực tế con của Visit (<code>Visit</code>, <code>Customer</code>, <code>Product</code>, <code>Quantity</code>): có thể dùng lại <code>POSM_Locate__c</code> (đã có đúng các field này) hoặc tạo object mới.</td></tr>
-      <tr><td><strong>Visit làm điều kiện</strong></td><td>Visit tự sinh khi Planned; Complete cần Checkout &amp; Customer Basic Data; chưa nối Visit Completed với DO/xuất kho.</td><td>Dùng trạng thái <code>Completed</code>/<code>Cancelled</code> của toàn bộ Visit trong Plan làm điều kiện bật nút Hoàn thành; kiểm tra lại rule <code>Customer Basic Data</code> tránh vướng Visit không cần ghi quà.</td></tr>
-      <tr><td><strong>Truy vết SO với Visit</strong></td><td><code>Sales_Order_Line_Temp__c</code> đã có Visit, Customer, SO (đang dùng cho claim hỗ trợ thăm khách).</td><td>Cân nhắc dùng lại để truy vết dòng quà thuộc Visit nào, hoặc tạo dòng riêng cho SO tạm ứng.</td></tr>
-      <tr><td><strong>Nút Hoàn thành &amp; ERP</strong></td><td>Chưa có nút Hoàn thành; SO có trạng thái Sync ERP nhưng chưa có luồng tạo SO <code>C0055</code> từ DO của POSM.</td><td>Thêm nút Hoàn thành có điều kiện + phân quyền; tạo SO <code>C0055</code> khi Hoàn thành; đánh dấu dòng tờ rơi không xuất hóa đơn; ITM phân quyền sửa giá cho ACC.</td></tr>
-    </tbody>
-  </table>
-
-  <!-- 2c -->
-  <h3 id="compare">2c. Bảng so sánh trực diện: Code DMS hiện tại vs. Phương án CRS (28/10) vs. Phương án FLS</h3>
-
-  <table class="grid">
-    <thead>
-      <tr>
-        <th style="width:20%">Tiêu chí đối chiếu</th>
-        <th style="width:26%">1. Codebase DMS hiện tại<br><span class="src s-pol">Đã code sẵn</span></th>
-        <th style="width:27%">2. Phương án A – Luồng CRS<br><span class="src s-conv">Chốt họp 28/10</span></th>
-        <th style="width:27%">3. Phương án B – Luồng FLS<br><span class="src s-dx">Chị Trinh &amp; Sam đề xuất</span></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Thời điểm đẩy ERP tạo SO &amp; trừ kho</strong></td>
-        <td>Ngay khi <strong>DO xuất kho (Goods Issue / Completed)</strong> trên DMS (trước khi đi thăm).</td>
-        <td>Ngay khi <strong>DO Complete</strong> trên DMS (trước khi đi thăm).</td>
-        <td>Sau khi đi thăm về, bấm nút <strong>Hoàn thành (Completed)</strong> thăm khách trên DMS.</td>
-      </tr>
-      <tr>
-        <td><strong>Trạng thái hàng khi đang đi thăm</strong></td>
-        <td>Đã xuất trừ kho DMS và đã gọi <code>PostPackingSlip</code> trừ kho ERP.</td>
-        <td>Đã xuất trừ kho DMS &amp; ERP; cuối tháng ACC gom xuất hóa đơn.</td>
-        <td>Hàng ở trạng thái <strong>Tạm ứng</strong>; chưa trừ kho &amp; chưa xuất hóa đơn trên ERP.</td>
-      </tr>
-      <tr>
-        <td><strong>Đơn trung gian trên DMS</strong></td>
-        <td><code>Visit_Plan__c</code> → <code>POSM__c</code> → tự sinh <code>Delivery_Order__c</code> (không qua <code>Sales_Order__c</code> trên DMS).</td>
-        <td><code>Visit_Plan__c</code> → <code>POSM__c</code> (hoặc SO) → <code>Delivery_Order__c</code>.</td>
-        <td>Cần định nghĩa bước giữ hàng tạm ứng (Reservation / Transfer tạm ứng) và bước chốt số thực xuất khi Complete.</td>
-      </tr>
-      <tr>
-        <td><strong>Account khách hàng trên SO ERP</strong></td>
-        <td><span class="new">[Đang thiếu]</span> Lấy <code>DO.Dealer__r.AccountNumber</code> nhưng khi tạo DO từ POSM đang comment <code>//Dealer__c</code>.</td>
-        <td>Account khách lẻ đại diện cố định: <strong><code>C0055</code></strong>.</td>
-        <td>Account khách lẻ đại diện: <strong><code>C0055</code></strong> (hoặc theo cấu hình phòng ban).</td>
-      </tr>
-      <tr>
-        <td><strong>Thông tin CV/LCV &amp; Phòng ban (Dimension)</strong></td>
-        <td><span class="new">[Đang thiếu]</span> <code>POSM__c</code> có <code>Department__c</code> nhưng <code>Visit_Plan__c</code> chưa có CV/LCV và Hook ERP chưa lấy Dimension từ POSM/Visit Plan.</td>
-        <td>Bắt buộc định nghĩa <strong>CV/LCV</strong> &amp; <strong>Phòng ban</strong> trên <code>Visit_Plan__c</code> để truyền qua API ERP &amp; làm Report.</td>
-        <td>Tương tự Phương án A (cần CV/LCV &amp; Phòng ban để hạch toán chi phí).</td>
-      </tr>
-      <tr>
-        <td><strong>Thông báo cho PIC kho (AFS / CRS)</strong></td>
-        <td><span class="new">[Đang thiếu]</span> Tự tạo DO nhưng chưa bắn Notification cho AFS hay CRS.</td>
-        <td>POSM duyệt → tự bắn Noti: hàng <strong>Part</strong> báo <strong>AFS</strong>, hàng <strong>Accessory/POSM</strong> báo <strong>CRS</strong>.</td>
-        <td>Cần chốt thông báo ở bước duyệt tạm ứng và bước hoàn thành thăm khách.</td>
-      </tr>
-      <tr>
-        <td><strong>Nhận Hóa đơn từ ERP về DMS (Hook <code>9_PostInvoice</code>)</strong></td>
-        <td><span class="new">[Đang sót]</span> <code>Batch9_PostInvoice</code> chỉ gắn Invoice vào DO cho <code>Part_Delivery_Order</code>, đang bỏ sót <code>Posm_DO</code> &amp; <code>Accessery_DO</code>.</td>
-        <td>ACC chỉnh giá + Main Account &amp; Post Invoice trên ERP (không invoice line tờ rơi) → đồng bộ về DO trên DMS.</td>
-        <td>Chỉ xuất trừ kho và xuất hóa đơn sau khi Visit / Visit Plan chuyển sang <code>Completed</code>.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <!-- 2d: Webhooks & Đồng bộ DMS <-> ERP -->
-  <h3 id="webhooks">2d. Chi tiết các bước đồng bộ DMS ↔ ERP &amp; Trạng thái Webhook trong Codebase</h3>
-
-  <div class="callout note">
-    <span class="label">Kết luận về Webhook / API đồng bộ</span>
-    Trong luồng mới dự định thiết kế có <strong>4 bước đồng bộ qua lại giữa DMS và ERP</strong> (2 bước <code>DMS → ERP</code> và 2 bước <code>ERP → DMS</code>). <strong>Cả 4 Webhook / Batch Callout này ĐỀU ĐÃ TỒN TẠI SẴN trong codebase</strong>, hoàn toàn <strong>KHÔNG cần viết mới bất kỳ Webhook hay Endpoint API nào</strong>, mà chỉ cần chỉnh sửa vài dòng mapping dữ liệu đầu vào/đầu ra trên class có sẵn.
-  </div>
+  <!-- ========================================================================= -->
+  <!-- 4. CÁC CÂU HỎI CẦN CHỐT & ĐỀ XUẤT TRẢ LỜI                                -->
+  <!-- ========================================================================= -->
+  <h2 id="s4">4. Các câu hỏi cần chốt &amp; Đề xuất trả lời</h2>
 
   <table class="grid path-tb">
     <thead>
       <tr>
         <th class="c" style="width:4%">#</th>
-        <th style="width:14%">Bước đồng bộ &amp; Chiều</th>
-        <th style="width:14%">Luồng</th>
-        <th style="width:14%">Function trên<br><code>D365FO_Hook__c</code></th>
-        <th style="width:23%">Class xử lý &amp; Endpoint ERP</th>
-        <th>Trạng thái trong Codebase &amp; Việc cần làm</th>
+        <th style="width:42%">Câu hỏi cần chốt với IVC</th>
+        <th>Đề xuất trả lời (hướng triển khai tối ưu trên DMS)</th>
       </tr>
     </thead>
     <tbody>
       <tr class="st-a">
         <td class="c"><strong>1</strong></td>
-        <td><strong>Tạo SO cho Account đại diện <code>C0055</code> trên ERP</strong><br><span class="src s-sync">["DMS → ERP"]</span></td>
-        <td>Luồng: DO DMS → SO ERP.</td>
-        <td><code>CreateDOPart</code></td>
-        <td>
-          <ul style="margin:0;padding-left:14pt">
-            <li><strong>Tạo Hook:</strong> <code>TriggerInventoryTransactionHandler.completePXK_Parts</code> (khi phiếu xuất kho của DO chuyển <code>Completed</code>)</li>
-            <li><strong>Dispatcher:</strong> <code>TriggerHookD365FOHandle</code></li>
-            <li><strong>Batch Callout:</strong> <code>Batch13_SF_CreateDOPart</code></li>
-            <li><strong>Endpoint ERP:</strong> <code>OMN1_ServiceAPI_CreateOrder/createSalesOrder</code></li>
-          </ul>
-        </td>
-        <td>
-          <span class="ok-txt">[ĐÃ CÓ SẴN – CHỈ SỬA MAPPING]</span>
-          <ul style="margin:2pt 0 0;padding-left:14pt">
-            <li>Code hiện tại (dòng 2623–2626) đã có nhánh riêng cho <code>DELIVERY_ORDER_POSM</code> và <code>DELIVERY_ORDER_ACCESSERY</code> lấy <code>custAccount = firstH.Delivery_Order__r.Dealer__r?.AccountNumber</code>.</li>
-            <li><strong>Cần sửa:</strong> Gán <code>Dealer__c</code> = Account <code>C0055</code> khi tạo DO từ POSM (hoặc fallback <code>custAccount = 'C0055'</code>), và sửa dòng 2654 để lấy <code>DefaultDimension</code> từ DO / POSM / Visit Plan (theo CV/LCV &amp; Phòng ban) thay vì chỉ lấy từ <code>Sales_Order__r.ERP_Default_Dimension__c</code>.</li>
-          </ul>
-        </td>
+        <td><strong>Có cần tạo mới 1 Record Type <code>POSM</code> trên <code>Sales_Order__c</code> không</strong> (vì hiện hệ thống chưa có), hay dùng lại <code>Part_Sales_Order</code> rồi phân biệt bằng <code>SO_Type__c = POSM</code>?</td>
+        <td><strong>Đề xuất:</strong> Tạo mới Record Type <code>POSM</code> nếu cần layout/validation/báo cáo riêng cho POSM; nếu muốn tái sử dụng sẵn toàn bộ logic tạo DO &amp; tích hợp của Part thì dùng <code>Part_Sales_Order</code> + <code>SO_Type__c = POSM</code>.</td>
       </tr>
       <tr class="st-b">
         <td class="c"><strong>2</strong></td>
-        <td><strong>Nhận mã SO (<code>SalesId</code>) từ ERP trả về DMS</strong><br><span class="src s-sync">["ERP → DMS"]</span></td>
-        <td>Luồng: SO ERP → DO DMS.</td>
-        <td><code>Sync_ResultSO</code><br><em>(hoặc response đồng bộ)</em></td>
-        <td>
-          <ul style="margin:0;padding-left:14pt">
-            <li><strong>Đồng bộ:</strong> <code>Batch13_SF_CreateDOPart</code> (dòng 98–103)</li>
-            <li><strong>Webhook bất đồng bộ:</strong> <code>Batch_SF_SyncResultSO</code> (dòng 59–134)</li>
-          </ul>
-        </td>
-        <td>
-          <span class="ok-txt">[ĐÃ CÓ SẴN 100% – KHÔNG CẦN SỬA]</span>
-          <ul style="margin:2pt 0 0;padding-left:14pt">
-            <li>Lưu mã SO ERP trả về vào <code>Delivery_Order__c.SalesId__c</code>.</li>
-            <li>Tại hàm <code>finish()</code> của <code>Batch_SF_SyncResultSO</code> (dòng 115–130, Ticket #6401) đã hỗ trợ sẵn <code>DELIVERY_ORDER_POSM</code> và <code>DELIVERY_ORDER_ACCESSERY</code>: tự động chuyển DO từ <code>Good Issue</code> sang <code>In Transit</code> (và miễn kiểm tra <code>Receiving_Warehouse__c</code> cho 2 loại DO này).</li>
-          </ul>
-        </td>
+        <td><strong>Có cần tạo mới Record Type <code>DLR part</code> trên <code>Delivery_Order__c</code> không</strong>, hay chính là Record Type <code>Part Delivery Order</code> (<code>Part_Delivery_Order</code>) đang có sẵn?</td>
+        <td><strong>Đề xuất:</strong> Dùng luôn Record Type <code>Part_Delivery_Order</code> (<code>Part Delivery Order</code>) hiện có kết hợp với field <code>Type__c = POSM</code> để tận dụng sẵn luồng Pick/Pack/GI và đồng bộ ERP.</td>
       </tr>
       <tr class="st-a">
         <td class="c"><strong>3</strong></td>
-        <td><strong>Xuất trừ kho trên ERP (Post Packing Slip)</strong><br><span class="src s-sync">["DMS → ERP"]</span></td>
-        <td>Luồng: DO DMS → Packing Slip ERP.</td>
-        <td><code>PostPackingSlip</code></td>
-        <td>
-          <ul style="margin:0;padding-left:14pt">
-            <li><strong>Tạo Hook:</strong> <code>TriggerDeliveryOrderHandler.createHookForDO</code> (khi DO sang <code>In Transit</code> và có <code>SalesId__c</code>)</li>
-            <li><strong>Dispatcher:</strong> <code>TriggerHookD365FOHandle</code></li>
-            <li><strong>Batch Callout:</strong> <code>Batch_SF_IssueComplete</code></li>
-            <li><strong>Endpoint ERP:</strong> <code>OMN1_ServicePackingSlip/postPackingSlip</code></li>
-          </ul>
-        </td>
-        <td>
-          <span class="ok-txt">[ĐÃ CÓ SẴN 100% – KHÔNG CẦN SỬA]</span>
-          <ul style="margin:2pt 0 0;padding-left:14pt">
-            <li>Tại dòng 1803–1804 của <code>TriggerDeliveryOrderHandler.cls</code> đã cấu hình sẵn điều kiện cho <code>DELIVERY_ORDER_POSM</code> và <code>DELIVERY_ORDER_ACCESSERY</code> để tự đẩy lệnh <code>PostPackingSlip</code> sang ERP trừ kho.</li>
-          </ul>
-        </td>
+        <td><strong>Field <code>Xuất hóa đơn</code> (mặc định <code>Yes</code>) đặt ở cấp nào:</strong> dòng <em>Khách hàng thăm</em> hay <em>từng dòng sản phẩm quà</em>?</td>
+        <td><strong>Đề xuất:</strong> Đặt ở <strong>từng dòng quà theo khách</strong> (hoặc mặc định kế thừa từ khách xuống dòng quà), để xử lý được trường hợp 1 khách vừa nhận quà có xuất hóa đơn vừa nhận Tờ rơi không xuất hóa đơn.</td>
       </tr>
       <tr class="st-b">
         <td class="c"><strong>4</strong></td>
-        <td><strong>Kế toán (ACC) Post Invoice trên ERP đồng bộ về DMS</strong><br><span class="src s-sync">["ERP → DMS"]</span></td>
-        <td>Luồng: Invoice ERP → DO DMS.</td>
-        <td><code>9_PostInvoice</code></td>
-        <td>
-          <ul style="margin:0;padding-left:14pt">
-            <li><strong>Dispatcher:</strong> <code>TriggerHookD365FOHandle</code> (dòng 71)</li>
-            <li><strong>Batch xử lý:</strong> <code>Batch9_PostInvoice</code></li>
-          </ul>
-        </td>
-        <td>
-          <span class="ok-txt">[WEBHOOK ĐÃ CÓ SẴN – CHỈ SỬA 1 DÒNG IF]</span>
-          <ul style="margin:2pt 0 0;padding-left:14pt">
-            <li>Sau khi ACC chỉnh đơn giá, chỉnh Main Account và Post Invoice trên ERP, ERP bắn webhook <code>9_PostInvoice</code> về DMS tạo <code>Invoice__c</code> &amp; <code>Invoice_Line__c</code>.</li>
-            <li><strong>Cần sửa:</strong> Tại dòng 153 của <code>Batch9_PostInvoice.cls</code>, hiện chỉ check <code>doData.RecordTypeId == DELIVERY_ORDER_PART_DELIVERY_ORDER</code> để đưa vào <code>partDOIds</code>. Chỉ cần bổ sung thêm <code>DELIVERY_ORDER_POSM</code> và <code>DELIVERY_ORDER_ACCESSERY</code> vào câu <code>if</code> này để DO của POSM được cập nhật <code>Invoice__c</code> và <code>ERP_Status__c = 'Invoiced'</code>.</li>
-          </ul>
-        </td>
+        <td><strong>Nếu nhiều khách cùng chọn <code>No</code> (gán <code>C0055</code>),</strong> hệ thống tách mỗi khách 1 SO <code>C0055</code> riêng hay gom thành 1 SO <code>C0055</code>?</td>
+        <td><strong>Đề xuất:</strong> <strong>Tách mỗi khách 1 SO riêng</strong> (kể cả <code>C0055</code>) theo đúng thống nhất cuộc họp, giúp truy vết rõ quà phát cho từng Visit/khách hàng.</td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>5</strong></td>
+        <td><strong>Khách thăm trên Visit khi chọn <code>Yes</code> (xuất hóa đơn)</strong> có bắt buộc phải là Account đã có <code>AccountNumber</code> trên ERP không?</td>
+        <td><strong>Đề xuất:</strong> <strong>Có</strong> — bắt buộc khách chọn <code>Yes</code> phải có <code>AccountNumber</code> hợp lệ đã đồng bộ ERP để tránh lỗi khi đẩy API <code>CreateDOPart</code>.</td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>6</strong></td>
+        <td><strong>Các trường <code>Warehouse</code>, <code>Price Book</code>, <code>CV/LCV &amp; Phòng ban</code> (<code>ERP_Default_Dimension</code>) trên SO</strong> lấy tự động từ <code>Visit Plan</code> / <code>POSM</code> hay cho user chọn tay trên SO?</td>
+        <td><strong>Đề xuất:</strong> Tạo mới 2 field <code>Visit_Type__c</code> (<code>CVV/LCV</code>) &amp; <code>Department__c</code> trên <code>Visit_Plan__c</code> (vì hiện <code>Visit_Plan__c</code> chưa có 2 field này; <code>POSM__c</code> mới có <code>Department__c</code>), rồi tự động copy xuống <code>Sales_Order__c</code> (<code>Visit_Type__c</code>, <code>SO_Department__c</code>, <code>ERP_Default_Dimension__c</code>) để đẩy sang ERP.</td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>7</strong></td>
+        <td><strong>Đơn giá trên SO <code>POSM</code>:</strong> lấy tự động theo Price Book trên DMS, hay để trống/<code>0</code> rồi ACC tự nhập trên ERP?</td>
+        <td><strong>Đề xuất:</strong> Lấy theo Price Book chuẩn trên DMS khi sinh SO; trước khi Post Invoice trên ERP, ACC review và điều chỉnh lại đơn giá/Main Account nếu cần.</td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>8</strong></td>
+        <td><strong>DO (<code>DLR part</code>, <code>Type = POSM</code>) tạo thủ công từ SO có cần Submit duyệt (Approval) không</strong>, hay tạo xong là tự Pick &amp; Pack luôn?</td>
+        <td><strong>Đề xuất:</strong> <strong>Không cần duyệt lại DO</strong> vì <code>POSM</code> đã được Manager CRS (<code>IVC_SAL_CRS_HOD</code>) phê duyệt trước khi sinh SO.</td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>9</strong></td>
+        <td><strong>Ai là người có quyền bấm tạo Manual DO, Pick, Pack, tạo GI và Complete GI</strong> (Owner CRS hay bộ phận Kho <code>IAC</code>)?</td>
+        <td><strong>Đề xuất:</strong> Owner CRS tạo Manual DO từ SO; bộ phận Kho (<code>IVC_AFS_PBO_IAC_Staff_Admin &amp; Facilities</code> / <code>IVC_AFS_PBO_IAC_HOS</code>) thực hiện Pick, Pack, tạo GI và Complete GI (hoặc mở quyền cho Owner nếu CRS tự xuất).</td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>10</strong></td>
+        <td><strong>Khi tạo GI không auto-complete, điều kiện để được bấm <code>Complete GI</code> là gì</strong> (bấm ngay khi xuất kho đi thăm, hay đi thăm xong mới bấm)?</td>
+        <td><strong>Đề xuất:</strong> Chỉ bấm <code>Complete GI</code> sau khi xác nhận số lượng thực xuất/giao hàng xong để đảm bảo dữ liệu trừ kho và đẩy ERP khớp thực tế.</td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>11</strong></td>
+        <td><strong>Nếu số lượng thực xuất trên DO ít hơn số trên SO</strong> (mang dư / không phát hết) thì phần dư trên SO xử lý thế nào?</td>
+        <td><strong>Đề xuất:</strong> Cập nhật lại số lượng thực xuất hoặc đóng/hủy phần còn lại trên SO sau khi <code>Complete GI</code> để không treo SO mở.</td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>12</strong></td>
+        <td><strong>Với đơn chọn <code>No</code> (<code>C0055</code>) khi đồng bộ lên ERP:</strong> ERP chỉ trừ kho hay vẫn xuất hóa đơn về <code>C0055</code>? (Và có giữ <code>9_PostInvoice</code> đồng bộ về DMS không?)</td>
+        <td><strong>Đề xuất:</strong> Vẫn đẩy sang ERP để trừ kho và ACC xử lý hóa đơn về <code>C0055</code> (riêng dòng Tờ rơi không xuất hóa đơn); giữ <code>9_PostInvoice</code> để cập nhật trạng thái <code>Invoiced</code> về DO trên DMS.</td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>13</strong></td>
+        <td><strong>1 khách nhận quà từ 2 kho</strong> (hàng POSM ở kho <code>Marketing</code>, hàng khác ở kho <code>IVC</code>) thì tách 2 SO hay gom về 1 kho?</td>
+        <td><strong>Đề xuất:</strong> Tách SO theo <strong>khách + kho xuất</strong>, vì mỗi SO/DO chỉ có 1 kho xuất (<code>Warehouse__c</code> / <code>Issuing_Warehouse__c</code>).</td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>14</strong></td>
+        <td><strong>Chi phí ghi nhận trên ERP theo gì:</strong> theo <code>Budget_Code__c</code> của POSM hay theo Main Account do ACC chọn?</td>
+        <td><strong>Đề xuất:</strong> ACC xác nhận Budget Code ứng với dimension nào trên ERP; nếu có, ghép vào <code>ERP_Default_Dimension__c</code> của SO khi sinh SO để <code>CreateDOPart</code> mang theo.</td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>15</strong></td>
+        <td><strong>POSM / Visit bị hủy sau khi đã sinh SO</strong> thì SO, DO xử lý thế nào?</td>
+        <td><strong>Đề xuất:</strong> SO chưa tạo DO thì cho hủy SO; SO đã có DO/GI thì xử lý như SO Part thông thường (hủy DO trước khi Complete GI).</td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>16</strong></td>
+        <td><strong>Các POSM đã duyệt theo luồng cũ</strong> (đã sinh DO <code>Posm_DO</code> / <code>Accessery_DO</code>) xử lý thế nào khi chuyển sang luồng mới?</td>
+        <td><strong>Đề xuất:</strong> Cho chạy hết theo luồng cũ; chỉ POSM được duyệt sau khi go-live mới sinh SO theo luồng mới.</td>
       </tr>
     </tbody>
   </table>
 
-  <div class="callout warn">
-    <span class="label">Lưu ý nếu chọn Phương án B (Luồng giống FLS – Bấm Hoàn thành Visit / Visit Plan mới đẩy ERP)</span>
-    Ngay cả khi triển khai theo Phương án B (tạm ứng trước, đi thăm về bấm Hoàn thành mới trừ kho và xuất hóa đơn ERP), hệ thống <strong>vẫn dùng lại đúng bộ 4 Hook <code>CreateDOPart</code> → <code>Sync_ResultSO</code> → <code>PostPackingSlip</code> → <code>9_PostInvoice</code> có sẵn này</strong> (không cần viết webhook mới). Điểm thay đổi duy nhất là chặn không cho tạo hook <code>CreateDOPart</code> ngay lúc xuất kho tạm ứng ban đầu, mà <strong>dời thời điểm gọi hàm tạo hook <code>CreateDOPart</code> sang lúc user bấm <code>Completed</code> trên Visit / Visit Plan</strong> theo số lượng quà thực tế đã phát.
+  <!-- ========================================================================= -->
+  <!-- 5. PHÂN TÍCH GAP                                                          -->
+  <!-- ========================================================================= -->
+  <h2 id="s5">5. Phân tích GAP (Luồng mới so với hệ thống hiện tại)</h2>
+
+  <p>Đối chiếu từng bước của luồng đã chốt với hệ thống DMS hiện tại để xác định phần dùng lại được và phần phải làm mới. Loại công việc:
+    <span class="tag t-code">Code</span> <span class="tag t-cfg">Config</span> <span class="tag t-data">Data</span> <span class="tag t-ask">Cần chốt</span> <span class="tag t-none">Dùng lại</span>.
+    Chi tiết code cần bổ sung của từng bước xem khung <strong>Cần bổ sung code</strong> ở mục 2.
+    Dòng có nhãn <span class="tag t-add">Bổ sung</span> là hạng mục chưa nêu ở mục 2–3 nhưng bắt buộc phải xử lý để luồng mới chạy đúng.</p>
+
+  <table class="grid path-tb">
+    <thead>
+      <tr>
+        <th class="c" style="width:7%">Bước</th>
+        <th style="width:22%">Luồng mới yêu cầu</th>
+        <th style="width:30%">Hiện trạng hệ thống</th>
+        <th>GAP / Cần làm</th>
+        <th class="c" style="width:10%">Loại</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="phase"><td colspan="5">Giai đoạn 1 – Visit Plan, chọn khách thăm &amp; POSM</td></tr>
+      <tr class="st-a">
+        <td class="c"><strong>1</strong></td>
+        <td>Visit Plan có CV/LCV và Phòng ban để chuyển xuống SO.</td>
+        <td><code>Visit_Plan__c</code> chưa có 2 field này. <code>Sales_Order__c</code> đã có <code>Visit_Type__c</code> (CVV/LCV), <code>SO_Department__c</code>, <code>ERP_Default_Dimension__c</code>.</td>
+        <td>Tạo 2 field trên <code>Visit_Plan__c</code>; khi sinh SO lấy giá trị này điền vào SO.</td>
+        <td class="c"><span class="tag t-cfg">Config</span><span class="tag t-code">Code</span></td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>2</strong></td>
+        <td>Khi chọn khách thăm, hiển thị <code>AccountNumber</code>.</td>
+        <td>Khách thăm lưu ở <code>Visit__c.Vendor__c</code> (Account). <code>BuildVisitplanController.getVendors</code> chỉ lấy <code>Id, Name</code>, chưa lấy <code>AccountNumber</code>.</td>
+        <td>Thêm <code>AccountNumber</code> vào query và giao diện <code>BuildVisitPlanComponent</code>.</td>
+        <td class="c"><span class="tag t-code">Code</span></td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>3</strong></td>
+        <td>Chọn quà theo từng khách, có field <code>Xuất hóa đơn</code> (mặc định Yes).</td>
+        <td><code>POSM_Item__c</code> chỉ có <code>POSM__c</code>, <code>Product__c</code>, <code>Product_Code__c</code>, <code>Quantity__c</code>. Lưu ý: <code>Visit__c.POSM_Item__c</code> là field Number, không phải lookup.</td>
+        <td>Tạo lookup khách (<code>Visit__c</code> hoặc <code>Account__c</code>) và field <code>Xuất hóa đơn</code> trên <code>POSM_Item__c</code>. Làm lại <code>lwcAddPOSMItem</code> để chọn khách trong danh sách Visit của Visit Plan.</td>
+        <td class="c"><span class="tag t-cfg">Config</span><span class="tag t-code">Code</span></td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>3</strong></td>
+        <td>Chọn <code>Yes</code> thì khách phải có mã ERP (câu hỏi 5).</td>
+        <td>Chưa có kiểm tra. Trên Partial có 206/879 Visit có khách chưa có <code>AccountNumber</code>.</td>
+        <td>Thêm validation khi chọn <code>Yes</code> hoặc khi Submit POSM.</td>
+        <td class="c"><span class="tag t-code">Code</span></td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>4</strong></td>
+        <td>Trình &amp; duyệt POSM.</td>
+        <td>Approval Process <code>POSM_Process</code> và kiểm tra bắt buộc <code>Budget_Code__c</code> đã có.</td>
+        <td>Giữ nguyên.</td>
+        <td class="c"><span class="tag t-none">Dùng lại</span></td>
+      </tr>
+
+      <tr class="phase"><td colspan="5">Giai đoạn 2 – Sinh SO, tạo Manual DO, Pick/Pack</td></tr>
+      <tr class="st-a">
+        <td class="c"><strong>5</strong></td>
+        <td>Duyệt POSM thì sinh SO cho từng khách: <code>Yes</code> gán khách, <code>No</code> gán <code>C0055</code>.</td>
+        <td>Khi POSM <code>Approved</code>, <code>TriggerPOSMHandler.onAfterUpdate</code> đang chạy 2 logic: <code>createInventoryTransactionWhenApproved</code> (phiếu xuất <code>POSM_ISSUE_NOTE</code>) và <code>createDOWhenWhenApproved</code> (DO <code>Posm_DO</code> kho Marketing / <code>Accessery_DO</code> kho IVC).</td>
+        <td><span class="tag t-add">Bổ sung</span> Tắt <strong>cả 2 logic cũ</strong> (nếu chỉ thay phần tạo DO thì phiếu xuất cũ vẫn sinh, hàng bị xuất 2 lần). Thay bằng logic sinh <code>Sales_Order__c</code> + <code>Sales_Order_Item__c</code>.</td>
+        <td class="c"><span class="tag t-code">Code</span></td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>5</strong></td>
+        <td>SO có Record Type <code>POSM</code> (câu hỏi 1).</td>
+        <td>Chưa có RT <code>POSM</code>. Nhiều chỗ trong code kiểm tra cứng RT <code>Part_Sales_Order</code>: bắt buộc Dimension khi tạo DO, <code>SalesUnit</code> trong <code>CreateDOPart</code>, <code>Batch9_PostInvoice</code> chỉ xử lý DO <code>Part_Delivery_Order</code>.</td>
+        <td><strong>Đề xuất:</strong> dùng <code>Part_Sales_Order</code> và phân loại bằng <code>SO_Type__c</code> (thêm giá trị <code>POSM</code>, hoặc dùng giá trị <code>Visit Support</code> đã có). Nếu tạo RT mới thì phải sửa các chỗ kiểm tra cứng nói trên.</td>
+        <td class="c"><span class="tag t-cfg">Config</span><span class="tag t-ask">Cần chốt</span></td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>5</strong></td>
+        <td>Truy vết SO về POSM / Visit.</td>
+        <td><code>Sales_Order__c</code> chưa có lookup <code>POSM__c</code> / <code>Visit__c</code>.</td>
+        <td>Tạo 2 lookup trên <code>Sales_Order__c</code>.</td>
+        <td class="c"><span class="tag t-cfg">Config</span></td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>5</strong></td>
+        <td>SO có Warehouse, Price Book, Dimension (câu hỏi 6).</td>
+        <td>SO <code>Part_Sales_Order</code> bắt buộc có <code>ERP_Default_Dimension__c</code>, nếu trống thì nút tạo DO báo lỗi. Quà đang được tách theo kho: hàng POSM ở kho <code>Marketing</code>, hàng khác ở kho <code>IVC</code>.</td>
+        <td><span class="tag t-add">Bổ sung</span> Chốt nguồn Dimension và Price Book trước khi code. 1 khách nhận quà ở 2 kho thì tách SO theo <strong>khách + kho</strong> (câu hỏi 13).</td>
+        <td class="c"><span class="tag t-code">Code</span><span class="tag t-ask">Cần chốt</span></td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>5</strong></td>
+        <td>Account khách lẻ <code>C0055</code>.</td>
+        <td>Có trên QA (RT Customer), <strong>chưa có trên Partial</strong>, PROD chưa kiểm tra.</td>
+        <td>Tạo dữ liệu trên Partial. Lưu mã <code>C0055</code> trong Custom Metadata / Custom Label, không viết cứng trong code.</td>
+        <td class="c"><span class="tag t-data">Data</span><span class="tag t-cfg">Config</span></td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>5</strong></td>
+        <td>Đơn giá trên SO (câu hỏi 7).</td>
+        <td>Giá gửi ERP lấy từ <code>Delivery_Order_Item__c.Unit_Price__c</code>, giá này lấy từ Price Book của SO.</td>
+        <td>Kiểm tra sản phẩm POSM và quà đã có trong Price Book chưa; nếu chưa, dòng hàng gửi ERP sẽ không có giá.</td>
+        <td class="c"><span class="tag t-data">Data</span></td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>6</strong></td>
+        <td>Tạo DO thủ công từ SO (DLR part, loại POSM) (câu hỏi 2).</td>
+        <td>Nút tạo DO từ SO đã có, tự gán RT <code>Part_Delivery_Order</code>. <code>Delivery_Order__c</code> không có field <code>Type__c</code>; <code>Delivery_Order__c.SO_Type__c</code> là công thức lấy từ <code>Sales_Order__c.SO_Type__c</code>.</td>
+        <td>Dùng lại logic có sẵn; loại POSM của DO lấy theo <code>SO_Type__c</code> của SO, không cần field mới trên DO.</td>
+        <td class="c"><span class="tag t-none">Dùng lại</span></td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>6</strong></td>
+        <td>Pick / Pack, không duyệt DO (câu hỏi 8).</td>
+        <td>Pick/Pack đã chạy cho <code>Part_Delivery_Order</code>. DO <code>Posm_DO</code> cũ có Approval Process <code>Delivery_Posm</code>.</td>
+        <td>Giữ nguyên Pick/Pack. Approval <code>Delivery_Posm</code> không còn áp dụng vì không dùng <code>Posm_DO</code>.</td>
+        <td class="c"><span class="tag t-none">Dùng lại</span></td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>6</strong></td>
+        <td>CRS Staff tạo DO, Pick, Pack (câu hỏi 9).</td>
+        <td><code>IVC_SAL_CRS_CRS_Staff</code> chưa có quyền trên SO / DO / Picking / GI.</td>
+        <td>Mở quyền object, Record Type, FLS, nút tạo DO trên trang SO cho <code>IVC_SAL_CRS_CRS_Staff</code>; FLS các field mới cho cả 2 profile Admin.</td>
+        <td class="c"><span class="tag t-cfg">Config</span></td>
+      </tr>
+
+      <tr class="phase"><td colspan="5">Giai đoạn 3 – Goods Issue &amp; đồng bộ ERP</td></tr>
+      <tr class="st-a">
+        <td class="c"><strong>7</strong></td>
+        <td>Tạo GI nhưng <strong>không</strong> tự Complete GI.</td>
+        <td><code>lwcCreateGoodsIssueController.processGoodsIssue</code> tự đẩy Queueable <code>AutoCompletePartIssueNote</code> sau khi tạo GI. Nút <strong>Auto Complete</strong> trên DO (<code>lwcDOAutoCompleteController</code>) chỉ cho phép DO <code>Customer_Part_DO</code> và DO của SO Dropship Return, nên đã không áp dụng cho DO POSM.</td>
+        <td>Chặn Queueable auto-complete với DO thuộc SO POSM (theo <code>SO_Type__c</code>). Không mở rộng nút Auto Complete cho DO POSM.</td>
+        <td class="c"><span class="tag t-code">Code</span></td>
+      </tr>
+      <tr class="st-b">
+        <td class="c"><strong>8a</strong></td>
+        <td>Complete GI thì đẩy <code>CreateDOPart</code>, CustAccount theo Account trên SO.</td>
+        <td>Với DO <code>Part_Delivery_Order</code>, <code>completePXK_Parts</code> lấy CustAccount từ <code>Sales_Order__r.Account__r.AccountNumber</code> và DefaultDimension từ SO. (Với <code>Posm_DO</code> thì lấy từ <code>Dealer__c</code> của DO, field này không được gán nên CustAccount trống.)</td>
+        <td>Không cần sửa nếu dùng <code>Part_Delivery_Order</code>. Không giữ RT <code>Posm_DO</code> cho luồng mới.</td>
+        <td class="c"><span class="tag t-none">Dùng lại</span></td>
+      </tr>
+      <tr class="st-a">
+        <td class="c"><strong>8b–8d</strong></td>
+        <td><code>Sync_ResultSO</code>, <code>PostPackingSlip</code>, <code>9_PostInvoice</code>.</td>
+        <td>Đã chạy cho DO <code>Part_Delivery_Order</code>.</td>
+        <td>Không cần sửa; chỉ cần chốt câu hỏi 12 (đơn <code>C0055</code> có xuất hóa đơn không).</td>
+        <td class="c"><span class="tag t-none">Dùng lại</span><span class="tag t-ask">Cần chốt</span></td>
+      </tr>
+
+      <tr class="phase"><td colspan="5">Hạng mục chung</td></tr>
+      <tr class="st-a">
+        <td class="c">—</td>
+        <td>Ghi nhận chi phí (câu hỏi 14).</td>
+        <td><code>Budget_Code__c</code> của POSM chưa được đẩy lên ERP ở bước nào.</td>
+        <td><span class="tag t-add">Bổ sung</span> Chốt cách ghi nhận chi phí trên ERP trước khi làm bước 5.</td>
+        <td class="c"><span class="tag t-ask">Cần chốt</span></td>
+      </tr>
+      <tr class="st-b">
+        <td class="c">—</td>
+        <td>Hủy POSM / Visit sau khi đã sinh SO (câu hỏi 15).</td>
+        <td><code>POSM__c.Status__c</code> chỉ có Draft / Submitting / Approved / Denied, chưa có Cancel.</td>
+        <td><span class="tag t-add">Bổ sung</span> Chốt quy tắc đóng / hủy SO, DO.</td>
+        <td class="c"><span class="tag t-ask">Cần chốt</span></td>
+      </tr>
+      <tr class="st-a">
+        <td class="c">—</td>
+        <td>Dữ liệu đang chạy luồng cũ (câu hỏi 16).</td>
+        <td>Trên Partial có 14 POSM <code>Approved</code> và 15 DO POSM đang ở Draft / Approval / Picking / Packing / Good Issue.</td>
+        <td><span class="tag t-add">Bổ sung</span> Chốt cách chuyển đổi khi go-live.</td>
+        <td class="c"><span class="tag t-ask">Cần chốt</span></td>
+      </tr>
+      <tr class="st-b">
+        <td class="c">—</td>
+        <td>Tồn kho từ lúc duyệt POSM đến lúc tạo DO.</td>
+        <td><code>lwcAddPosmItemController</code> chỉ kiểm tra tồn <code>Available__c</code> lúc thêm quà; không giữ hàng cho đến khi tạo DO.</td>
+        <td><span class="tag t-add">Bổ sung</span> Chấp nhận rủi ro thiếu hàng lúc tạo DO, hoặc giữ hàng ngay khi sinh SO.</td>
+        <td class="c"><span class="tag t-ask">Cần chốt</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <span class="label">Tóm tắt khối lượng</span>
+    <ul>
+      <li><strong>Code lớn:</strong> sinh SO khi duyệt POSM (bước 5); giao diện chọn quà theo khách (bước 3).</li>
+      <li><strong>Code nhỏ:</strong> hiển thị <code>AccountNumber</code> (bước 2); kiểm tra khách có mã ERP (bước 3); chặn auto-complete GI (bước 7); chuyển CV/LCV và Phòng ban từ Visit Plan xuống SO.</li>
+      <li><strong>Config:</strong> field mới trên <code>Visit_Plan__c</code>, <code>POSM_Item__c</code>, <code>Sales_Order__c</code>; giá trị picklist <code>SO_Type__c</code>; quyền và FLS cho <code>IVC_SAL_CRS_CRS_Staff</code>.</li>
+      <li><strong>Data:</strong> Account <code>C0055</code> trên Partial (và kiểm tra PROD); sản phẩm POSM trong Price Book.</li>
+      <li><strong>Dùng lại, không sửa:</strong> tạo DO, Pick/Pack, <code>CreateDOPart</code>, <code>Sync_ResultSO</code>, <code>PostPackingSlip</code>, <code>9_PostInvoice</code> — với điều kiện chọn <code>Part_Sales_Order</code> + <code>Part_Delivery_Order</code>.</li>
+    </ul>
   </div>
 
-  <!-- 2e -->
-  <h3 id="todo-code">2e. Các hạng mục kỹ thuật cần bổ sung / chỉnh sửa khi triển khai</h3>
+  <!-- ========================================================================= -->
+  <!-- 6. MOCK-UP GIAO DIỆN                                                       -->
+  <!-- ========================================================================= -->
+  <h2 id="s6" class="page-break">6. Mock-up giao diện</h2>
 
-  <div class="callout ok">
-    <span class="label">Danh sách công việc kỹ thuật trên DMS tùy theo phương án được chốt</span>
-    <p><strong>Nếu triển khai theo Phương án A (Luồng đã thống nhất ngày 28/10 – tận dụng 80% code sẵn có):</strong></p>
-    <ol>
-      <li><strong>Bổ sung trường trên <code>Visit_Plan__c</code>:</strong> Thêm/chuẩn hóa trường phân loại <strong>CV / LCV</strong> (ví dụ <code>Vehicle_Type__c</code>) và <strong>Phòng ban</strong> (<code>Department__c</code> / <code>ERP_Default_Dimension__c</code>) trên <code>Visit_Plan__c</code>, đồng bộ xuống <code>POSM__c</code> và <code>Delivery_Order__c</code> (cập nhật thêm giá trị Dimension trong GlobalValueSet <code>ERP_Default_Dimension</code> nếu cần).</li>
-      <li><strong>Đồng bộ lại Kho kiểm tra tồn &amp; Kho xuất trên DO:</strong> Thống nhất giữa <code>lwcAddPosmItemController</code> (đang check kho <code>IAC</code>, <code>TPT_YS</code>) và <code>TriggerPOSMHandler.createDOWhenWhenApproved</code> (đang gán cứng kho <code>Marketing</code> và <code>IVC</code>) để tránh lệch kho khi Picking/Packing.</li>
-      <li><strong>Gán Account đại diện <code>C0055</code> cho DO xuất từ POSM:</strong> Trong <code>TriggerPOSMHandler.createDOWhenWhenApproved</code>, query Account có <code>AccountNumber = 'C0055'</code> để gán vào <code>Delivery_Order__c.Dealer__c</code> (hoặc fallback trực tiếp <code>custAccount = 'C0055'</code> trong <code>TriggerInventoryTransactionHandler.completePXK_Parts</code> đối với <code>DELIVERY_ORDER_POSM</code> và <code>DELIVERY_ORDER_ACCESSERY</code>).</li>
-      <li><strong>Mapping <code>DefaultDimension</code> sang ERP:</strong> Trong <code>TriggerInventoryTransactionHandler.completePXK_Parts</code> (dòng 2654), nếu DO không có <code>Sales_Order__c</code> mà đi từ <code>POSM__c</code> thì lấy <code>ERP_Default_Dimension__c</code> / <code>Default_Dimension__c</code> từ <code>Delivery_Order__r</code> (hoặc <code>POSM__r.Visit_Plan__r</code>) truyền vào JSON <code>CreateDOPart</code>.</li>
-      <li><strong>Gửi Custom Notification / Email khi POSM được Approved:</strong> Bổ sung vào <code>TriggerPOSMHandler.createDOWhenWhenApproved</code> logic gửi thông báo cho PIC thuộc nhóm <strong>AFS</strong> (khi sinh DO Part / kho IVC) và <strong>CRS</strong> (khi sinh DO POSM &amp; Accessory).</li>
-      <li><strong>Bổ sung RecordType vào <code>Batch9_PostInvoice.cls</code>:</strong> Tại dòng 153 của <code>Batch9_PostInvoice</code>, mở rộng điều kiện <code>partDOIds.add(doData.Id)</code> cho cả <code>RecordTypeHelper.DELIVERY_ORDER_POSM</code> và <code>RecordTypeHelper.DELIVERY_ORDER_ACCESSERY</code> để khi ACC Post Invoice trên ERP thì DO trên DMS nhận được <code>Invoice__c</code> và chuyển <code>ERP_Status__c = 'Invoiced'</code>.</li>
-    </ol>
-    <p style="margin-top:6pt"><strong>Nếu chuyển sang Phương án B (Luồng giống FLS theo yêu cầu của chị Trinh ACC):</strong></p>
-    <ol>
-      <li>Cần họp chốt lại với BA &amp; Chị Trinh / Chị Hiếu điểm kích hoạt (Trigger point): Khi bấm <code>Completed</code> trên từng <code>Visit__c</code> hay trên cả <code>Visit_Plan__c</code>?</li>
-      <li>Nếu mang đi 10 món quà nhưng chỉ phát 7 món (ghi nhận trên <code>POSM_Locate__c</code>), thì 3 món thừa xử lý nhập hoàn kho tạm ứng trên DMS thế nào trước khi đẩy 7 món sang ERP tạo SO <code>C0055</code>?</li>
-      <li>Chặn không cho <code>completePXK_Parts</code> đẩy hook <code>CreateDOPart</code> ngay lúc xuất kho tạm ứng ban đầu, mà dời lệnh tạo hook sang thời điểm Visit / Visit Plan chuyển sang <code>Completed</code>.</li>
-    </ol>
-  </div>
+  <p>Mock-up minh họa các màn hình thay đổi trong luồng mới (dữ liệu mẫu, không phải giao diện cuối). Phần có <span style="outline:2px dashed #f2994a;outline-offset:1px;padding:0 3px">viền cam đứt nét</span> là thành phần mới hoặc thay đổi; số <span class="mk-n">1</span> tương ứng với ghi chú bên dưới mỗi màn hình.</p>
 
-  <div class="callout bad">
-    <span class="label">7 điểm IVC cần quyết định trước khi xây Phương án B</span>
-    <ol>
-      <li><strong>Thống nhất mô hình:</strong> Có thống nhất CRS chuyển sang mô hình tạm ứng giống FLS không? Nếu CRS vẫn xuất kho trước thì giải pháp phải làm khác.</li>
-      <li><strong>Phạm vi nút Hoàn thành:</strong> Bấm Hoàn thành theo cả <code>Visit_Plan__c</code> (đề xuất) hay từng <code>Visit__c</code>? (Lưu ý <code>Visit_Plan__c</code> có thể lập theo ngày, tuần hoặc tháng).</li>
-      <li><strong>Nơi lưu quà thực tế theo Visit:</strong> Dùng lại <code>POSM_Locate__c</code> (đã có đủ <code>Visit</code>, <code>Customer</code>, <code>Product</code>, <code>Quantity</code>, hiện đang tạm bỏ) hay tạo object mới?</li>
-      <li><strong>Visit Cancelled &amp; hàng dư/thiếu:</strong> Khi Visit bị <code>Cancelled</code>, phần quà dự kiến nhả giữ chỗ hay chuyển cho Visit khác? Hàng dư/thiếu so với thực tế trả kho hay chuyển kỳ sau, và ai xác nhận số thực tế?</li>
-      <li><strong>Thời hạn tạm ứng &amp; hủy Plan:</strong> Hàng tạm ứng giữ tối đa bao lâu (đặc biệt với Plan theo tháng)? Nếu Plan bị <code>Cancel</code> khi đã tạm ứng thì xử lý trả hàng thế nào?</li>
-      <li><strong>Record Type của SO tạm ứng:</strong> Dùng Record Type nào trên <code>Sales_Order__c</code>? Hiện có <code>CRS_Claim</code> và <code>FLS_Support</code> nhưng là SO claim tiền hỗ trợ, nên có thể cần Record Type riêng.</li>
-      <li><strong>Phân quyền thao tác:</strong> Ai được bấm nút Hoàn thành trên DMS; ai được sửa đơn giá và Main Account trên ERP trước khi Post Invoice?</li>
-    </ol>
+  <!-- 6.1 -->
+  <h3 id="s6-1">6.1. Visit Plan – chọn khách thăm (Bước 2)</h3>
+  <div class="mk">
+    <div class="mk-top"><span>App CRS · Visit Plan</span><span>IVC_SAL_CRS_CRS_Staff</span></div>
+    <div class="mk-body">
+      <div class="mk-card">
+        <div class="mk-card-h">
+          <span><span class="mk-obj">VISIT PLAN</span>VP-2026-12 · Tháng 12/2026</span>
+          <span class="mk-btns"><span class="mk-btn">Thêm</span><span class="mk-btn">Chỉnh Sửa</span><span class="mk-btn brand">Lưu</span><span class="mk-btn">Hủy</span></span>
+        </div>
+        <div style="padding:6px 10px;display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start">
+          <div><span class="mk-muted">Week</span><span class="mk-input">Tuần 1 (01/12 – 07/12) ▾</span></div>
+          <div class="mk-new" style="padding:3px">
+            <span class="mk-muted">Thêm khách thăm <i class="mk-n">3</i></span>
+            <span class="mk-input">🔍 Tìm theo tên hoặc mã KH…  “C10”</span>
+            <div class="mk-drop">
+              <div><b>C1032</b> Công ty TNHH Vận tải Minh Phát <span class="mk-muted">· Bình Dương</span></div>
+              <div><b>C1078</b> Công ty TNHH Thương mại Hòa Bình <span class="mk-muted">· TP.HCM</span></div>
+              <div><b class="mk-muted">—</b> Hộ KD Trần Văn Hùng <span class="mk-pill no">Chưa có mã ERP</span></div>
+            </div>
+          </div>
+        </div>
+        <table class="mk-tbl">
+          <thead>
+            <tr><th class="c">Tuần</th><th>Tỉnh</th><th>Khách hàng</th><th class="mk-new">Mã KH <i class="mk-n">1</i></th><th class="c">T2</th><th class="c">T3</th><th class="c">T4</th><th class="c">T5</th><th class="c">T6</th><th class="c">T7</th><th class="c">CN</th><th class="c">Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="c">1</td><td>Bình Dương</td><td>Công ty TNHH Vận tải Minh Phát</td><td class="mk-new"><b>C1032</b></td><td class="c"><span class="mk-dot"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="c mk-muted">🗑</td></tr>
+            <tr><td class="c">1</td><td>TP.HCM</td><td>Công ty CP Logistics Sao Việt</td><td class="mk-new"><b>C2210</b></td><td></td><td></td><td class="c"><span class="mk-dot"></span></td><td></td><td></td><td></td><td></td><td class="c mk-muted">🗑</td></tr>
+            <tr><td class="c">1</td><td>Đồng Nai</td><td>Hộ KD Trần Văn Hùng</td><td class="mk-new"><span class="mk-err">Chưa có mã ERP</span> <i class="mk-n">2</i></td><td></td><td></td><td></td><td class="c"><span class="mk-dot"></span></td><td></td><td></td><td></td><td class="c mk-muted">🗑</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
+  <ul class="mk-notes">
+    <li><span class="mk-n">1</span> Cột mới <strong>Mã KH</strong> = <code>Vendor__r.AccountNumber</code> của khách trên Visit.</li>
+    <li><span class="mk-n">2</span> Khách chưa có mã ERP vẫn được lên lịch thăm, nhưng hiển thị cảnh báo; ở POSM khách này chỉ được chọn <code>Xuất hóa đơn = No</code> (câu hỏi 5).</li>
+    <li><span class="mk-n">3</span> Ô chọn khách hiển thị <strong>Mã · Tên</strong>, tìm được theo cả mã và tên (thay cho danh sách toàn bộ Account hiện nay).</li>
+  </ul>
+
+  <!-- 6.2 -->
+  <h3 id="s6-2">6.2. POSM – thêm quà theo khách (Bước 3)</h3>
+  <div class="mk">
+    <div class="mk-top"><span>App CRS · POSM-000045 · Thêm quà POSM theo khách</span><span>Visit Plan VP-2026-12</span></div>
+    <div class="mk-body">
+      <div class="mk-split">
+        <div class="mk-card mk-new" style="margin:0">
+          <div class="mk-card-h"><span>Khách thăm <small>(Visit của Visit Plan)</small> <i class="mk-n">1</i></span></div>
+          <div class="mk-list">
+            <div class="sel">Công ty TNHH Vận tải Minh Phát<small>C1032 · V-000812 · 02/12 · 2 quà</small></div>
+            <div>Công ty CP Logistics Sao Việt<small>C2210 · V-000815 · 04/12 · 3 quà</small></div>
+            <div>Hộ KD Trần Văn Hùng<small><span class="mk-err">Chưa có mã ERP</span> · V-000817 · 05/12 · 1 quà</small></div>
+            <div>Công ty TNHH Thương mại Hòa Bình<small>C1078 · V-000820 · 06/12 · chưa chọn quà</small></div>
+          </div>
+        </div>
+        <div class="mk-card" style="margin:0">
+          <div class="mk-card-h">
+            <span>Quà cho: Công ty TNHH Vận tải Minh Phát <small>(C1032)</small></span>
+            <span class="mk-new" style="padding:2px 4px;font-weight:400">Mặc định Xuất HĐ <i class="mk-n">2</i> <span class="mk-seg"><b class="on">Yes</b><b>No</b></span></span>
+          </div>
+          <div style="padding:6px 10px"><span class="mk-input">🔍 Tìm theo mã / tên / diễn giải…</span></div>
+          <table class="mk-tbl">
+            <thead><tr><th></th><th>Quà (mã · tên)</th><th>ĐVT</th><th class="r">Tồn</th><th class="r">SL</th><th class="c mk-new">Xuất HĐ <i class="mk-n">3</i></th></tr></thead>
+            <tbody>
+              <tr class="sel"><td>☑</td><td><b>POSM-NBH01</b><br>Nón bảo hiểm Isuzu</td><td>Cái</td><td class="r">120</td><td class="r">2</td><td class="c mk-new"><span class="mk-pill yes">Yes</span></td></tr>
+              <tr class="sel"><td>☑</td><td><b>POSM-TR-DMAX</b><br>Tờ rơi D-MAX</td><td>Tờ</td><td class="r">800</td><td class="r">20</td><td class="c mk-new"><span class="mk-pill no">No</span></td></tr>
+              <tr><td>☐</td><td><b>POSM-AM01</b><br>Áo mưa Isuzu</td><td>Cái</td><td class="r">45</td><td class="r">0</td><td class="c mk-new"><span class="mk-pill yes">Yes</span></td></tr>
+            </tbody>
+          </table>
+          <div style="padding:5px 10px" class="mk-muted">Khách chưa có mã ERP (Hộ KD Trần Văn Hùng): cột Xuất HĐ khóa ở <span class="mk-pill lock">No 🔒</span> <i class="mk-n">4</i></div>
+        </div>
+      </div>
+    </div>
+    <div class="mk-foot">
+      <span class="mk-new" style="padding:2px 4px">Cộng dồn tất cả khách <i class="mk-n">5</i>: Nón bảo hiểm 26/120 · Tờ rơi 240/800 · <span class="mk-err">Áo mưa 50/45 – vượt tồn</span></span>
+      <span class="mk-btns"><span class="mk-btn">Hủy</span><span class="mk-btn brand">Lưu</span></span>
+    </div>
+  </div>
+  <ul class="mk-notes">
+    <li><span class="mk-n">1</span> Danh sách khách lấy từ các <code>Visit__c</code> của Visit Plan gắn trên POSM; chọn khách bên trái để nhập quà cho khách đó.</li>
+    <li><span class="mk-n">2</span> Mặc định Xuất hóa đơn của khách (mặc định <code>Yes</code>), áp xuống các dòng quà mới.</li>
+    <li><span class="mk-n">3</span> Mỗi dòng quà có <code>Xuất hóa đơn</code> riêng (câu hỏi 3) – ví dụ Tờ rơi chọn <code>No</code> trong khi Nón bảo hiểm <code>Yes</code>.</li>
+    <li><span class="mk-n">4</span> Khách chưa có <code>AccountNumber</code>: chỉ được <code>No</code> (hàng xuất về <code>C0055</code>).</li>
+    <li><span class="mk-n">5</span> Kiểm tra tồn theo tổng số lượng của tất cả khách trong POSM; vượt tồn thì không cho Lưu.</li>
+  </ul>
+
+  <!-- 6.3 -->
+  <h3 id="s6-3">6.3. POSM đã duyệt – danh sách SO được sinh (Bước 4–5)</h3>
+  <div class="mk">
+    <div class="mk-top"><span>App CRS · POSM</span><span>Sau khi IVC_SAL_CRS_HOD Approve</span></div>
+    <div class="mk-body">
+      <div class="mk-card">
+        <div class="mk-card-h">
+          <span><span class="mk-obj">POSM</span>POSM-000045</span>
+          <span class="mk-btns"><span class="mk-btn">Print PDF</span><span class="mk-btn">Edit</span></span>
+        </div>
+        <div class="mk-path"><span class="done">✓ Draft</span><span class="done">✓ Submitting</span><span class="cur">Approved</span></div>
+        <div class="mk-fields">
+          <div><label>Visit Plan</label>VP-2026-12</div>
+          <div><label>Department</label>CRS</div>
+          <div><label>Budget Code</label>BC-CRS-2026-07</div>
+          <div><label>Using Purpose</label>Quà tặng đi thăm khách tháng 12</div>
+        </div>
+      </div>
+      <div class="mk-card mk-new">
+        <div class="mk-card-h"><span>Sales Orders (4) <i class="mk-n">1</i></span><small>sinh tự động khi Approved</small></div>
+        <table class="mk-tbl">
+          <thead><tr><th>Số SO</th><th>Khách thăm (Visit)</th><th>Account trên SO <i class="mk-n">2</i></th><th>Kho <i class="mk-n">3</i></th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><a>SO-00012345</a></td><td>Minh Phát · V-000812</td><td>C1032 – Vận tải Minh Phát</td><td>Marketing</td><td><span class="mk-pill st">Open</span></td></tr>
+            <tr><td><a>SO-00012346</a></td><td>Minh Phát · V-000812</td><td><b>C0055</b> – Khách lẻ</td><td>Marketing</td><td><span class="mk-pill st">Open</span></td></tr>
+            <tr><td><a>SO-00012347</a></td><td>Sao Việt · V-000815</td><td>C2210 – Logistics Sao Việt</td><td>IVC</td><td><span class="mk-pill st">Open</span></td></tr>
+            <tr><td><a>SO-00012348</a></td><td>Trần Văn Hùng · V-000817</td><td><b>C0055</b> – Khách lẻ</td><td>Marketing</td><td><span class="mk-pill st">Open</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mk-card">
+        <div class="mk-card-h"><span>Delivery Orders (0) <i class="mk-n">4</i></span><small class="mk-muted">không còn sinh Posm_DO / Accessery_DO</small></div>
+      </div>
+    </div>
+  </div>
+  <ul class="mk-notes">
+    <li><span class="mk-n">1</span> Related list mới trên POSM: các SO sinh ra (lookup <code>Sales_Order__c.POSM__c</code>).</li>
+    <li><span class="mk-n">2</span> Dòng quà <code>Yes</code> → SO gán Account của khách; dòng <code>No</code> → SO gán <code>C0055</code>, mỗi khách 1 SO riêng (câu hỏi 4).</li>
+    <li><span class="mk-n">3</span> Hàng POSM xuất kho Marketing, hàng khác xuất kho IVC → tách SO theo kho (câu hỏi 13).</li>
+    <li><span class="mk-n">4</span> Luồng mới không tự tạo DO và phiếu xuất <code>POSM_ISSUE_NOTE</code> khi duyệt nữa.</li>
+  </ul>
+
+  <!-- 6.4 -->
+  <h3 id="s6-4">6.4. Sales Order POSM (Bước 5–6)</h3>
+  <div class="mk">
+    <div class="mk-top"><span>App CRS · Sales Order</span><span>Owner: Phạm Mai Trinh</span></div>
+    <div class="mk-body">
+      <div class="mk-card">
+        <div class="mk-card-h">
+          <span><span class="mk-obj">SALES ORDER · Part Sales Order</span>SO-00012345</span>
+          <span class="mk-btns"><span class="mk-btn brand">Create DO <i class="mk-n">4</i></span><span class="mk-btn">Edit</span></span>
+        </div>
+        <div class="mk-path"><span class="done">✓ Draft</span><span class="cur">Open</span><span>Delivery</span><span>Completed</span></div>
+        <div class="mk-fields">
+          <div class="mk-new"><label>Loại SO (SO_Type__c) <i class="mk-n">1</i></label>POSM</div>
+          <div><label>Account</label>Công ty TNHH Vận tải Minh Phát (C1032)</div>
+          <div class="mk-new"><label>POSM <i class="mk-n">2</i></label><a>POSM-000045</a></div>
+          <div class="mk-new"><label>Visit <i class="mk-n">2</i></label><a>V-000812</a></div>
+          <div><label>Warehouse</label>Marketing</div>
+          <div><label>Price Book</label>Theo câu hỏi 6–7</div>
+          <div class="mk-new"><label>Visit Type <i class="mk-n">3</i></label>CVV</div>
+          <div class="mk-new"><label>SO Department <i class="mk-n">3</i></label>CRS</div>
+          <div class="mk-new" style="grid-column:1 / -1"><label>ERP Default Dimension <i class="mk-n">3</i></label>Ghép từ Visit Type + Department của Visit Plan (bắt buộc để tạo được DO)</div>
+        </div>
+      </div>
+      <div class="mk-card">
+        <div class="mk-card-h"><span>Sales Order Items (1)</span></div>
+        <table class="mk-tbl">
+          <thead><tr><th>Sản phẩm</th><th class="r">SL</th><th>ĐVT</th><th class="r">Đơn giá</th><th class="r">Thành tiền</th></tr></thead>
+          <tbody><tr><td>POSM-NBH01 · Nón bảo hiểm Isuzu</td><td class="r">2</td><td>Cái</td><td class="r">150.000</td><td class="r">300.000</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <ul class="mk-notes">
+    <li><span class="mk-n">1</span> SO dùng Record Type <code>Part_Sales_Order</code>, phân biệt bằng giá trị mới <code>SO_Type__c = POSM</code> (câu hỏi 1).</li>
+    <li><span class="mk-n">2</span> 2 lookup mới để truy vết về POSM và Visit.</li>
+    <li><span class="mk-n">3</span> Chuyển xuống từ 2 field mới trên Visit Plan (câu hỏi 6).</li>
+    <li><span class="mk-n">4</span> Nút Create DO có sẵn, tạo DO <code>Part_Delivery_Order</code>; sau khi tạo DO, SO chuyển <code>Delivery</code>.</li>
+  </ul>
+
+  <!-- 6.5 -->
+  <h3 id="s6-5">6.5. Delivery Order &amp; phiếu GI (Bước 6–7)</h3>
+  <div class="mk">
+    <div class="mk-top"><span>App CRS / AFS · Delivery Order</span><span>Kho IAC / Owner</span></div>
+    <div class="mk-body">
+      <div class="mk-card">
+        <div class="mk-card-h">
+          <span><span class="mk-obj">DELIVERY ORDER · Part Delivery Order</span>DO-00004567</span>
+          <span class="mk-btns"><span class="mk-btn">Picking</span><span class="mk-btn">Packing</span><span class="mk-btn">Create GI</span><span class="mk-btn off">Auto Complete</span> <i class="mk-n">4</i></span>
+        </div>
+        <div class="mk-path"><span class="done">✓ Draft</span><span class="done">✓ Picking</span><span class="done">✓ Packing</span><span class="cur">Good Issue</span><span>In Transit</span><span>Invoiced</span></div>
+        <div class="mk-banner mk-new"><i class="mk-n">1</i> Phiếu xuất kho <b>GI-000789</b> đang ở <b>Draft</b>. DO POSM không tự Complete – kiểm tra số lượng thực xuất rồi bấm <b>Complete GI</b>.</div>
+        <div class="mk-fields">
+          <div><label>Sales Order</label><a>SO-00012345</a></div>
+          <div><label>Loại SO <i class="mk-n">2</i></label>POSM</div>
+          <div><label>Issuing Warehouse</label>Marketing</div>
+          <div><label>SalesId (ERP)</label><span class="mk-muted">Trống – có sau khi Complete GI (Sync_ResultSO)</span></div>
+        </div>
+      </div>
+      <div class="mk-card">
+        <div class="mk-card-h"><span>Inventory Transactions (1)</span></div>
+        <table class="mk-tbl">
+          <thead><tr><th>Số phiếu</th><th>Record Type</th><th>Status</th><th class="r">Thao tác</th></tr></thead>
+          <tbody><tr><td><a>GI-000789</a></td><td>Part Issue Note</td><td><span class="mk-pill st">Draft</span></td><td class="r mk-new"><span class="mk-btn brand">Complete GI</span> <i class="mk-n">3</i></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <ul class="mk-notes">
+    <li><span class="mk-n">1</span> Thông báo mới cho DO POSM: phiếu GI không tự Complete (khác DO Part hiện tại).</li>
+    <li><span class="mk-n">2</span> <code>Delivery_Order__c.SO_Type__c</code> (công thức lấy từ SO) – điều kiện để chặn auto-complete.</li>
+    <li><span class="mk-n">3</span> Người phụ trách bấm Complete GI (đổi <code>Status__c = Completed</code>) → tạo hook <code>CreateDOPart</code> → ERP trả SalesId, DO sang <code>In Transit</code> → <code>PostPackingSlip</code> → <code>9_PostInvoice</code> → <code>Invoiced</code>.</li>
+    <li><span class="mk-n">4</span> Nút Auto Complete không áp dụng cho DO POSM (hiện chỉ cho DO Customer Part / Return Dropship).</li>
+  </ul>
 
   <footer class="doc-foot">
-    Ticket 6574 · [CRS] Tích hợp đặt hàng thăm khách (Visit Plan) ghi nhận chi phí · Tài liệu phân tích Codebase &amp; Thiết kế luồng (Cập nhật 2026-12-01)
+    Ticket 6574 · [CRS] Tích hợp đặt hàng thăm khách (Visit Plan) ghi nhận chi phí · Luồng đã chốt (Cập nhật 2026-12-01)
   </footer>
 
 </main>
