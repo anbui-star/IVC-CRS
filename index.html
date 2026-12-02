@@ -9,7 +9,14 @@
   * { box-sizing:border-box; }
   html, body { height:100%; margin:0; }
   body { display:flex; font-family:Calibri,"Segoe UI",Arial,sans-serif; color:#000; background:var(--desk); }
-  nav { width:var(--side); flex:none; display:flex; flex-direction:column; background:#fff; border-right:1px solid var(--line); overflow-y:auto; }
+  nav { width:var(--side); flex:none; display:flex; flex-direction:column; background:#fff; border-right:1px solid var(--line); overflow-y:auto; transition:margin-left .2s ease, visibility 0s; }
+  body.collapsed nav { margin-left:calc(-1 * var(--side)); visibility:hidden; transition:margin-left .2s ease, visibility 0s .2s; }
+  #toggle { position:fixed; top:12px; left:calc(var(--side) + 8px); z-index:10; width:34px; height:34px; padding:0; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:50%; background:#fff; color:var(--brand); cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.18); transition:left .2s ease; }
+  #toggle:hover { background:var(--soft); }
+  #toggle:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  #toggle svg { width:18px; height:18px; transition:transform .2s ease; }
+  body.collapsed #toggle { left:10px; }
+  body.collapsed #toggle svg { transform:rotate(180deg); }
   nav header { padding:18px 16px 12px; border-bottom:1px solid var(--line); }
   nav h1 { margin:0; font-size:16pt; color:var(--brand); }
   nav p { margin:2px 0 0; font-size:10pt; color:#444; }
@@ -26,11 +33,16 @@
   @media (max-width:720px) {
     body { flex-direction:column; }
     nav { width:auto; max-height:40%; border-right:0; border-bottom:1px solid var(--line); }
+    body.collapsed nav { margin-left:0; display:none; }
+    #toggle, body.collapsed #toggle { left:auto; right:10px; }
   }
 </style>
 </head>
 <body>
-<nav aria-label="Danh sách tài liệu">
+<button id="toggle" type="button" aria-controls="sidebar" aria-expanded="true" title="Ẩn menu" aria-label="Ẩn menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+</button>
+<nav id="sidebar" aria-label="Danh sách tài liệu">
   <header><h1>Tài liệu CRS</h1><p>Chọn số ticket để xem tài liệu</p></header>
   <ul id="menu"></ul>
 </nav>
@@ -56,6 +68,16 @@
       if (a.dataset.id === d.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
+  var toggle = document.getElementById('toggle');
+  function setCollapsed(c, save) {
+    document.body.classList.toggle('collapsed', c);
+    toggle.setAttribute('aria-expanded', c ? 'false' : 'true');
+    var label = c ? 'Hiện menu' : 'Ẩn menu';
+    toggle.title = label; toggle.setAttribute('aria-label', label);
+    if (save) { try { localStorage.setItem('crsDocsSidebarCollapsed', c ? '1' : '0'); } catch (e) {} }
+  }
+  toggle.addEventListener('click', function () { setCollapsed(!document.body.classList.contains('collapsed'), true); });
+  try { if (localStorage.getItem('crsDocsSidebarCollapsed') === '1') setCollapsed(true, false); } catch (e) {}
   window.addEventListener('hashchange', show);
   show();
 </script>
