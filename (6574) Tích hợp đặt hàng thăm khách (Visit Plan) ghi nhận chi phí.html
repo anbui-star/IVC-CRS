@@ -229,6 +229,7 @@
           <li><a href="#biz-flow">Diễn biến nghiệp vụ</a></li>
           <li><a href="#biz-cancel">Hủy một lần thăm</a></li>
           <li><a href="#biz-rules">Điểm nghiệp vụ chính</a></li>
+          <li><a href="#biz-notify">Thông báo chuông và email</a></li>
         </ol>
       </li>
     </ol>
@@ -443,6 +444,7 @@
       <tr><td><code>Manager_&lt;Department&gt;</code><br>(Manager_AFS, Manager_CRS, Manager_DIS, Manager_EXR, Manager_FLS, Manager_HOM, Manager_IAC, Manager_MPR, Manager_PDN, Manager_SAL, Manager_SPO)</td><td>Manager duyệt POSM, chọn theo Department của Visit Plan</td><td>Username của Manager</td><td>AFS → NGUYỄN ĐỖ HUY PHÚ · CRS → NGUYỄN VĂN KHÔI · DIS → NGUYỄN THỤY BÍCH TRÂM · FLS → NGUYỄN MINH CHÍ · IAC → NGUYỄN ĐỖ HUY PHÚ · MPR → PHẠM THÀNH TRUNG · SAL, EXR, HOM, PDN, SPO → TRẦN PHƯƠNG NAM</td></tr>
       <tr><td><code>Approver_POSM</code></td><td>Người duyệt DO có hàng POSM</td><td>Username</td><td>PHAN NGỌC MINH THƯ (<code>thupnm@isuzu-vietnam.com</code>)</td></tr>
       <tr><td><code>Approver_Part</code></td><td>Người duyệt DO có hàng Part</td><td>Username</td><td>Như – trên Partial đang dùng tài khoản test NGUYỄN THẾ VINH (<code>vinhnt@isuzu-vietnam.com</code>)</td></tr>
+      <tr><td><code>Picking_Part_Notify</code></td><td>Người nhận thông báo "New Picking List" của phiếu Picking hàng <strong>Part</strong> (chỉ người này nhận)</td><td>Username</td><td>HUỲNH HỮU PHÚC (<code>phuchh@isuzu-vietnam.com</code>). Bỏ trống / sai username → báo Owner Visit như phiếu POSM</td></tr>
       <tr><td><code>No_Invoice_Account</code></td><td>Khách gắn vào SO/DO khi Visit có Issue Invoice = No</td><td>Account Number của account</td><td><code>C0055</code></td></tr>
       <tr><td><code>Issuing_Warehouse</code></td><td>Kho xuất hàng và kho kiểm tra tồn trong popup POSM Allocation</td><td>Tên kho hoặc Warehouse Code</td><td><code>IAC</code></td></tr>
     </tbody>
@@ -1193,6 +1195,41 @@
     <li><strong>Không xuất hóa đơn → khách chung C0055</strong>; khách thật vẫn lưu trên Visit để truy vết.</li>
     <li><strong>Cấu hình không cần sửa code</strong>: Manager theo phòng ban, người duyệt DO, kho xuất, account C0055 đổi trong CRS POSM Setting (mục 3).</li>
   </ol>
+
+  <h3 id="biz-notify">5.6 Thông báo chuông và email</h3>
+  <p>Hệ thống có <strong>8 loại thông báo</strong> do ticket 6574 gửi; mỗi loại gửi <strong>cùng lúc chuông + email</strong> (8 chuông, 8 email), nội dung tiếng Anh. Bấm vào chuông mở đúng bản ghi; email có link tới bản ghi. Ngoài ra Salesforce tự gửi <strong>yêu cầu duyệt</strong> cho người duyệt (bảng dưới).</p>
+  <table class="grid">
+    <thead><tr><th style="width:4%">#</th><th style="width:24%">Khi nào</th><th style="width:20%">Tiêu đề</th><th>Người nhận</th><th style="width:9%">Mở bản ghi</th><th style="width:6%">Chuông</th><th style="width:6%">Email</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Manager <strong>duyệt</strong> POSM</td><td><code>POSM &lt;số&gt; approved</code></td><td>Owner POSM + người tạo POSM (người lập phân bổ trên Visit Plan)</td><td>POSM</td><td>✔</td><td>✔</td></tr>
+      <tr><td>2</td><td>Manager <strong>từ chối</strong> POSM</td><td><code>POSM &lt;số&gt; rejected</code></td><td>Owner POSM + người tạo POSM</td><td>POSM</td><td>✔</td><td>✔</td></tr>
+      <tr><td>3</td><td>DO được <strong>duyệt đủ</strong> → Picking</td><td><code>Delivery Order &lt;số&gt; approved</code></td><td>Owner DO (= Owner Visit)</td><td>DO</td><td>✔</td><td>✔</td></tr>
+      <tr><td>4</td><td>DO bị <strong>từ chối</strong></td><td><code>Delivery Order &lt;số&gt; rejected</code></td><td>Owner DO (= Owner Visit)</td><td>DO</td><td>✔</td><td>✔</td></tr>
+      <tr><td>5</td><td>Tạo <strong>phiếu Picking</strong> (sau khi DO duyệt đủ, mỗi loại hàng 1 phiếu)</td><td><code>New Picking List &lt;số&gt;</code></td><td>Phiếu <strong>POSM</strong> → Owner Visit. Phiếu <strong>Part</strong> → <strong>chỉ</strong> anh Phúc (cấu hình <code>Picking_Part_Notify</code>). Không gửi Picking User / người duyệt</td><td>Picking List</td><td>✔</td><td>✔</td></tr>
+      <tr><td>6</td><td>Picking xong → tạo <strong>Good Issue Draft</strong></td><td><code>Good Issue &lt;số&gt; is ready</code></td><td>Owner DO + Owner Visit (cùng người thì nhận 1 lần)</td><td>Good Issue</td><td>✔</td><td>✔</td></tr>
+      <tr><td>7</td><td><strong>Hủy DO</strong> khi đã có phiếu Picking (mỗi phiếu 1 thông báo)</td><td><code>Picking List &lt;số&gt; cancelled</code></td><td>Owner Visit</td><td>Picking List</td><td>✔</td><td>✔</td></tr>
+      <tr><td>8</td><td><strong>Hủy DO</strong></td><td><code>Delivery Order &lt;số&gt; cancelled</code></td><td>Owner DO + người duyệt POSM (Thư) + người duyệt Part (Như) + Owner Visit Plan</td><td>DO</td><td>✔</td><td>✔</td></tr>
+    </tbody>
+  </table>
+  <table class="grid">
+    <thead><tr><th style="width:4%">#</th><th style="width:24%">Yêu cầu duyệt (Salesforce tự gửi, không do code)</th><th>Người nhận</th><th style="width:21%">Hiện ở</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Submit POSM trong popup POSM Allocation</td><td>Manager phòng ban của Visit Plan (cấu hình <code>Manager_&lt;Department&gt;</code>)</td><td>Chuông + email yêu cầu duyệt + Items to Approve</td></tr>
+      <tr><td>B</td><td>DO tự gửi duyệt sau khi POSM được duyệt</td><td>Thư (DO có hàng POSM) và / hoặc Như (DO có hàng Part)</td><td>Chuông + email yêu cầu duyệt + Items to Approve</td></tr>
+    </tbody>
+  </table>
+  <div class="callout note">
+    <span class="label">Mỗi vai trò nhận gì</span>
+    <ul>
+      <li><strong>Owner Visit / Owner DO</strong> (nhân viên lập kế hoạch): #3, #4, #5 (phiếu POSM), #6, #7, #8.</li>
+      <li><strong>Anh Phúc (HUỲNH HỮU PHÚC)</strong>: #5 của phiếu Picking hàng Part.</li>
+      <li><strong>Người lập phân bổ / Owner POSM</strong>: #1, #2.</li>
+      <li><strong>Owner Visit Plan</strong>: #8.</li>
+      <li><strong>Thư / Như</strong>: yêu cầu duyệt DO (B) và #8 khi DO bị hủy.</li>
+      <li><strong>Manager phòng ban</strong>: chỉ yêu cầu duyệt POSM (A).</li>
+      <li><strong>Picking User</strong>: không nhận thông báo nào.</li>
+    </ul>
+  </div>
 
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs';
