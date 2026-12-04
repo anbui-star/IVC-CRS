@@ -220,6 +220,7 @@
           <li><a href="#testcases-c">Duyệt DO theo loại hàng – Thư (POSM) / Như (Part) (POSM-016 → POSM-023)</a></li>
           <li><a href="#testcases-d">Picking, Packing, Good Issue và đồng bộ ERP (POSM-024 → POSM-031, POSM-034)</a></li>
           <li><a href="#testcases-e">Hủy DO và tạo lại Visit (POSM-032 → POSM-033)</a></li>
+          <li><a href="#testcases-f">Bảng giá vốn POSM (POSM-035 → POSM-036)</a></li>
         </ol>
       </li>
       <li><a href="#business">Nghiệp vụ của quy trình 6574</a>
@@ -1139,6 +1140,77 @@
       </div>
       <p><strong>Kết quả mong đợi:</strong><br>- Tạo mới Visit &quot;Copy of &lt;tên khách&gt;&quot; (Status Plan, cùng khách, Visit Type, Issue Invoice) gắn vào Visit Plan vừa tạo<br>- Màn hình điều hướng về Visit Plan mới<br>- Visit copy chỉ được tạo khi bấm Save trên form (Phương án 1); bỏ tick hoặc đóng form thì không có Visit copy<br>- Planned Date ngoài khoảng Start–End Date thì báo lỗi</p>
       <p class="tc-change"><strong>Điều chỉnh theo luồng mới:</strong> Theo Phương án 1 (visit_duplicate_flow.html): Visit copy hiện sẵn trên form New Visit Plan, không tạo Visit vào DB trước khi Save.</p>
+    </div>
+
+  <h3 id="testcases-f">4f. Bảng giá vốn POSM (POSM-035 → POSM-036)</h3>
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> POSM-035 – Điều chỉnh bảng giá vốn POSM</p>
+      <p><strong>Vai trò:</strong> User Kế toán IVC – NGUYỄN MẠNH SÂM (nguyenmanhsam@isuzu-vietnam.com.partial · Profile IVC_COA_ACC_HOD · Permission set POSM Cost Price Book); User DLR – DLR Sales admin (sales.admin@dlr.com.partial) để kiểm tra không xem được</p>
+      <p><strong>Kịch bản:</strong> Điều chỉnh bảng giá</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Điều chỉnh bảng giá vốn; DLR không xem được bảng giá</p>
+      <p><strong>Đường dẫn:</strong> App Launcher =&gt; POSM Cost Price Books =&gt; Bảng giá vốn POSM Visit =&gt; Related =&gt; Cost Prices</p>
+      <p><strong>Dữ liệu đầu vào:</strong><br>- Bảng giá vốn &quot;Bảng giá vốn POSM Visit&quot;, Code <code>[POSM_Cost_Price_Book__c.Code__c]</code> = BGVPOSM, Active<br>- Dòng giá: 8201070027 UMBRELLA = 185.000; 8201070028 THERMAL CUP = 345.000</p>
+      <p><strong>Hướng dẫn thực hiện:</strong></p>
+      <div class="steps">
+        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User Kế toán (NGUYỄN MẠNH SÂM)</strong> đăng nhập, vào App Launcher tìm &quot;POSM Cost Price Books&quot;, mở &quot;Bảng giá vốn POSM Visit&quot; (Code BGVPOSM), chọn tab Related</span></div>
+        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User Kế toán (NGUYỄN MẠNH SÂM)</strong> tại danh sách Cost Prices, dòng UMBRELLA bấm mũi tên ▼ › &quot;Edit&quot;</span></div>
+        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User Kế toán (NGUYỄN MẠNH SÂM)</strong> sửa Unit Price <code>[POSM_Cost_Price__c.Unit_Price__c]</code> từ 185.000 thành 190.000, bấm &quot;Save&quot;</span></div>
+        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User Kế toán (NGUYỄN MẠNH SÂM)</strong> bấm &quot;New&quot; ở Cost Prices, chọn Product UMBRELLA (ô Product tìm theo tên sản phẩm), nhập Unit Price, bấm &quot;Save&quot; (thêm trùng sản phẩm)</span></div>
+        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User DLR (DLR Sales admin)</strong> đăng nhập, mở link của bảng giá vốn và tab POSM Cost Price Books</span></div>
+      </div>
+      <p><strong>Kết quả mong đợi:</strong><br>- B3: lưu thành công, dòng UMBRELLA hiện Unit Price = VND 190.000<br>- B4: hệ thống chặn, mỗi sản phẩm chỉ có 1 dòng giá trong một bảng giá<br>- B5: DLR không mở được bảng giá vốn (&quot;Bạn không có quyền truy cập bản ghi này&quot;)</p>
+      <div class="callout ok"><span class="label">Kết quả thực tế – 04/12/2026 (Partial): Đạt</span>- B1–B3: Sâm mở được bảng giá, sửa UMBRELLA 185.000 → 190.000, lưu thành công<br>- B4: thêm UMBRELLA lần 2 bị chặn, thông báo: &quot;duplicate value found: Unique_Key__c duplicates value on record with id …&quot;<br>- B5: DLR Sales admin mở bản ghi và tab đều báo &quot;Bạn không có quyền truy cập bản ghi này&quot;<br>- Ghi chú: thông báo ở B4 còn mang tính kỹ thuật; ô Product chỉ tìm theo tên, gõ mã 8201070027 không ra. Sau khi test đã trả giá UMBRELLA về 185.000</div>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="6574-evidence/POSM-035-01-sam-mo-bang-gia-von.png" alt="B1 – Sâm mở Bảng giá vốn POSM Visit"><figcaption>B1 – Sâm mở Bảng giá vốn POSM Visit</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-035-02-sua-don-gia.png" alt="B2–B3 – Sửa Unit Price UMBRELLA"><figcaption>B2–B3 – Sửa Unit Price UMBRELLA</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-035-03-luu-190000.png" alt="B3 – Lưu thành công, UMBRELLA = 190.000"><figcaption>B3 – Lưu thành công, UMBRELLA = 190.000</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-035-04-chan-trung-san-pham.png" alt="B4 – Thêm trùng sản phẩm bị chặn"><figcaption>B4 – Thêm trùng sản phẩm bị chặn</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-035-05-dlr-khong-mo-duoc-ban-ghi.png" alt="B5 – DLR mở link bản ghi: không có trang"><figcaption>B5 – DLR mở link bản ghi: không có trang</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-035-06-dlr-khong-mo-duoc-tab.png" alt="B5 – DLR mở tab: không có quyền truy cập"><figcaption>B5 – DLR mở tab: không có quyền truy cập</figcaption></figure>
+      </div>
+      <p class="tc-change"><strong>Điều chỉnh theo luồng mới:</strong> Bảng giá vốn là object riêng POSM Cost Price Book (Code BGVPOSM, cấu hình tại CRS_POSM_Setting.Cost_Price_Book), không dùng Price Book chuẩn vì Price Book không chặn được DLR xem. Chỉ user được gán permission set POSM Cost Price Book (Kế toán) và Admin xem/sửa được.</p>
+    </div>
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> POSM-036 – Kiểm tra giá: đơn giá từ bảng giá vốn lên SO / DO và sang ERP</p>
+      <p><strong>Vai trò:</strong> User IVC – PHẠM MAI TRINH (trinhpm@isuzu-vietnam.com.partial · Profile IVC_SAL_CRS_CRS_Staff); Manager – NGUYỄN VĂN KHÔI; Người duyệt POSM – PHAN NGỌC MINH THƯ; User Kho – LÊ VĂN TÂM (khophutung@isuzu-vietnam.com.partial); Admin</p>
+      <p><strong>Kịch bản:</strong> Kiểm tra giá</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Dữ liệu sang ERP sau khi Complete Good Issue, đơn giá theo bảng giá vốn</p>
+      <p><strong>Đường dẫn:</strong> Home =&gt; Visit Plan =&gt; POSM Allocation; Home =&gt; Visit =&gt; Visit Detail =&gt; Related =&gt; Sales Order / Delivery Order</p>
+      <p><strong>Dữ liệu đầu vào:</strong><br>- Bảng giá vốn BGVPOSM: UMBRELLA = 190.000 (sau POSM-035), THERMAL CUP = 345.000; D-MAX FOLDING CARD (8201070029) không có trong bảng giá<br>- Visit Plan có Visit V chưa phân bổ (khi test: Visit Plan &quot;test hủy DO&quot;, khách PHAN QUỐC MINH)</p>
+      <p><strong>Hướng dẫn thực hiện:</strong></p>
+      <div class="steps">
+        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User IVC (PHẠM MAI TRINH)</strong> mở Visit Plan, bấm &quot;POSM Allocation&quot;, tìm sản phẩm &quot;82010700&quot;: kiểm tra cột Unit Price</span></div>
+        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User IVC (PHẠM MAI TRINH)</strong> chọn Issue Invoice = No, Visit Type, Budget Code; Add UMBRELLA (SL 2), THERMAL CUP (SL 1), D-MAX FOLDING CARD (SL 1); bấm &quot;Save&quot; rồi &quot;Submit for Approval&quot;</span></div>
+        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>Manager (NGUYỄN VĂN KHÔI)</strong> mở yêu cầu duyệt POSM, bấm &quot;Approve&quot;</span></div>
+        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User IVC (PHẠM MAI TRINH)</strong> mở SO của Visit, tab Sales Order Item: kiểm tra Unit Price / Net Amount <code>[Sales_Order_Item__c.Unit_Price__c]</code>; mở DO, tab Delivery Order Item</span></div>
+        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>Người duyệt POSM (PHAN NGỌC MINH THƯ)</strong> mở yêu cầu duyệt DO, bấm &quot;Approve&quot;</span></div>
+        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User Kho (LÊ VĂN TÂM)</strong> mở phiếu Picking của DO, bấm &quot;Picking PC&quot;, nhập Picked Qty và From Location, bấm &quot;Save&quot; › &quot;Xác nhận&quot;, rồi bấm &quot;Complete Picking&quot; › &quot;Save&quot;</span></div>
+        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User IVC (PHẠM MAI TRINH)</strong> (owner của Visit) mở Good Issue (Draft) của DO, đổi Status = Completed, bấm &quot;Save&quot;</span></div>
+        <div class="step"><span class="bno">B8</span><span class="btxt"><strong>Admin (isuzuvn@isuzu.com.partial)</strong> mở <a href="https://ivcl--partial.sandbox.lightning.force.com/lightning/o/D365FO_Hook__c/list?filterName=All">D365FO Hook</a>, tìm dòng Function = CreateDOPart, ObjectId = Id của DO; xem Input: SalesPrice, LineAmount từng dòng</span></div>
+        <div class="step"><span class="bno">B9</span><span class="btxt"><strong>User IVC (PHẠM MAI TRINH)</strong> mở DO và SO của Visit, kiểm tra SalesId <code>[Delivery_Order__c.SalesId__c / Sales_Order__c.SalesId__c]</code> và thanh Path</span></div>
+        <div class="step"><span class="bno">B10</span><span class="btxt"><strong>User IVC (PHẠM MAI TRINH)</strong> sau khi ERP xuất hóa đơn: mở lại DO kiểm tra Status</span></div>
+      </div>
+      <p><strong>Kết quả mong đợi:</strong><br>- B1: Unit Price lấy từ bảng giá vốn: UMBRELLA 190.000, THERMAL CUP 345.000, sản phẩm không có trong bảng giá = 0<br>- POSM Item, SO Item, DO Item giữ đúng đơn giá lúc Save phân bổ; Price Book trên SO để trống<br>- B8: CreateDOPart gửi SalesPrice = đơn giá bảng giá vốn, LineAmount = SL × đơn giá<br>- B9: ERP trả SalesId về DO và SO, DO tự chuyển In Transit<br>- B10: DO chuyển Invoiced, kế toán xuất hóa đơn được</p>
+      <div class="callout ok"><span class="label">Kết quả thực tế – 04/12/2026 (Partial): Đạt B1–B9, B10 chờ ERP xuất hóa đơn</span>- B1–B2: popup hiện UMBRELLA 190.000, THERMAL CUP 345.000, các sản phẩm khác 0; lưu POSM-0081<br>- B3: Khôi duyệt → sinh SO ARSO0006156 (khách C0055, Price Book trống) và DO-20261204-3570<br>- B4: SO Item / DO Item: UMBRELLA 2 × 190.000 = 380.000; THERMAL CUP 1 × 345.000; D-MAX FOLDING CARD 1 × 0; Sales Order Amount = 725.000<br>- B5–B7: Thư duyệt DO → PICK-0512; Tâm Complete Picking → DO Good Issue, GIP-20261204-00015; Trinh Complete Good Issue<br>- B8: CreateDOPart (DH-00214425) isSuccess = true, CustAccount C0055, DefaultDimension LCV-CRS-51130---VAR10-12<br>- B9: ERP trả SalesId ARSO0034909 về DO và SO, DO tự chuyển In Transit (Message &quot;Auto In Transit OK&quot;)</div>
+      <table class="grid">
+        <thead><tr><th>Dòng CreateDOPart</th><th>Sản phẩm</th><th>SL</th><th>SalesPrice</th><th>LineAmount</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>8201070027 UMBRELLA</td><td>2</td><td>190.000</td><td>380.000</td></tr>
+          <tr><td>2</td><td>8201070028 THERMAL CUP</td><td>1</td><td>345.000</td><td>345.000</td></tr>
+          <tr><td>3</td><td>8201070029 D-MAX FOLDING CARD</td><td>1</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><span class="label">Lưu ý khi test</span>- B6 phải do User Kho (LÊ VĂN TÂM) thực hiện. DO bị khóa sau khi duyệt xong; người duyệt (PHAN NGỌC MINH THƯ, ghi là Picking User) bấm Complete Picking sẽ báo lỗi &quot;Script-thrown exception&quot;, vì không có quyền sửa DO đang khóa<br>- Một số sản phẩm POSM có 2 bản cùng mã (Active và Inactive), tồn theo vị trí lại nằm ở bản Inactive nên Picking không chọn được vị trí. Khi test đã tạo Location Inventory MRK-IVC01 cho bản Active của 8201070027, 8201070028, 8201070029</div>
+      <div class="ev-shots">
+        <figure class="ev-shot"><img src="6574-evidence/POSM-036-01-gia-tu-bang-gia-von.png" alt="B1 – Unit Price lấy từ bảng giá vốn"><figcaption>B1 – Unit Price lấy từ bảng giá vốn</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-036-02-phan-bo-3-san-pham.png" alt="B2 – Phân bổ 3 sản phẩm"><figcaption>B2 – Phân bổ 3 sản phẩm</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-036-03-khoi-duyet-posm.png" alt="B3 – Khôi duyệt POSM-0081"><figcaption>B3 – Khôi duyệt POSM-0081</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-036-04-so-don-gia-dong.png" alt="B4 – SO: Net Amount theo đơn giá, SO Amount 725.000"><figcaption>B4 – SO: Net Amount theo đơn giá, SO Amount 725.000</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-036-05-kho-complete-picking.png" alt="B6 – Kho Complete Picking PICK-0512"><figcaption>B6 – Kho Complete Picking PICK-0512</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-036-06-gi-completed.png" alt="B7 – Good Issue Completed"><figcaption>B7 – Good Issue Completed</figcaption></figure>
+        <figure class="ev-shot"><img src="6574-evidence/POSM-036-07-do-salesid-in-transit.png" alt="B9 – DO có ERP SO Number, Path In Transit"><figcaption>B9 – DO có ERP SO Number, Path In Transit</figcaption></figure>
+      </div>
+      <p class="tc-change"><strong>Điều chỉnh theo luồng mới:</strong> Đơn giá lấy từ Bảng giá vốn POSM lúc Save phân bổ (không dùng Standard Price Book); sản phẩm không có trong bảng giá = 0; không tìm thấy bảng giá BGVPOSM Active thì không cho Save.</p>
     </div>
 
   <!-- ============ 5 ============ -->
