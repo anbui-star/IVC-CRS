@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(6609) Điều chỉnh nội dung email thông báo approve trên hệ thống</title>
+<style>
+  :root {
+    --ink: #000000;
+    --muted: #333333;
+    --brand: #1f4e79;
+    --brand-soft: #e8eff7;
+    --line: #c9d1db;
+    --head-bg: #1f4e79;
+    --zebra: #f6f8fb;
+    --note-bg: #eef6ff;  --note-bar: #2f80ed;
+    --warn-bg: #fff6e5;  --warn-bar: #f2994a;
+    --ok-bg:   #edf8f1;  --ok-bar:   #27ae60;
+    --bad-bg:  #fdeeee;  --bad-bar:  #eb5757;
+    --code-bg: #f3f4f6;
+    --desk: #e5e7eb;
+    --paper: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--desk); }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .page {
+    width: 210mm;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 22mm 20mm;
+    background: var(--paper);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, .18);
+  }
+
+  h1.doc-title { margin: 4pt 0 6pt; font-size: 22pt; line-height: 1.2; color: var(--brand); }
+  .doc-sub { margin: 0 0 14pt; font-size: 12pt; color: var(--muted); }
+
+  table.meta { width: 100%; border-collapse: collapse; margin: 0 0 6pt; font-size: 10.5pt; }
+  table.meta th, table.meta td { padding: 5pt 8pt; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.meta th { width: 28%; background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+
+  nav.toc { margin: 18pt 0 4pt; padding: 12pt 16pt; background: var(--brand-soft); border-left: 4px solid var(--brand); }
+  nav.toc h2 { margin: 0 0 6pt; padding: 0; border: 0; font-size: 12pt; color: var(--brand); }
+  nav.toc ol { margin: 0; padding-left: 18pt; }
+  nav.toc li { margin: 1pt 0; }
+  nav.toc ol ol { margin-top: 1pt; font-size: 10.5pt; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  h2 { margin: 26pt 0 8pt; padding-bottom: 3pt; font-size: 16pt; color: var(--brand); border-bottom: 2px solid var(--brand); }
+  h3 { margin: 18pt 0 6pt; font-size: 13pt; color: var(--brand); }
+  h4 { margin: 12pt 0 4pt; font-size: 11.5pt; color: var(--ink); }
+  h2, h3, h4 { break-after: avoid; }
+
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 20pt; }
+  li { margin: 2pt 0; }
+  a { color: #1a5fb4; }
+
+  code { padding: 0 3pt; font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: var(--code-bg); border-radius: 3px; color: #000; word-break: break-word; }
+  pre { margin: 6pt 0 10pt; padding: 10pt 12pt; background: var(--code-bg); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 3px; overflow-x: auto; break-inside: avoid; }
+  pre code { padding: 0; background: none; color: var(--ink); font-size: 9pt; line-height: 1.45; word-break: normal; }
+
+  table.grid { width: 100%; margin: 6pt 0 8pt; border-collapse: collapse; font-size: 10pt; }
+  table.grid th, table.grid td { padding: 5pt 7pt; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+  table.grid thead th { background: var(--head-bg); color: #fff; font-weight: 600; }
+  table.grid tbody tr:nth-child(even) td { background: var(--zebra); }
+  table.grid td.c, table.grid th.c { text-align: center; }
+  table.grid td.r, table.grid th.r { text-align: right; }
+  table.grid tr { break-inside: avoid; }
+  table.grid thead { display: table-header-group; }
+  table.grid tbody tr.phase td { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+
+  .callout { margin: 8pt 0 10pt; padding: 8pt 12pt; border-left: 4px solid; border-radius: 0 3px 3px 0; break-inside: avoid; }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout .label { display: block; margin-bottom: 2pt; font-weight: 700; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+  .callout.note { background: var(--note-bg); border-color: var(--note-bar); }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-bar); }
+  .callout.ok   { background: var(--ok-bg);   border-color: var(--ok-bar); }
+  .callout.bad  { background: var(--bad-bg);  border-color: var(--bad-bar); }
+
+  .tag { display: inline-block; padding: 0 6pt; border-radius: 3px; background: var(--brand); color: #fff; font-size: 9.5pt; font-weight: 700; }
+  .tag.alt { background: #7a4b00; }
+
+  figure.path-fig { margin: 8pt 0 12pt; padding: 10pt; border: 1px solid var(--line); border-radius: 3px; break-inside: avoid; }
+  figure.path-fig svg { display: block; width: 100%; height: auto; font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+  figure.path-fig figcaption { margin-top: 4pt; font-size: 9.5pt; color: var(--muted); font-style: italic; }
+  .p-title { font-size: 12px; font-weight: 700; fill: var(--brand); }
+  .p-st { font-size: 10.5px; font-weight: 700; fill: #fff; text-anchor: middle; }
+  .p-no { font-size: 9px; fill: #fff; fill-opacity: .85; text-anchor: middle; }
+  .p-lbl { font-size: 10px; fill: #333; }
+  .p-red { fill: #c0392b; font-weight: 600; }
+  .p-leg { font-size: 10px; fill: #333; }
+
+  .new { color: #c0392b; font-weight: 600; font-size: 9pt; white-space: nowrap; }
+  .src { display: inline-block; padding: 0 4pt; border-radius: 3px; font-size: 8.5pt; font-weight: 600; white-space: nowrap; }
+  .s-conv { background: #e6eefb; color: #1f4e79; }
+  .s-pol { background: #f1f1f1; color: #666; }
+  .s-dx { background: #fff1dc; color: #8a5300; }
+  .s-sync { background: #fde8e8; color: #a12020; }
+  .sync-box { margin: 3pt 0 0; padding: 4pt 8pt; border-left: 3px solid #c0392b; background: #fdf3f3; font-size: 9pt; }
+  .to { margin: 4pt 0 1pt; font-weight: 700; color: var(--brand); }
+  .to:first-of-type { margin-top: 0; }
+  ul.cond-list { margin: 0 0 4pt; padding-left: 14pt; }
+  ul.cond-list > li { margin: 1pt 0; }
+  ul.cond-list ul { margin: 1pt 0 0; padding-left: 14pt; list-style: circle; }
+  table.grid.path-tb td { font-size: 9.5pt; }
+  table.grid.path-tb tbody tr td { background: #fff; }
+  table.grid.path-tb tr.st-a > td:nth-child(2) code { white-space: nowrap; word-break: normal; }
+  table.grid.path-tb tr.st-a > td { border-top: 2px solid var(--brand); }
+  table.grid.path-tb tr.st-b > td { background: var(--zebra); }
+  table.grid.path-tb tr.st-a, table.grid.path-tb tr.st-b { break-inside: auto; }
+  .sub { display: block; margin-bottom: 2pt; font-size: 8.5pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--brand); }
+  .role { display: inline-block; padding: 0 6pt; border-radius: 3px; color: #fff; font-size: 9.5pt; font-weight: 700; white-space: nowrap; }
+  .r-dlr { background: #2e7d32; }
+  .r-ivc { background: #1f4e79; }
+  .r-sys { background: #8e44ad; }
+  .r-end { background: #6b7280; }
+
+  /* ===== Ảnh UM ===== */
+  figure.shot { margin: 6pt 0 14pt; break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; }
+  figure.shot figcaption { margin-top: 3pt; font-size: 9.5pt; color: var(--muted); font-style: italic; }
+  ol.um-steps > li { margin: 4pt 0 6pt; }
+  .ph { padding: 22pt 12pt; border: 2px dashed var(--line); border-radius: 3px; text-align: center; color: var(--muted); font-style: italic; background: var(--zebra); }
+
+  footer.doc-foot { margin-top: 26pt; padding-top: 6pt; border-top: 1px solid var(--line); font-size: 9pt; color: var(--muted); text-align: center; }
+
+  @page { size: A4; margin: 18mm 16mm; }
+  @media print {
+    html, body { background: #fff; }
+    body { padding: 0; font-size: 10.5pt; }
+    .page { width: auto; margin: 0; padding: 0; box-shadow: none; }
+    a { color: inherit; text-decoration: none; }
+    h2.page-break { break-before: page; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 16px; }
+    h1.doc-title { font-size: 18pt; }
+    table.grid { display: block; overflow-x: auto; }
+  }
+
+  /* ===== Sơ đồ (Mermaid) ===== */
+  .diagram { box-sizing: border-box; margin: 6pt -48px 14pt; padding: 8pt; background: #fff; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; break-inside: avoid; }
+  @media (max-width: 860px) { .diagram { margin-left: 0; margin-right: 0; } }
+  pre.mermaid { margin: 0; padding: 0; background: none; border: 0; text-align: center; font-size: 16px; }
+  pre.mermaid svg { max-width: 100% !important; height: auto; }
+  svg.hand-svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  @media print { .diagram { margin-left: 0; margin-right: 0; } pre.mermaid svg { max-width: 100% !important; } svg.hand-svg { min-width: 0; } }
+  details.flow-text { margin: 6pt 0 10pt; }
+  details.flow-text summary { cursor: pointer; color: var(--brand); font-weight: 600; }
+  /* ===== Huong dan thuc hien (B1, B2, ...) trong tung Test Case ===== */
+  .steps { margin: 2pt 0 8pt; }
+  .step { display: flex; align-items: baseline; gap: 8pt; margin: 3pt 0; }
+  .step .bno { flex: none; min-width: 28pt; padding: 0 4pt; text-align: center; border-radius: 3px; background: var(--brand); color: #fff; font-weight: 700; font-size: 0.92em; }
+  .step .btxt { flex: 1; min-width: 0; }
+  /* Badge Negative truoc Test Case ID */
+  .badge-neg { display: inline-block; margin-right: 6pt; padding: 0 9px; border-radius: 10px; background: #C62828; color: #fff; font-size: 0.82em; font-weight: 700; letter-spacing: 0.02em; vertical-align: 1px; }
+  .tc-change { color: #5B2C83; background: #F4EEF9; border-radius: 4px; padding: 4px 8px !important; }
+  h4.erp-flow { margin: 16pt 0 2pt; font-size: 11.5pt; color: #1F4E79; }
+  p.erp-tc { margin: 0 0 4pt; color: #4B5563; font-size: 10pt; }
+
+  /* ===== Mẫu email 6609 ===== */
+  .email-sample { margin: 6pt 0 14pt; padding: 12pt; border: 1px solid var(--line); border-radius: 3px; background: #fff; overflow-x: auto; break-inside: avoid; }
+  .email-sample a { color: inherit; }
+  .email-cap { margin: -8pt 0 14pt; font-size: 9.5pt; color: var(--muted); font-style: italic; }
+  details.sample { margin: 4pt 0; }
+  details.sample summary { cursor: pointer; color: var(--brand); font-weight: 600; }
+  .subj { margin: 0 0 8pt; padding: 5pt 8pt; background: var(--code-bg); border-radius: 3px; font-size: 10pt; }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <h1 class="doc-title">Điều chỉnh nội dung email thông báo approve trên hệ thống</h1>
+  <p class="doc-sub">Email gửi người duyệt cho POSM, Campaign Event và PO Campaign nay theo mẫu ISUZU</p>
+
+  <table class="meta">
+    <tr><th>Ticket</th><td><a href="https://isuzu-it.visualstudio.com/DMS%20%E2%80%93%20OMN1%20-%20IVC/_workitems/edit/6609" target="_blank" rel="noopener">6609</a> – [CRS] Điều chỉnh nội dung email thông báo approve trên hệ thống</td></tr>
+    <tr><th>Môi trường</th><td>Partial – 07/12/2026 · QA / PROD: chưa triển khai</td></tr>
+  </table>
+
+  <p>Salesforce tự gửi email <strong>mỗi khi yêu cầu tới một bước duyệt</strong>, cho người duyệt của bước đó. Trong email, nút <strong>Phê duyệt</strong> / <strong>Từ chối</strong> mở trang phê duyệt trên Salesforce (bấm Approve / Reject ở đó); nút <strong>Xem yêu cầu phê duyệt</strong> mở bản ghi.</p>
+
+  <!-- 1. POSM -->
+  <h2 id="posm">1. Email POSM</h2>
+  <table class="grid">
+    <thead><tr><th style="width:22%">Luồng</th><th>Điều kiện gửi</th><th style="width:30%">Gửi tới</th></tr></thead>
+    <tbody>
+      <tr><td><strong>POSM theo Visit Plan</strong></td><td>Nộp duyệt từ POSM Allocation của Visit Plan; POSM <code>Draft</code> hoặc <code>Denied</code>; có Manager Approver</td><td>Manager phòng ban của Visit Plan</td></tr>
+      <tr><td><strong>POSM tạo tay</strong></td><td>Nộp duyệt POSM <code>Draft</code></td><td>NGUYỄN VĂN KHÔI</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Luồng phụ</strong></p>
+  <ul>
+    <li><strong>Từ chối</strong> → POSM <code>Denied</code>, không gửi thêm email yêu cầu duyệt.</li>
+    <li>POSM theo Visit Plan bị từ chối: sửa phân bổ rồi <strong>Submit for Approval</strong> lại → gửi lại email cho Manager.</li>
+    <li>POSM tạo tay bị từ chối: không nộp lại được (chỉ nộp từ <code>Draft</code>).</li>
+  </ul>
+  <p><strong>Hướng dẫn testing</strong></p>
+  <ol class="um-steps">
+    <li>Đăng nhập user CRS (ví dụ PHẠM MAI TRINH). Mở Visit Plan có Department, Start / End Date → <strong>POSM Allocation</strong> → phân bổ sản phẩm → <strong>Save</strong> → <strong>Submit for Approval</strong>.<br>Hoặc luồng tạo tay: mở POSM Draft <strong>POSM-0091</strong> (dữ liệu test có sẵn) → <strong>Submit for Approval</strong>.</li>
+    <li>Mở hộp thư của người duyệt, email tiêu đề <code>[Chờ duyệt] POSM &lt;số POSM&gt; - &lt;Visit Plan&gt;</code>.</li>
+    <li>Kiểm tra: Phòng ban · Kế hoạch thăm khách · Thời gian thực hiện (= ngày Visit Plan) · Tổng giá trị quà tặng (= Σ SL × đơn giá POSM Item; POSM-0091 = 40.480.000) · Mục đích (trống nếu POSM chưa nhập Using Purpose) · Người gửi.</li>
+    <li>Bấm <strong>Phê duyệt</strong> → trang duyệt mở ra → Approve: POSM chuyển <code>Approved</code>. Test thêm Reject: POSM chuyển <code>Denied</code>.</li>
+  </ol>
+
+  <!-- 2. CAMPAIGN -->
+  <h2 id="campaign">2. Email Campaign</h2>
+  <table class="grid">
+    <thead><tr><th style="width:22%">Luồng</th><th>Điều kiện gửi</th><th style="width:30%">Gửi tới (theo thứ tự bước)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Duyệt kế hoạch</strong></td><td>Nộp duyệt Campaign Event <code>Planned</code> (Type khác Mobile Service)</td><td>1. Dealer Manager<br>2. Staff CRS (Quốc hoặc Trinh)<br>3. Manager CRS (Khôi)</td></tr>
+      <tr><td><strong>Duyệt báo cáo chi phí</strong></td><td>Nộp duyệt Campaign Event <code>In Progress</code>, đã nhập Actual cost, Vehicle Type, file chứng từ</td><td>Staff CRS (Quốc hoặc Trinh)</td></tr>
+    </tbody>
+  </table>
+  <p>Chi phí trong email: <strong>duyệt kế hoạch</strong> = Event Organization Cost + POSM Cost (IVC Budget Approve); <strong>duyệt báo cáo</strong> = IVC Supported Event Cost + IVC Supported POSM Cost (Actual cost, = số tiền SO CRS Claim).</p>
+  <p><strong>Luồng phụ</strong></p>
+  <ul>
+    <li><strong>Email bước 1 (Dealer Manager) trống 3 dòng chi phí</strong>, vì Staff CRS chỉ nhập ngân sách ở bước 2. Email bước 3 có đủ.</li>
+    <li>Từ chối kế hoạch ở bất kỳ bước → <code>Rejected</code>. Từ chối báo cáo → về <code>In Progress</code>. Nộp lại → gửi lại email từ bước 1.</li>
+    <li>Campaign Mobile Service, MPR (record type Dealer): giữ email cũ.</li>
+  </ul>
+  <p><strong>Hướng dẫn testing</strong></p>
+  <ol class="um-steps">
+    <li><strong>Duyệt kế hoạch:</strong> Đại lý mở Campaign Event <code>Planned</code> → <strong>Nộp xin Phê Duyệt</strong>. Dealer Manager nhận email <code>[Chờ duyệt] Kế hoạch Campaign &lt;tên&gt;</code> (chi phí trống) → Approve.</li>
+    <li>Staff CRS nhận email → nhập Event Organization Cost, POSM Cost trên Campaign → Approve. Manager CRS nhận email: Chi phí tổ chức + Chi phí POSM = Tổng chi phí hỗ trợ.</li>
+    <li><strong>Duyệt báo cáo:</strong> Campaign <code>In Progress</code> → Đại lý nhập Actual cost, Vehicle Type, đính kèm chứng từ → <strong>Nộp xin Phê Duyệt</strong>. Staff CRS nhận email <code>[Chờ duyệt] Báo cáo chi phí Campaign &lt;tên&gt;</code>: chi phí = Actual cost.</li>
+    <li>Kiểm tra mọi email: Tên Campaign · Đại lý · Thời gian tổ chức · 3 dòng chi phí · Ngày gửi = ngày email đến. Bấm <strong>Phê duyệt</strong> → mở trang duyệt. Dữ liệu tham khảo: Campaign <em>Test claim Mai Trinh 4</em> (kế hoạch 12.000.000 + 5.000.000 = 17.000.000; báo cáo 9.500.000 + 4.500.000 = 14.000.000).</li>
+  </ol>
+
+  <!-- 3. PO -->
+  <h2 id="po">3. Email Purchase Order</h2>
+  <table class="grid">
+    <thead><tr><th style="width:22%">Luồng</th><th>Điều kiện gửi</th><th style="width:30%">Gửi tới (theo thứ tự bước)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>PO Campaign</strong></td><td>Nộp duyệt PO record type Campaign, <code>Draft</code> hoặc <code>Rejected</code>, Campaign đã duyệt (Approved, hoặc Event đang In Progress)</td><td>1. Dealer Manager<br>2. Staff CRS (Quốc hoặc Trinh)<br>3. Manager CRS (Khôi)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Luồng phụ</strong></p>
+  <ul>
+    <li>Campaign chưa duyệt → không Submit được, không gửi email.</li>
+    <li>Từ chối ở bất kỳ bước → PO <code>Rejected</code>. Sửa rồi Submit lại → gửi lại email từ bước 1.</li>
+    <li>PO loại khác (xe, IVC/DLR PO, Warranty, Combo, Fleet &amp; SPV, MPR): giữ email cũ.</li>
+  </ul>
+  <p><strong>Hướng dẫn testing</strong></p>
+  <ol class="um-steps">
+    <li>Đại lý tạo PO record type <strong>Campaign</strong> gắn Campaign đã duyệt, thêm PO Item → <strong>Submit for Approval</strong>.</li>
+    <li>Dealer Manager nhận email <code>[Chờ duyệt] Purchase Order &lt;số PO&gt; - &lt;Campaign&gt;</code> → Approve → Staff CRS nhận email → Approve → Manager CRS nhận email.</li>
+    <li>Kiểm tra: Đơn đặt hàng · Đại lý · Chiến dịch · Tổng giá trị (= Total Amount của PO) · Chi phí POSM (= POSM Cost của Campaign) · Người gửi · Ngày gửi (= ngày Submit). Bấm <strong>Phê duyệt</strong> → mở trang duyệt. Dữ liệu tham khảo: <em>PSPO0001655</em> (Tổng giá trị 2.900.000, Chi phí POSM 5.000.000).</li>
+  </ol>
+
+  <footer class="doc-foot">Ticket 6609 · Partial 07/12/2026</footer>
+
+</main>
+</body>
+</html>

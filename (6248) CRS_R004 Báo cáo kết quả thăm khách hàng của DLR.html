@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRS_R004 – Báo cáo kết quả thăm khách hàng của DLR</title>
+<style>
+  :root {
+    --ink: #000000;
+    --muted: #333333;
+    --brand: #1f4e79;
+    --brand-soft: #e8eff7;
+    --line: #c9d1db;
+    --head-bg: #1f4e79;
+    --zebra: #f6f8fb;
+    --note-bg: #eef6ff;  --note-bar: #2f80ed;
+    --warn-bg: #fff6e5;  --warn-bar: #f2994a;
+    --ok-bg:   #edf8f1;  --ok-bar:   #27ae60;
+    --bad-bg:  #fdeeee;  --bad-bar:  #eb5757;
+    --code-bg: #f3f4f6;
+    --desk: #e5e7eb;
+    --paper: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--desk); }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .page {
+    width: 210mm;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 22mm 20mm;
+    background: var(--paper);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, .18);
+  }
+
+  h1.doc-title { margin: 4pt 0 6pt; font-size: 22pt; line-height: 1.2; color: var(--brand); }
+  .doc-sub { margin: 0 0 14pt; font-size: 12pt; color: var(--muted); }
+
+  table.meta { width: 100%; border-collapse: collapse; margin: 0 0 6pt; font-size: 10.5pt; }
+  table.meta th, table.meta td { padding: 5pt 8pt; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.meta th { width: 28%; background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+
+  nav.toc { margin: 18pt 0 4pt; padding: 12pt 16pt; background: var(--brand-soft); border-left: 4px solid var(--brand); }
+  nav.toc h2 { margin: 0 0 6pt; padding: 0; border: 0; font-size: 12pt; color: var(--brand); }
+  nav.toc ol { margin: 0; padding-left: 18pt; }
+  nav.toc li { margin: 1pt 0; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  h2 { margin: 26pt 0 8pt; padding-bottom: 3pt; font-size: 16pt; color: var(--brand); border-bottom: 2px solid var(--brand); }
+  h3 { margin: 18pt 0 6pt; font-size: 13pt; color: var(--brand); }
+  h2, h3 { break-after: avoid; }
+
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 20pt; }
+  li { margin: 2pt 0; }
+  a { color: #1a5fb4; }
+
+  code {
+    padding: 0 3pt;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.5pt;
+    background: var(--code-bg);
+    border-radius: 3px;
+    color: #000;
+    word-break: break-word;
+  }
+  pre {
+    margin: 6pt 0 10pt;
+    padding: 10pt 12pt;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brand);
+    border-radius: 3px;
+    overflow-x: auto;
+    break-inside: avoid;
+  }
+  pre code { padding: 0; background: none; color: var(--ink); font-size: 9pt; line-height: 1.45; word-break: normal; }
+
+  table.grid { width: 100%; margin: 6pt 0 8pt; border-collapse: collapse; font-size: 10pt; }
+  table.grid th, table.grid td { padding: 5pt 7pt; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+  table.grid thead th { background: var(--head-bg); color: #fff; font-weight: 600; }
+  table.grid tbody tr:nth-child(even) td { background: var(--zebra); }
+  table.grid td.c, table.grid th.c { text-align: center; }
+  table.grid tr { break-inside: avoid; }
+  table.grid thead { display: table-header-group; }
+
+  .callout { margin: 8pt 0 10pt; padding: 8pt 12pt; border-left: 4px solid; border-radius: 0 3px 3px 0; break-inside: avoid; }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout .label { display: block; margin-bottom: 2pt; font-weight: 700; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+  .callout.note { background: var(--note-bg); border-color: var(--note-bar); }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-bar); }
+  .callout.ok   { background: var(--ok-bg);   border-color: var(--ok-bar); }
+  .callout.bad  { background: var(--bad-bg);  border-color: var(--bad-bar); }
+
+  footer.doc-foot { margin-top: 26pt; padding-top: 6pt; border-top: 1px solid var(--line); font-size: 9pt; color: var(--muted); text-align: center; }
+
+  @page { size: A4; margin: 18mm 16mm; }
+  @media print {
+    html, body { background: #fff; }
+    body { padding: 0; font-size: 10.5pt; }
+    .page { width: auto; margin: 0; padding: 0; box-shadow: none; }
+    a { color: inherit; text-decoration: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 16px; }
+    h1.doc-title { font-size: 18pt; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <h1 class="doc-title">CRS_R004 – Báo cáo kết quả thăm khách hàng của DLR</h1>
+  <p class="doc-sub">DLR Customer Visit Report – mapping cột và cơ chế mỗi đại lý chỉ xem dữ liệu của đại lý mình</p>
+
+  <table class="meta">
+    <tr><th>Ticket</th><td>Issue 6248: [CRS] CRS_R004: Báo cáo kết quả thăm khách hàng của DLR</td></tr>
+    <tr><th>Report (PROD)</th><td><a href="https://ivcl.lightning.force.com/lightning/r/Report/00OVu00000CH4jRMAT/view?queryScope=userFolders">CRS_R004 DLR Customer Visit Report</a> – folder Team CRS</td></tr>
+    <tr><th>Report (Partial)</th><td><a href="https://ivcl--partial.sandbox.lightning.force.com/lightning/r/Report/00OWC000006kjDB2AY/view?queryScope=userFolders">CRS_R004 DLR Customer Visit Report</a> – folder <a href="https://ivcl--partial.sandbox.lightning.force.com/lightning/r/Folder/00lWC000005AL6jYAG/view?queryScope=userFolders">Team CRS</a></td></tr>
+    <tr><th>Report type</th><td>DLR Visits with CBD and Cases (<code>DLR_Visits_with_Customer_Basic_Data</code>): Visit → Customer Basic Data → Case</td></tr>
+    <tr><th>Trạng thái ghi nhận</th><td>Đến ngày 07/12/2026</td></tr>
+  </table>
+
+  <nav class="toc" aria-label="Mục lục">
+    <h2>Mục lục</h2>
+    <ol>
+      <li><a href="#yeu-cau">Yêu cầu và cách hiển thị dữ liệu</a></li>
+      <li><a href="#mapping">Mapping cột báo cáo (PROD)</a></li>
+      <li><a href="#loc">Bộ lọc và phạm vi thời gian</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============ 1 ============ -->
+  <h2 id="yeu-cau">1. Yêu cầu và cách hiển thị dữ liệu</h2>
+
+  <h3>1.1. Với tài khoản đại lý</h3>
+  <p>Mỗi đại lý chỉ thấy các lượt thăm khách liên quan đến chính đại lý mình, tức là thỏa <b>1 trong 2</b> điều kiện:</p>
+  <ul>
+    <li>Cột <b>"Dealer Name"</b> của lượt thăm là đại lý của mình, <b>hoặc</b></li>
+    <li><b>"DLR PIC"</b> (người đi thăm ghi trên Customer Basic Data) là nhân viên của đại lý mình.</li>
+  </ul>
+  <p>Ngoài ra:</p>
+  <ul>
+    <li>Đại lý không thấy lượt thăm của đại lý khác.</li>
+    <li>Lượt thăm không có cả "Dealer Name" lẫn "DLR PIC" thì chỉ người tạo và cấp trên trực tiếp của họ thấy (quyền mặc định theo role).</li>
+    <li>Mọi nhân viên của cùng một đại lý (Sales, Aftersales…) thấy cùng một bộ dữ liệu.</li>
+    <li>Lượt thăm mới tạo hoặc vừa sửa được chia sẻ ngay; đại lý mới, nhân viên mới hoặc người đổi role được hệ thống tự cập nhật lúc 2:00 sáng hằng ngày.</li>
+    <li>Hệ thống tự nhận ra Account đại lý thuộc đại lý nào bằng cách ghép tên role đại lý (vd <code>DLR_Van Nam_BOD</code>) với Search Name hoặc tên Account của đại lý – không cần ai nhập thêm. Trường hợp không ghép được, Admin chỉ định tay ở field "DLR Role" trên Account đại lý.</li>
+  </ul>
+
+  <h3>1.2. Với tài khoản nhân sự CRS (IVC)</h3>
+  <ul>
+    <li>Thấy dữ liệu theo quyền nội bộ của IVC, không bị giới hạn theo đại lý.</li>
+    <li>Vì vậy CRS thấy được lượt thăm của nhiều đại lý cùng lúc, kể cả các lượt thăm chưa gắn đại lý. Phạm vi cụ thể tùy quyền của từng tài khoản.</li>
+  </ul>
+
+  <div class="callout note">
+    <span class="label">Vì sao không dùng bộ lọc của report</span>
+    Bộ lọc của report là cố định, không biết người đang xem thuộc đại lý nào. Report để phạm vi "All" (<code>scope = organization</code>), nên mỗi người chỉ thấy những dòng mình có quyền xem. Việc "lọc theo đại lý" vì vậy được làm bằng phân quyền xem record (Apex sharing).
+  </div>
+
+  <!-- ============ 2 ============ -->
+  <h2 id="mapping">2. Mapping cột báo cáo (PROD)</h2>
+  <p>Report trên PROD có <b>27 cột</b>, sắp theo Ngày thăm khách giảm dần. Tên hiển thị lấy theo report type. Thứ tự cột theo lần sắp xếp của CRS ngày 28/11/2026.</p>
+
+  <table class="grid">
+    <thead><tr><th class="c">#</th><th>Tên cột trên report</th><th>Field</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>Ngày thăm khách</td><td><code>Visit__c.Check_In_Datetime__c</code></td><td>Cột sắp xếp, giảm dần</td></tr>
+      <tr><td class="c">2</td><td>Đại lý</td><td><code>Visit__c.Dealer_Name__c → Search_Name__c</code></td><td>Tên viết tắt của đại lý</td></tr>
+      <tr><td class="c">3</td><td>Tên khách hàng</td><td><code>Visit__c.Vendor__c → Name</code></td><td></td></tr>
+      <tr><td class="c">4</td><td>Phân loại khách hàng</td><td><code>Visit__c.Vendor__c → Customer_Tier__c</code></td><td></td></tr>
+      <tr><td class="c">5</td><td>DLR PIC</td><td><code>Visit__c.DLR_Visit_Owner__c</code></td><td>Công thức – xem mục 2.1</td></tr>
+      <tr><td class="c">6</td><td>Thành viên DLR</td><td><code>Visit__c.DLR_Visit_Members__c</code></td><td>Công thức – xem mục 2.1</td></tr>
+      <tr><td class="c">7</td><td>Thành viên IVC</td><td><code>Visit__c.IVC_Visit_Members__c</code></td><td>Công thức – xem mục 2.1</td></tr>
+      <tr><td class="c">8</td><td>Lượng xe sở hữu</td><td><code>Customer_Basic_Data__c.Total_Vehicles__c</code></td><td rowspan="9">Từ Customer Basic Data (CBD) của lượt thăm</td></tr>
+      <tr><td class="c">9</td><td>Isuzu</td><td><code>Customer_Basic_Data__c.Total_Isuzu__c</code></td></tr>
+      <tr><td class="c">10</td><td>Hino</td><td><code>Customer_Basic_Data__c.Total_Hino__c</code></td></tr>
+      <tr><td class="c">11</td><td>HYD</td><td><code>Customer_Basic_Data__c.Total_HYD__c</code></td></tr>
+      <tr><td class="c">12</td><td>Thaco</td><td><code>Customer_Basic_Data__c.Total_Thaco__c</code></td></tr>
+      <tr><td class="c">13</td><td>Mitsu</td><td><code>Customer_Basic_Data__c.Total_Mitsu__c</code></td></tr>
+      <tr><td class="c">14</td><td>TYT</td><td><code>Customer_Basic_Data__c.Total_TYT__c</code></td></tr>
+      <tr><td class="c">15</td><td>Ford</td><td><code>Customer_Basic_Data__c.Total_FORD__c</code></td></tr>
+      <tr><td class="c">16</td><td>Other</td><td><code>Customer_Basic_Data__c.Total_Other__c</code></td></tr>
+      <tr><td class="c">17</td><td>Ngành nghề kinh doanh</td><td><code>Customer_Basic_Data__c.Business__c</code></td><td rowspan="11">Từ Customer Basic Data (CBD)</td></tr>
+      <tr><td class="c">18</td><td>Văn phòng/ Cửa hàng/ Kho (Nếu có)</td><td><code>Customer_Basic_Data__c.Office_Shops_Warehouses__c</code></td></tr>
+      <tr><td class="c">19</td><td>Chủ hàng hóa &amp; Đối tác</td><td><code>Customer_Basic_Data__c.Cargo_Owner_Partner__c</code></td></tr>
+      <tr><td class="c">20</td><td>Loại hàng hóa, tuyến đường vận chuyển</td><td><code>Customer_Basic_Data__c.Operation_Route_Goods__c</code></td></tr>
+      <tr><td class="c">21</td><td>Kế hoạch mua xe</td><td><code>Customer_Basic_Data__c.Purchase_Plan_Inquiry__c</code></td></tr>
+      <tr><td class="c">22</td><td>Bảo dưỡng/ Sửa chữa</td><td><code>Customer_Basic_Data__c.Maintainance_Repair__c</code></td></tr>
+      <tr><td class="c">23</td><td>Ý kiến khách hàng (Tình hình thị trường, doanh nghiệp, ...)</td><td><code>Customer_Basic_Data__c.Customer_Comments__c</code></td></tr>
+      <tr><td class="c">24</td><td>Các nhận xét khác (Xe, thùng, Đại lý,…)</td><td><code>Customer_Basic_Data__c.Other_Information__c</code></td></tr>
+      <tr><td class="c">25</td><td>Mức độ hài lòng về hệ thống Đại lý</td><td><code>Customer_Basic_Data__c.Customer_satisfaction_on_ISZ_dealer_netw__c</code></td></tr>
+      <tr><td class="c">26</td><td>Mức độ hài lòng về hệ sản phẩm</td><td><code>Customer_Basic_Data__c.Customer_satisfaction_on_ISZ_product__c</code></td></tr>
+      <tr><td class="c">27</td><td>Hành động tiếp theo</td><td><code>Customer_Basic_Data__c.Next_Action__c</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <span class="label">Report trên Partial</span>
+    Report trên Partial dùng cùng 3 cột công thức (DLR PIC, Thành viên DLR, Thành viên IVC), nhưng thứ tự cột khác PROD và có thêm 2 cột "Dealer Name: Account Name", "Người tạo Visit".
+  </div>
+
+  <h3>2.1. 3 cột DLR PIC / Thành viên DLR / Thành viên IVC</h3>
+  <p>3 cột này là field công thức trên Visit, xét người tạo lượt thăm (Owner) là user đại lý (role bắt đầu bằng "DLR") hay user IVC:</p>
+  <table class="grid">
+    <thead><tr><th>Cột</th><th>Field</th><th>Owner là user đại lý</th><th>Owner là user IVC</th></tr></thead>
+    <tbody>
+      <tr><td>DLR PIC</td><td><code>DLR_Visit_Owner__c</code></td><td>Tên Owner (Họ + Tên)</td><td>Để trống</td></tr>
+      <tr><td>Thành viên DLR</td><td><code>DLR_Visit_Members__c</code></td><td>"Visit Member" (<code>Note__c</code>)</td><td>Để trống</td></tr>
+      <tr><td>Thành viên IVC</td><td><code>IVC_Visit_Members__c</code></td><td colspan="2">"Visit Member" (<code>Note__c</code>) – nơi user nhập người IVC đi cùng</td></tr>
+    </tbody>
+  </table>
+  <p>Công thức (Formula, kiểu Text) của 3 field trên object Visit:</p>
+  <table class="grid">
+    <thead><tr><th>Field (nhãn)</th><th>Công thức</th></tr></thead>
+    <tbody>
+      <tr><td><code>DLR_Visit_Owner__c</code><br>(DLR Visit Owner)</td><td><code>IF(BEGINS(Owner:User.UserRole.Name, "DLR"), TRIM(Owner:User.LastName &amp; " " &amp; Owner:User.FirstName), "")</code></td></tr>
+      <tr><td><code>DLR_Visit_Members__c</code><br>(DLR Visit Members)</td><td><code>IF(BEGINS(Owner:User.UserRole.Name, "DLR"), Note__c, "")</code></td></tr>
+      <tr><td><code>IVC_Visit_Members__c</code><br>(IVC Visit Members)</td><td><code>Note__c</code></td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><code>BEGINS(Owner:User.UserRole.Name, "DLR")</code>: Owner của lượt thăm có role bắt đầu bằng "DLR" (nhân sự đại lý).</li>
+    <li>Tên ghép theo thứ tự <b>Họ + Tên</b> (<code>LastName</code> + <code>FirstName</code>) cho đúng cách hiển thị tên tiếng Việt trên hệ thống.</li>
+    <li>Tiêu đề cột trên report ("DLR PIC", "Thành viên DLR", "Thành viên IVC") đặt trong report type <code>DLR_Visits_with_Customer_Basic_Data</code>.</li>
+  </ul>
+  <ul>
+    <li>Field <code>Visit__c.Note__c</code> (nhãn "Visit Member") là chỗ user ghi người cùng đi thăm, gồm người IVC đi cùng. Với lượt thăm do đại lý tạo, ô này thường ghi lẫn người đại lý và người IVC (vd "CS staff Tây Bắc SG / Khiêm"), nên "Thành viên DLR" và "Thành viên IVC" hiện cùng nội dung.</li>
+    <li>Field <code>Visit__c.IVC_Member__c</code> (nhãn "Thành viên IVC") được ẩn có chủ đích, không dùng trong report.</li>
+  </ul>
+
+  <!-- ============ 3 ============ -->
+  <h2 id="loc">3. Bộ lọc và phạm vi thời gian</h2>
+  <ul>
+    <li><b>Phạm vi thời gian:</b> Ngày thăm khách (<code>Check_In_Datetime__c</code>) trong năm tài chính hiện tại.</li>
+    <li><b>Phạm vi record:</b> All (<code>scope = organization</code>) – mỗi người thấy theo quyền xem record của mình.</li>
+    <li><b>5 bộ lọc để trống</b> cho người dùng tự nhập khi chạy report (dùng toán tử "contains" để khi để trống thì không lọc):</li>
+  </ul>
+  <table class="grid">
+    <thead><tr><th>Bộ lọc</th><th>Field</th><th>Toán tử</th></tr></thead>
+    <tbody>
+      <tr><td>Phân loại khách hàng</td><td><code>Visit__c.Vendor__c → Customer_Tier__c</code></td><td>contains</td></tr>
+      <tr><td>Cat. 02 (Customer Rank)</td><td><code>Customer_Basic_Data__c.Customer_Rank__c</code></td><td>contains</td></tr>
+      <tr><td>Progress/ Status (Case)</td><td><code>Case.Status</code></td><td>contains</td></tr>
+      <tr><td>PIC (Case)</td><td><code>Case.Owner</code></td><td>contains</td></tr>
+      <tr><td>Due date xử lý (Case)</td><td><code>Case.Due_Date__c</code></td><td>greater or equal</td></tr>
+    </tbody>
+  </table>
+
+  <footer class="doc-foot">
+    Issue 6248 · CRS_R004 DLR Customer Visit Report · Trạng thái đến 07/12/2026 · Phiên bản 2026-12-07
+  </footer>
+
+</main>
+</body>
+</html>
