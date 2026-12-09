@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup - Phê duyệt / Từ chối từ email (6609)</title>
+  <style>
+    :root {
+      --bg: #eef1f6;
+      --surface: #ffffff;
+      --surface-alt: #f3f3f3;
+      --border: #c9c9c9;
+      --border-light: #e5e5e5;
+      --text: #181818;
+      --muted: #444444;
+      --label: #5c5c5c;
+      --sf-blue: #0176d3;
+      --sf-blue-dark: #014486;
+      --sf-blue-bg: #eef4ff;
+      --sf-green: #2e844a;
+      --sf-green-bg: #ebf7ee;
+      --sf-orange: #dd7a01;
+      --sf-orange-bg: #fef6eb;
+      --sf-red: #ba0517;
+      --sf-red-bg: #fef1f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 20px 16px 60px;
+      font-family: "Salesforce Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      font-size: 13px;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    .subtitle { color: var(--label); font-size: 12.5px; margin-top: 2px; }
+    .quick-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-links a {
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--sf-blue);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .quick-links a:hover { background: var(--sf-blue-bg); border-color: var(--sf-blue); }
+
+    /* ERD */
+    .erd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+    }
+    .erd-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--label);
+      margin-bottom: 10px;
+    }
+    .erd { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .erd-box {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+    }
+    .erd-box.parent { border-color: var(--sf-blue); background: var(--sf-blue-bg); }
+    .erd-arrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); font-size: 12.5px; }
+
+    /* Option Section */
+    .option-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .option-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    .option-title { font-size: 16px; font-weight: 700; }
+    .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+    .badge.warning { background: var(--sf-orange-bg); color: var(--sf-orange); border: 1px solid #f5c26b; }
+    .badge.success { background: var(--sf-green-bg); color: var(--sf-green); border: 1px solid #86efac; }
+    .badge.info { background: var(--sf-blue-bg); color: var(--sf-blue); border: 1px solid #93c5fd; }
+
+    /* Step Label & Arrow */
+    .step-label {
+      display: inline-block;
+      background: var(--sf-blue-dark);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .step-arrow {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--sf-blue);
+      margin: 12px 0;
+      line-height: 1;
+    }
+
+    /* Salesforce Lightning Chrome */
+    .sf-window {
+      background: #f3f3f3;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .sf-global-header {
+      background: #ffffff;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 12px;
+    }
+    .sf-search {
+      background: #f3f3f3;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 12px;
+      color: var(--label);
+      width: 260px;
+      font-size: 12px;
+    }
+    .sf-navbar {
+      background: #ffffff;
+      border-bottom: 3px solid var(--sf-blue);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      height: 36px;
+    }
+    .sf-waffle {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 4px);
+      gap: 2px;
+      margin-right: 4px;
+    }
+    .sf-waffle span { width: 4px; height: 4px; background: #706e6b; border-radius: 1px; }
+    .sf-app-name { font-weight: 700; font-size: 14px; color: var(--text); margin-right: 8px; }
+    .sf-nav-item {
+      color: var(--muted);
+      padding: 8px 8px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    .sf-nav-item.active {
+      background: var(--sf-blue-bg);
+      color: var(--text);
+      font-weight: 700;
+      border-bottom: 3px solid var(--sf-blue);
+    }
+    .sf-body { padding: 12px; position: relative; }
+
+    /* Highlights Panel */
+    .sf-highlights {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .sf-highlights-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .sf-title-group { display: flex; align-items: center; gap: 10px; }
+    .sf-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .icon-do { background: #3c97dd; }
+    .icon-vp { background: #4bc076; }
+    .icon-visit { background: #f29d38; }
+    .sf-obj-label { font-size: 11px; color: var(--label); }
+    .sf-rec-title { font-size: 16px; font-weight: 700; }
+    .sf-highlights-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+    }
+    .hl-label { font-size: 11px; color: var(--label); }
+    .hl-val { font-size: 12.5px; font-weight: 500; }
+
+    /* Path Assistant */
+    .sf-path {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+    }
+    .path-step {
+      flex: 1;
+      text-align: center;
+      padding: 5px 8px;
+      border-radius: 14px;
+      background: #ecebea;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .path-step.current { background: var(--sf-blue-dark); color: #fff; }
+    .path-step.cancelled { background: var(--sf-red); color: #fff; }
+
+    /* Record Tabs & Detail */
+    .sf-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .sf-card-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      padding: 0 12px;
+      gap: 16px;
+      font-size: 12.5px;
+    }
+    .sf-card-tab { padding: 8px 4px; color: var(--label); }
+    .sf-card-tab.active {
+      color: var(--sf-blue);
+      font-weight: 700;
+      border-bottom: 2px solid var(--sf-blue);
+    }
+    .sf-section-hdr {
+      background: #f3f3f3;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--border-light);
+      border-top: 1px solid var(--border-light);
+    }
+    .sf-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px 24px;
+      padding: 10px 14px;
+    }
+    .sf-field-row {
+      border-bottom: 1px solid #ecebea;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+    }
+    .sf-field-label { font-size: 11px; color: var(--label); }
+    .sf-field-val { font-size: 12.5px; color: var(--text); }
+
+    /* Buttons */
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--sf-blue);
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .btn.primary { background: var(--sf-blue); border-color: var(--sf-blue); color: #fff; }
+    .btn.danger { background: var(--sf-red); border-color: var(--sf-red); color: #fff; }
+
+    /* Modal */
+    .modal-wrap {
+      margin-top: 10px;
+      background: rgba(8, 7, 7, 0.35);
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .modal {
+      width: 100%;
+      max-width: 580px;
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--border-light);
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .modal-body { padding: 14px 18px; }
+    .modal-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: #f3f3f3;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Form Controls */
+    .form-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 16px;
+    }
+    .form-label { display: block; font-size: 11.5px; font-weight: 600; color: var(--label); margin-bottom: 3px; }
+    .req { color: var(--sf-red); }
+    .form-input {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      font-size: 12.5px;
+    }
+    .form-input.highlight-input { border: 2px solid var(--sf-blue); background: var(--sf-blue-bg); font-weight: 600; }
+
+    .callout-box {
+      border: 1px dashed var(--sf-blue);
+      background: var(--sf-blue-bg);
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-top: 12px;
+    }
+    .callout-warn {
+      border: 1px solid #f5c26b;
+      background: var(--sf-orange-bg);
+      color: #7c4700;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+    .callout-success {
+      border: 1px solid #86efac;
+      background: var(--sf-green-bg);
+      color: #14532d;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    /* Related List / BuildVisitPlanComponent Table */
+    .sf-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
+    .sf-table th, .sf-table td {
+      text-align: left;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .sf-table th { background: #fafaf9; color: var(--label); font-weight: 700; }
+
+    .status-pill { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11.5px; font-weight: 600; }
+    .status-cancelled { background: var(--sf-red-bg); color: var(--sf-red); }
+    .status-plan { background: var(--sf-blue-bg); color: var(--sf-blue); }
+    .status-draft { background: var(--sf-green-bg); color: var(--sf-green); }
+
+    .toast {
+      background: var(--sf-green);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .explain { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+    code {
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+  
+    /* ===== 6609 mockup ===== */
+    .mail-window { background:#fff; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+    .mail-bar { background:#f2f6fc; padding:8px 12px; display:flex; align-items:center; gap:6px; border-bottom:1px solid var(--border-light); }
+    .mail-dot { width:10px; height:10px; border-radius:50%; background:#d1d5db; }
+    .mail-subj { margin-left:8px; font-weight:700; font-size:13px; }
+    .mail-body { padding:8px 16px; overflow-x:auto; }
+    .mail-status { background:#f8fafc; border-top:1px solid var(--border-light); padding:6px 12px; font-family:ui-monospace,Menlo,monospace; font-size:11.5px; color:#334155; word-break:break-all; }
+    .login-wrap { background:#f4f6f9; border:1px solid var(--border); border-radius:6px; padding:20px; display:flex; justify-content:center; }
+    .login-card { width:300px; background:#fff; border:1px solid var(--border-light); border-radius:6px; padding:18px; }
+    .login-logo { text-align:center; color:#00a1e0; font-weight:700; font-size:20px; margin-bottom:12px; }
+    .confirm-card { background:#fff; border:1px solid var(--border); border-radius:4px; overflow:hidden; max-width:720px; margin:0 auto; }
+    .confirm-head { display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--border-light); }
+    .icon-posm { background:#e3a21a; font-size:10px; line-height:1.05; text-align:center; }
+    .confirm-decide { padding:10px 14px 14px; border-top:1px solid var(--border-light); }
+    .seg { display:inline-flex; border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+    .seg-opt { padding:6px 16px; font-weight:600; font-size:12.5px; background:#fff; color:var(--muted); }
+    .seg-opt + .seg-opt { border-left:1px solid var(--border); }
+    .seg-opt.on-approve { background:var(--sf-green); color:#fff; }
+    .btn.approve { background:var(--sf-green); border-color:var(--sf-green); color:#fff; }
+    .result { display:flex; align-items:center; gap:12px; padding:14px; }
+    .result-icon { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; flex:none; }
+    .result.ok .result-icon { background:var(--sf-green); }
+    .result.warn .result-icon { background:var(--sf-orange); }
+    .result.bad .result-icon { background:var(--sf-red); }
+    .row-ok td { background:var(--sf-green-bg); }
+    .row-warn td { background:var(--sf-orange-bg); }
+    .cases { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:10px; }
+    .case-card { background:#fff; border:1px solid var(--border); border-radius:6px; padding:2px 10px 10px; }
+    .portal-window { border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#f5f5f5; }
+    .browser-bar { background:#e8eaed; padding:6px 12px; font-family:ui-monospace,Menlo,monospace; font-size:11.5px; color:#334155; word-break:break-all; }
+    .portal { background:#fff; max-width:560px; margin:16px auto; border:1px solid var(--border-light); border-radius:8px; overflow:hidden; }
+    .portal-head { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:4px solid #e60012; }
+    .isuzu { color:#e60012; font-weight:900; font-size:22px; letter-spacing:.06em; }
+    .portal-body { padding:16px 18px 20px; }
+    .portal-title { font-size:18px; font-weight:700; margin:4px 0 10px; }
+    .portal-box { background:#f3f3f3; border-radius:8px; padding:12px 14px; }
+    .pb-title { color:#c8102e; font-weight:700; margin-bottom:6px; }
+    .pb-row { display:flex; justify-content:space-between; gap:12px; padding:3px 0; }
+    .pb-row span:first-child { color:#777; }
+    .portal-btn { display:block; width:100%; margin-top:12px; padding:11px; border-radius:6px; border:0; font-size:15px; font-weight:700; color:#fff; }
+    .portal-btn.approve { background:#218a4a; }
+    .portal-note { margin-top:8px; font-size:11.5px; color:var(--label); }
+    .big-icon { width:56px; height:56px; margin:8px auto; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:28px; font-weight:700; }
+    .big-icon.ok { background:#218a4a; }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <h1>Mockup: Phê duyệt / Từ chối từ email (Ticket 6609)</h1>
+        <div class="subtitle">Bắt đầu từ email yêu cầu phê duyệt có 3 nút · ví dụ POSM-0091, người duyệt NGUYỄN VĂN KHÔI · áp dụng giống nhau cho POSM, Campaign, Purchase Order</div>
+      </div>
+      <div class="quick-links">
+        <a href="#pa-a">↓ Cách A – Trang xác nhận nội bộ (Khuyến nghị)</a>
+        <a href="#pa-c">↓ Cách C – Portal công khai</a>
+      </div>
+    </div>
+
+    <div class="erd-card" style="border-left: 4px solid var(--sf-blue);">
+      <div class="erd-title">Tóm tắt nhanh 2 cách</div>
+      <div style="display: grid; gap: 10px; font-size: 13px;">
+        <div style="background: var(--sf-green-bg); padding: 10px 12px; border-radius: 6px; border: 1px solid #86efac;">
+          <strong>• Cách A – Trang xác nhận nội bộ:</strong> bấm Phê duyệt / Từ chối trong email → mở trang trong Salesforce (đăng nhập nếu chưa) đã chọn sẵn quyết định → bấm <strong>Xác nhận</strong> → xong.<br />
+          <span style="color: var(--sf-green);"><em>Ưu điểm:</em> 1 lần bấm; hệ thống duyệt bằng chính tài khoản người duyệt nên Approval History đúng người; không mở trang nào ra internet.</span>
+        </div>
+        <div style="background: var(--sf-orange-bg); padding: 10px 12px; border-radius: 6px; border: 1px solid #f5c26b;">
+          <strong>• Cách C – Portal công khai (đề xuất của anh Leader):</strong> bấm Phê duyệt / Từ chối → mở trang portal ISUZU <strong>không cần đăng nhập</strong> (link mang id + Yes/No + mã bảo mật) → bấm <strong>Xác nhận</strong> → xong.<br />
+          <span style="color: var(--sf-orange);"><em>Cần lưu ý:</em> ai có link (email bị chuyển tiếp) cũng duyệt được tới khi link hết hạn; Approval History có thể ghi user hệ thống thay vì người duyệt (cần PoC); phải dựng portal trên QA/PROD.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CÁCH A                                                    -->
+    <!-- ========================================================= -->
+    <section id="pa-a" class="option-section">
+      <div class="option-header">
+        <div>
+          <div class="option-title">Cách A: Trang xác nhận nội bộ (LWC trong Salesforce)</div>
+          <div style="font-size: 12px; color: var(--label); margin-top: 2px;">Nút trong email mở một trang Lightning (URL addressable LWC) nhận <code>c__wi</code> = Id yêu cầu duyệt (ProcessInstanceWorkitem) và <code>c__action</code> = approve / reject</div>
+        </div>
+        <span class="badge success">Khuyến nghị • Đúng người duyệt</span>
+      </div>
+
+      <div class="step-label">Bước 1: Người duyệt mở email, bấm "Phê duyệt"</div>
+      <div class="mail-window">
+        <div class="mail-bar"><span class="mail-dot"></span><span class="mail-dot"></span><span class="mail-dot"></span><span class="mail-subj">[Chờ duyệt] POSM POSM-0091 - 6574 TEST - Adjust Picking Quantity</span></div>
+        <div class="mail-body">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;">
+<tr><td align="left" style="padding:16px;">
+<table width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px; max-width:640px; font-family:Arial,Helvetica,sans-serif; color:#222222;">
+
+<tr><td style="padding:8px 0 10px 0; border-bottom:4px solid #e60012;">
+<img src="https://isuzu-vietnam.com/assets/images/logo.png" alt="ISUZU" width="150" style="display:block; border:0;"/>
+</td></tr>
+
+<tr><td style="padding:18px 0 4px 0; font-size:24px; font-weight:bold; color:#222222;">Yêu cầu phê duyệt – POSM</td></tr>
+<tr><td style="padding:6px 0 0 0; font-size:16px;">Kính gửi NGUYỄN VĂN KHÔI,</td></tr>
+<tr><td style="padding:10px 0 12px 0; font-size:16px;">Anh/Chị có yêu cầu phê duyệt POSM đang chờ xử lý trên hệ thống CRM/DMS.</td></tr>
+
+<tr><td style="background-color:#f3f3f3; border-radius:8px; padding:16px 18px 14px 18px;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td colspan="2" style="padding:0 0 10px 0; font-family:Arial,Helvetica,sans-serif; font-size:18px; font-weight:bold; color:#c8102e;">THÔNG TIN YÊU CẦU</td></tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Phòng ban</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">CRS</td>
+</tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Kế hoạch thăm khách</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">6574 TEST - Adjust Picking Quantity</td>
+</tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Thời gian thực hiện</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">04/12/2026 – 24/12/2026</td>
+</tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Tổng giá trị quà tặng</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">VND 40.480.000</td>
+</tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Mục đích</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">Tặng quà khách hàng trong chương trình thăm khách tháng 12</td>
+</tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Người gửi yêu cầu</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">PHẠM MAI TRINH</td>
+</tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:12px 0 10px 0; font-size:16px;">Vui lòng kiểm tra thông tin và thực hiện phê duyệt.</td></tr>
+
+<tr><td>
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td width="49%" align="center" style="border:2px solid #e60012; border-radius:6px; background-color:#ffffff;">
+<a href="#" target="_blank" style="display:block; padding:13px 0; font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:#e60012; text-decoration:none;">Từ chối</a>
+</td>
+<td width="2%" style="font-size:0; line-height:0;">&nbsp;</td>
+<td width="49%" align="center" style="border:2px solid #218a4a; border-radius:6px; background-color:#218a4a; outline:3px solid #f59e0b; outline-offset:3px;">
+<a href="#" target="_blank" style="display:block; padding:13px 0; font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:#ffffff; text-decoration:none;">Phê duyệt</a>
+</td>
+</tr>
+<tr><td colspan="3" style="font-size:0; line-height:0; height:10px;">&nbsp;</td></tr>
+<tr>
+<td colspan="3" align="center" style="border:1px solid #bbbbbb; border-radius:6px; background-color:#ffffff;">
+<a href="#" target="_blank" style="display:block; padding:11px 0; font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:#222222; text-decoration:none;">Xem yêu cầu phê duyệt</a>
+</td>
+</tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:26px 0 0 0; border-bottom:2px solid #bbbbbb; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td style="padding:14px 0 0 0;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="left" style="font-family:Arial,Helvetica,sans-serif; font-size:14px; font-weight:bold; color:#888888;">ISUZU VIETNAM CO., LTD.</td>
+<td align="right" style="font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#888888;">Moving the World - for You</td>
+</tr>
+</table>
+</td></tr>
+<tr><td style="padding:12px 0 8px 0; font-size:14px; font-style:italic; color:#999999;">Đây là email thông báo tự động từ hệ thống CRM/DMS.</td></tr>
+
+</table>
+</td></tr>
+</table>
+</div>
+        <div class="mail-status">🔗 https://ivcl.lightning.force.com/lightning/n/Xac_Nhan_Phe_Duyet?<strong>c__wi=04iWC00000Ab12x</strong>&amp;<strong>c__action=approve</strong></div>
+      </div>
+      <div class="explain">Thanh dưới cùng là link của nút <strong>Phê duyệt</strong> (rê chuột sẽ thấy). Nút <strong>Từ chối</strong> giống hệt, chỉ khác <code>c__action=reject</code>. Nút <strong>Xem yêu cầu phê duyệt</strong> vẫn mở bản ghi POSM như hiện tại.</div>
+
+      <div class="step-arrow">↓</div>
+
+      <div class="step-label">Bước 2 (chỉ khi chưa đăng nhập): Trang đăng nhập Salesforce</div>
+      <div class="login-wrap">
+        <div class="login-card">
+          <div class="login-logo">salesforce</div>
+          <label class="form-label">Username</label>
+          <input class="form-input" value="vkhoi@isuzu-vietnam.com" readonly />
+          <label class="form-label" style="margin-top:8px;">Password</label>
+          <input class="form-input" value="••••••••" readonly />
+          <button class="btn primary" style="width:100%; margin-top:12px; padding:8px;">Log In</button>
+        </div>
+      </div>
+      <div class="explain">Đăng nhập xong, Salesforce tự quay lại đúng trang xác nhận của Bước 3 (giữ nguyên <code>c__wi</code>, <code>c__action</code>). Đã đăng nhập sẵn thì bỏ qua bước này.</div>
+
+      <div class="step-arrow">↓</div>
+
+      <div class="step-label">Bước 3: Trang "Xác nhận phê duyệt" – đã chọn sẵn Phê duyệt, bấm Xác nhận</div>
+      <div class="sf-window">
+        <div class="sf-global-header"><span style="font-weight:700;">☁</span><span class="sf-search">🔍 Search...</span><span>NGUYỄN VĂN KHÔI</span></div>
+        <div class="sf-navbar">
+          <div class="sf-waffle"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <span class="sf-app-name">CRS</span>
+          <span class="sf-nav-item">Home</span>
+          <span class="sf-nav-item">POSM</span>
+          <span class="sf-nav-item active">Xác nhận phê duyệt</span>
+        </div>
+        <div class="sf-body">
+          <div class="confirm-card">
+            <div class="confirm-head">
+              <div class="sf-icon icon-posm">PO<br/>SM</div>
+              <div>
+                <div class="sf-obj-label">Yêu cầu phê duyệt · POSM Process · bước Accept</div>
+                <div class="sf-rec-title">POSM-0091</div>
+              </div>
+              <span class="status-pill status-plan" style="margin-left:auto;">Submitting</span>
+            </div>
+            <div class="sf-2col">
+              <div class="sf-field-row"><div class="sf-field-label">Phòng ban</div><div class="sf-field-val">CRS</div></div>
+              <div class="sf-field-row"><div class="sf-field-label">Kế hoạch thăm khách</div><div class="sf-field-val"><a href="#">6574 TEST - Adjust Picking Quantity</a></div></div>
+              <div class="sf-field-row"><div class="sf-field-label">Thời gian thực hiện</div><div class="sf-field-val">04/12/2026 – 24/12/2026</div></div>
+              <div class="sf-field-row"><div class="sf-field-label">Tổng giá trị quà tặng</div><div class="sf-field-val"><strong>VND 40.480.000</strong></div></div>
+              <div class="sf-field-row"><div class="sf-field-label">Người gửi yêu cầu</div><div class="sf-field-val">PHẠM MAI TRINH · gửi 07/12/2026 15:20</div></div>
+              <div class="sf-field-row"><div class="sf-field-label">Ghi chú của người gửi</div><div class="sf-field-val">Xin duyệt quà tặng thăm khách tháng 12</div></div>
+            </div>
+            <div class="confirm-decide">
+              <div class="form-label">Quyết định</div>
+              <div class="seg">
+                <span class="seg-opt on-approve">✔ Phê duyệt</span>
+                <span class="seg-opt">✖ Từ chối</span>
+              </div>
+              <label class="form-label" style="margin-top:10px;">Ghi chú (Comments)</label>
+              <textarea class="form-input" rows="2">Đồng ý.</textarea>
+            </div>
+            <div class="modal-footer">
+              <button class="btn">Mở bản ghi</button>
+              <button class="btn approve">Xác nhận phê duyệt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="explain">Bấm <strong>Từ chối</strong> trong email thì trang mở với <strong>✖ Từ chối</strong> được chọn sẵn, nút đổi thành <span class="btn danger" style="padding:1px 8px;">Xác nhận từ chối</span> và <strong>bắt buộc nhập ghi chú</strong> (lý do từ chối). Người duyệt vẫn đổi được quyết định trước khi xác nhận.</div>
+
+      <div class="step-arrow">↓</div>
+
+      <div class="step-label">Bước 4: Kết quả – hệ thống duyệt bằng tài khoản người duyệt</div>
+      <div class="sf-window">
+        <div class="sf-navbar">
+          <div class="sf-waffle"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <span class="sf-app-name">CRS</span>
+          <span class="sf-nav-item active">Xác nhận phê duyệt</span>
+        </div>
+        <div class="sf-body">
+          <div class="toast">✔ Đã phê duyệt POSM-0091</div>
+          <div class="confirm-card">
+            <div class="result ok">
+              <div class="result-icon">✔</div>
+              <div>
+                <div style="font-weight:700; font-size:15px;">Đã phê duyệt POSM-0091</div>
+                <div style="color: var(--label);">POSM chuyển sang <span class="status-pill status-draft">Approved</span>. Nếu quy trình còn bước sau, người duyệt kế tiếp sẽ nhận email.</div>
+              </div>
+              <button class="btn" style="margin-left:auto;">Mở POSM-0091</button>
+            </div>
+          </div>
+          <div class="sf-card" style="margin-top:10px;">
+            <div class="sf-section-hdr">Approval History (trên bản ghi POSM-0091)</div>
+            <table class="sf-table">
+              <thead><tr><th>Step Name</th><th>Date</th><th>Status</th><th>Assigned To</th><th>Actual Approver</th><th>Comments</th></tr></thead>
+              <tbody>
+                <tr class="row-ok"><td>Accept</td><td>07/12/2026 15:32</td><td>Approved</td><td>NGUYỄN VĂN KHÔI</td><td><strong>NGUYỄN VĂN KHÔI</strong></td><td>Đồng ý.</td></tr>
+                <tr><td>Approval Request Submitted</td><td>07/12/2026 15:20</td><td>Submitted</td><td>PHẠM MAI TRINH</td><td>PHẠM MAI TRINH</td><td>Xin duyệt quà tặng thăm khách tháng 12</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="callout-success">Approval History ghi <strong>đúng người duyệt</strong> (NGUYỄN VĂN KHÔI), giống như duyệt trên trang chuẩn.</div>
+
+      <div class="step-arrow">↓</div>
+
+      <div class="step-label">Trường hợp đặc biệt: link đã cũ / không còn quyền duyệt</div>
+      <div class="cases">
+        <div class="case-card">
+          <div class="result warn"><div class="result-icon">!</div><div><strong>Yêu cầu này đã được xử lý</strong><br/><span style="color:var(--label);">POSM-0091 đã được <em>Approved</em> bởi NGUYỄN VĂN KHÔI lúc 07/12/2026 15:32.</span></div></div>
+          <div class="explain">Khi bấm lại email cũ, hoặc bước có 2 người duyệt (Quốc / Trinh) và người kia đã duyệt trước.</div>
+        </div>
+        <div class="case-card">
+          <div class="result bad"><div class="result-icon">✖</div><div><strong>Bạn không phải người duyệt của yêu cầu này</strong><br/><span style="color:var(--label);">Vui lòng kiểm tra lại tài khoản đăng nhập.</span></div></div>
+          <div class="explain">Khi email bị chuyển tiếp cho người khác: người đó đăng nhập bằng tài khoản của mình nên không duyệt được.</div>
+        </div>
+        <div class="case-card">
+          <div class="result bad"><div class="result-icon">✖</div><div><strong>Không thể phê duyệt</strong><br/><span style="color:var(--label);">Vui lòng nhập Event Organization Cost và POSM Cost (IVC Budget Approve) trước khi duyệt.</span></div></div>
+          <div class="explain">Khi quy trình có điều kiện chặn, ví dụ Staff CRS duyệt kế hoạch Campaign khi chưa nhập ngân sách. Trang hiện nút <strong>Mở bản ghi</strong> để nhập rồi duyệt lại.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CÁCH C                                                    -->
+    <!-- ========================================================= -->
+    <section id="pa-c" class="option-section">
+      <div class="option-header">
+        <div>
+          <div class="option-title">Cách C: Portal công khai (Experience Cloud / Salesforce Site) – đề xuất của anh Leader</div>
+          <div style="font-size: 12px; color: var(--label); margin-top: 2px;">Nút trong email mở trang portal không cần đăng nhập; link mang <code>id</code> yêu cầu duyệt, <code>action</code> = yes / no và <code>token</code> = mã bảo mật (gắn đúng yêu cầu + người duyệt, có hạn dùng, dùng 1 lần)</div>
+        </div>
+        <span class="badge warning">Cần PoC • Rủi ro bảo mật</span>
+      </div>
+
+      <div class="step-label">Bước 1: Người duyệt mở email, bấm "Phê duyệt"</div>
+      <div class="mail-window">
+        <div class="mail-bar"><span class="mail-dot"></span><span class="mail-dot"></span><span class="mail-dot"></span><span class="mail-subj">[Chờ duyệt] POSM POSM-0091 - 6574 TEST - Adjust Picking Quantity</span></div>
+        <div class="mail-body">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;">
+<tr><td align="left" style="padding:16px;">
+<table width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px; max-width:640px; font-family:Arial,Helvetica,sans-serif; color:#222222;">
+
+<tr><td style="padding:8px 0 10px 0; border-bottom:4px solid #e60012;">
+<img src="https://isuzu-vietnam.com/assets/images/logo.png" alt="ISUZU" width="150" style="display:block; border:0;"/>
+</td></tr>
+
+<tr><td style="padding:18px 0 4px 0; font-size:24px; font-weight:bold; color:#222222;">Yêu cầu phê duyệt – POSM</td></tr>
+<tr><td style="padding:6px 0 0 0; font-size:16px;">Kính gửi NGUYỄN VĂN KHÔI,</td></tr>
+<tr><td style="padding:10px 0 12px 0; font-size:16px;">Anh/Chị có yêu cầu phê duyệt POSM đang chờ xử lý trên hệ thống CRM/DMS.</td></tr>
+
+<tr><td style="background-color:#f3f3f3; border-radius:8px; padding:16px 18px 14px 18px;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td colspan="2" style="padding:0 0 10px 0; font-family:Arial,Helvetica,sans-serif; font-size:18px; font-weight:bold; color:#c8102e;">THÔNG TIN YÊU CẦU</td></tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Phòng ban</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">CRS</td>
+</tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Kế hoạch thăm khách</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">6574 TEST - Adjust Picking Quantity</td>
+</tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Thời gian thực hiện</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">04/12/2026 – 24/12/2026</td>
+</tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Tổng giá trị quà tặng</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">VND 40.480.000</td>
+</tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Mục đích</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">Tặng quà khách hàng trong chương trình thăm khách tháng 12</td>
+</tr>
+<tr>
+<td width="38%" valign="top" style="padding:6px 8px 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#777777;">Người gửi yêu cầu</td>
+<td valign="top" style="padding:6px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#222222;">PHẠM MAI TRINH</td>
+</tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:12px 0 10px 0; font-size:16px;">Vui lòng kiểm tra thông tin và thực hiện phê duyệt.</td></tr>
+
+<tr><td>
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td width="49%" align="center" style="border:2px solid #e60012; border-radius:6px; background-color:#ffffff;">
+<a href="#" target="_blank" style="display:block; padding:13px 0; font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:#e60012; text-decoration:none;">Từ chối</a>
+</td>
+<td width="2%" style="font-size:0; line-height:0;">&nbsp;</td>
+<td width="49%" align="center" style="border:2px solid #218a4a; border-radius:6px; background-color:#218a4a; outline:3px solid #f59e0b; outline-offset:3px;">
+<a href="#" target="_blank" style="display:block; padding:13px 0; font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:#ffffff; text-decoration:none;">Phê duyệt</a>
+</td>
+</tr>
+<tr><td colspan="3" style="font-size:0; line-height:0; height:10px;">&nbsp;</td></tr>
+<tr>
+<td colspan="3" align="center" style="border:1px solid #bbbbbb; border-radius:6px; background-color:#ffffff;">
+<a href="#" target="_blank" style="display:block; padding:11px 0; font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:#222222; text-decoration:none;">Xem yêu cầu phê duyệt</a>
+</td>
+</tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:26px 0 0 0; border-bottom:2px solid #bbbbbb; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td style="padding:14px 0 0 0;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="left" style="font-family:Arial,Helvetica,sans-serif; font-size:14px; font-weight:bold; color:#888888;">ISUZU VIETNAM CO., LTD.</td>
+<td align="right" style="font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#888888;">Moving the World - for You</td>
+</tr>
+</table>
+</td></tr>
+<tr><td style="padding:12px 0 8px 0; font-size:14px; font-style:italic; color:#999999;">Đây là email thông báo tự động từ hệ thống CRM/DMS.</td></tr>
+
+</table>
+</td></tr>
+</table>
+</div>
+        <div class="mail-status">🔗 https://isuzu-dms.my.site.com/approval?<strong>id=04iWC00000Ab12x</strong>&amp;<strong>action=yes</strong>&amp;<strong>token=8f3a9c…e21b</strong></div>
+      </div>
+      <div class="explain">Nút <strong>Từ chối</strong> giống hệt, chỉ khác <code>action=no</code>. <code>token</code> do hệ thống tạo lúc gửi email; không có token đúng thì portal không làm gì.</div>
+
+      <div class="step-arrow">↓</div>
+
+      <div class="step-label">Bước 2: Trang portal ISUZU mở ra (không đăng nhập) – bấm Xác nhận</div>
+      <div class="portal-window">
+        <div class="browser-bar">🔒 isuzu-dms.my.site.com/approval?id=04iWC00000Ab12x&amp;action=yes&amp;token=8f3a9c…</div>
+        <div class="portal">
+          <div class="portal-head"><span class="isuzu">ISUZU</span><span style="color:#888;">Cổng phê duyệt CRM/DMS</span></div>
+          <div class="portal-body">
+            <div class="portal-title">Xác nhận phê duyệt – POSM</div>
+            <div class="portal-box">
+              <div class="pb-title">THÔNG TIN YÊU CẦU</div>
+              <div class="pb-row"><span>Số POSM</span><span>POSM-0091</span></div>
+              <div class="pb-row"><span>Phòng ban</span><span>CRS</span></div>
+              <div class="pb-row"><span>Kế hoạch thăm khách</span><span>6574 TEST - Adjust Picking Quantity</span></div>
+              <div class="pb-row"><span>Tổng giá trị quà tặng</span><span>VND 40.480.000</span></div>
+              <div class="pb-row"><span>Người duyệt</span><span>NGUYỄN VĂN KHÔI</span></div>
+            </div>
+            <div class="form-label" style="margin-top:12px;">Ghi chú (không bắt buộc khi phê duyệt)</div>
+            <textarea class="form-input" rows="2">Đồng ý.</textarea>
+            <button class="portal-btn approve">Xác nhận PHÊ DUYỆT</button>
+            <div class="portal-note">Trang <strong>không tự duyệt</strong> khi mở link: hệ thống quét link của Gmail / Outlook có thể tự mở link ngay khi email đến, nên bắt buộc phải bấm nút này.</div>
+          </div>
+        </div>
+      </div>
+      <div class="explain">Bấm <strong>Từ chối</strong> trong email thì trang hiện nút <span class="btn danger" style="padding:1px 8px;">Xác nhận TỪ CHỐI</span> và bắt buộc nhập lý do. Trang này nằm ngoài Salesforce nội bộ, không hiển thị menu / dữ liệu khác.</div>
+
+      <div class="step-arrow">↓</div>
+
+      <div class="step-label">Bước 3: Server kiểm tra mã bảo mật rồi duyệt → trang kết quả</div>
+      <div class="portal-window">
+        <div class="browser-bar">🔒 isuzu-dms.my.site.com/approval/result</div>
+        <div class="portal">
+          <div class="portal-head"><span class="isuzu">ISUZU</span><span style="color:#888;">Cổng phê duyệt CRM/DMS</span></div>
+          <div class="portal-body" style="text-align:center;">
+            <div class="big-icon ok">✔</div>
+            <div class="portal-title">Đã phê duyệt POSM-0091</div>
+            <div style="color:var(--label);">Cảm ơn Anh/Chị. Có thể đóng trang này.</div>
+          </div>
+        </div>
+      </div>
+      <div class="explain">Apex kiểm tra lần lượt: token đúng, chưa hết hạn, chưa dùng → yêu cầu vẫn đang chờ, người được giao vẫn là NGUYỄN VĂN KHÔI → thực hiện duyệt → vô hiệu token.</div>
+
+      <div class="step-arrow">↓</div>
+
+      <div class="step-label">Bước 4: Approval History trên Salesforce – điểm cần PoC</div>
+      <div class="sf-window">
+        <div class="sf-body">
+          <div class="sf-card">
+            <div class="sf-section-hdr">Approval History (trên bản ghi POSM-0091)</div>
+            <table class="sf-table">
+              <thead><tr><th>Step Name</th><th>Date</th><th>Status</th><th>Assigned To</th><th>Actual Approver</th><th>Comments</th></tr></thead>
+              <tbody>
+                <tr class="row-warn"><td>Accept</td><td>07/12/2026 15:32</td><td>Approved</td><td>NGUYỄN VĂN KHÔI</td><td><strong style="color:var(--sf-orange);">Integration User (hệ thống)</strong></td><td>[Duyệt qua email bởi NGUYỄN VĂN KHÔI] Đồng ý.</td></tr>
+                <tr><td>Approval Request Submitted</td><td>07/12/2026 15:20</td><td>Submitted</td><td>PHẠM MAI TRINH</td><td>PHẠM MAI TRINH</td><td>Xin duyệt quà tặng thăm khách tháng 12</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="callout-warn">User khách của portal không phải người được giao duyệt, nên phải duyệt thay qua một user hệ thống → cột <strong>Actual Approver</strong> có thể ghi user hệ thống, tên người duyệt thật chỉ nằm trong Comments. Cần làm thử trên Partial để xác nhận trước khi chọn cách này.</div>
+
+      <div class="step-arrow">↓</div>
+
+      <div class="step-label">Trường hợp đặc biệt trên portal</div>
+      <div class="cases">
+        <div class="case-card">
+          <div class="result warn"><div class="result-icon">!</div><div><strong>Link đã được sử dụng hoặc hết hạn</strong><br/><span style="color:var(--label);">Vui lòng đăng nhập hệ thống để xử lý yêu cầu.</span></div></div>
+          <div class="explain">Bấm lại link lần 2, hoặc quá hạn (ví dụ 7 ngày).</div>
+        </div>
+        <div class="case-card">
+          <div class="result warn"><div class="result-icon">!</div><div><strong>Yêu cầu này đã được xử lý</strong><br/><span style="color:var(--label);">POSM-0091 đã Approved lúc 07/12/2026 15:32.</span></div></div>
+          <div class="explain">Người duyệt khác (Quốc / Trinh) đã duyệt trước, hoặc yêu cầu đã bị rút lại.</div>
+        </div>
+        <div class="case-card">
+          <div class="result bad"><div class="result-icon">✖</div><div><strong>Email bị chuyển tiếp</strong><br/><span style="color:var(--label);">Người nhận chuyển tiếp mở link → <em>vẫn duyệt được</em> vì portal không biết ai đang bấm.</span></div></div>
+          <div class="explain">Rủi ro còn lại của cách này; chỉ giảm được bằng hạn dùng ngắn của link.</div>
+        </div>
+        <div class="case-card">
+          <div class="result bad"><div class="result-icon">✖</div><div><strong>Không thể phê duyệt</strong><br/><span style="color:var(--label);">Vui lòng đăng nhập hệ thống để nhập Event Organization Cost và POSM Cost trước khi duyệt.</span></div></div>
+          <div class="explain">Bước có điều kiện chặn (Staff CRS duyệt kế hoạch Campaign): portal không cho nhập dữ liệu Salesforce.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="erd-card">
+      <div class="erd-title">So sánh</div>
+      <table class="sf-table">
+        <thead><tr><th></th><th>Cách A – Trang xác nhận nội bộ</th><th>Cách C – Portal công khai</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Lần bấm sau email</strong></td><td>1 (Xác nhận)</td><td>1 (Xác nhận)</td></tr>
+          <tr><td><strong>Đăng nhập</strong></td><td>Có (nếu phiên đã hết)</td><td>Không</td></tr>
+          <tr><td><strong>Approval History đúng người duyệt</strong></td><td><span class="status-pill status-draft">Có</span></td><td><span class="status-pill status-cancelled">Có thể không – cần PoC</span></td></tr>
+          <tr><td><strong>Email chuyển tiếp</strong></td><td>Người khác không duyệt được</td><td>Người khác duyệt được tới khi link hết hạn</td></tr>
+          <tr><td><strong>Hạ tầng thêm</strong></td><td>Không (1 LWC + 1 Apex)</td><td>Site / Experience Cloud, user khách, mã bảo mật, rà soát bảo mật</td></tr>
+          <tr><td><strong>Công sức</strong></td><td>~1 ngày</td><td>Vài ngày + PoC + rà soát</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>
