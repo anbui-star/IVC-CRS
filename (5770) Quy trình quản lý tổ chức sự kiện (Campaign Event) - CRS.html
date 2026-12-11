@@ -196,20 +196,14 @@
       <li><a href="#overview">Toàn bộ luồng tổng quan</a>
         <ol>
           <li><a href="#d-flows">Danh sách luồng (1 luồng chính + 6 luồng rẽ nhánh)</a></li>
-          <li><a href="#d-swimlane">Sơ đồ luồng theo vai trò (Swimlane)</a></li>
+          <li><a href="#d-text">Tóm tắt luồng dạng chữ</a></li>
           <li><a href="#d-state">Sơ đồ trạng thái Campaign / PO Campaign / SO CRS Claim</a></li>
           <li><a href="#d-erd">Sơ đồ quan hệ dữ liệu (ERD)</a></li>
           <li><a href="#d-erp">Đồng bộ DMS ⇄ ERP</a></li>
         </ol>
       </li>
-      <li><a href="#fields">Trường thông tin</a>
-        <ol>
-          <li><a href="#fields-list">Danh sách trường thông tin</a></li>
-        </ol>
-      </li>
       <li><a href="#config">Người duyệt và điều kiện chặn</a>
         <ol>
-          <li><a href="#config-values">Người duyệt theo từng bước (Partial)</a></li>
           <li><a href="#config-howto">Cách đổi người duyệt</a></li>
           <li><a href="#config-errors">Thông báo khi bị chặn</a></li>
         </ol>
@@ -224,6 +218,7 @@
           <li><a href="#biz-notify">Thông báo chuông và email</a></li>
         </ol>
       </li>
+      <li><a href="#guide">Hướng dẫn thực hiện</a></li>
     </ol>
   </nav>
 
@@ -244,43 +239,7 @@
     </tbody>
   </table>
 
-  <h3 id="d-swimlane">1.2 Sơ đồ luồng theo vai trò (Swimlane)</h3>
-  <p>Mỗi làn là một vai trò; mũi tên đứt là nhánh đặt POSM (PO Campaign) – nhánh này làm Campaign tự sang In Progress, không cần DLR đổi tay.</p>
-  <div class="diagram"><pre class="mermaid">flowchart TB
-  subgraph L1[&quot;① Đại lý – DLR CS staff (chủ Campaign)&quot;]
-    A1[&quot;Tạo Campaign Event&lt;br/&gt;mã EVT-xxxxx, Dealer tự điền&lt;br/&gt;Status Planned&quot;] --&gt; A2[&quot;Nộp xin Phê Duyệt&lt;br/&gt;(kế hoạch)&quot;]
-    A3[&quot;Đổi Path sang In Progress&lt;br/&gt;tổ chức sự kiện&quot;] --&gt; A4[&quot;Tab Report &amp; Claim:&lt;br/&gt;Actual cost + Vehicle Type&lt;br/&gt;đính kèm chứng từ&quot;] --&gt; A5[&quot;Nộp xin Phê Duyệt&lt;br/&gt;(báo cáo chi phí)&quot;]
-  end
-  subgraph L2[&quot;② Dealer Manager&quot;]
-    B1{&quot;Duyệt kế hoạch?&quot;}
-  end
-  subgraph L3[&quot;③ Staff CRS – Quốc / Trinh (1 người là xong)&quot;]
-    C1{&quot;Nhập IVC Budget Approve&lt;br/&gt;Duyệt kế hoạch?&quot;}
-    C2{&quot;Duyệt báo cáo chi phí?&quot;}
-  end
-  subgraph L4[&quot;④ Manager CRS – Khôi&quot;]
-    D1{&quot;Duyệt kế hoạch?&quot;}
-  end
-  subgraph L5[&quot;⑤ Salesforce tự động&quot;]
-    S1[&quot;PO Campaign Approved&lt;br/&gt;→ Campaign In Progress&quot;]
-    S2[&quot;Report Approval:&lt;br/&gt;sinh SO CRS Claim (New)&lt;br/&gt;+ email chi phí hỗ trợ&quot;]
-    S3[&quot;SO CRS Claim Completed&lt;br/&gt;→ Campaign Completed&quot;]
-  end
-  A2 --&gt; B1
-  B1 -- &quot;Approve&quot; --&gt; C1
-  C1 -- &quot;Approve&quot; --&gt; D1
-  D1 -- &quot;Approve (Approved)&quot; --&gt; A3
-  B1 -- &quot;Reject&quot; --&gt; X1([&quot;Rejected&lt;br/&gt;chuông cho chủ Campaign&quot;])
-  C1 -- &quot;Reject&quot; --&gt; X1
-  D1 -- &quot;Reject&quot; --&gt; X1
-  D1 -. &quot;DLR đặt POSM&lt;br/&gt;PO được duyệt&quot; .-&gt; S1
-  S1 -.-&gt; A4
-  A5 --&gt; C2
-  C2 -- &quot;Reject: về In Progress&quot; --&gt; A4
-  C2 -- &quot;Approve&quot; --&gt; S2
-  S2 -- &quot;thanh toán trên ERP (6411)&quot; --&gt; S3</pre></div>
-
-  <details class="flow-text"><summary>Tóm tắt luồng dạng chữ</summary>
+  <h3 id="d-text">1.2 Tóm tắt luồng dạng chữ</h3>
 <pre><code>Bước 1  DLR tạo Campaign Event ..................................... Planned
         ↳ DLR CS staff · mã EVT-xxxxx, Dealer và Dealer Sales Manager tự điền theo Contact của user
 
@@ -313,7 +272,6 @@ Bước 7  DLR tổ chức sự kiện, mở tab "Report &amp; Claim":
 Bước 10 SO CRS Claim: New → DLR Process → Open (gửi ERP tạo PO) → Completed
         khi ERP thanh toán đủ → Campaign tự chuyển ......................... Completed
         (chi tiết: tài liệu 6411)</code></pre>
-  </details>
 
   <h3 id="d-state">1.3 Sơ đồ trạng thái Campaign / PO Campaign / SO CRS Claim</h3>
   <p>Mỗi hàng là một đối tượng. Hàng <strong>Campaign</strong> vẽ đúng thanh Path của record type <code>Event</code> trên Salesforce: Rejected › Planned › DLR Review › IVC Review › IVC Manager Review › Approved › In Progress › Report Review › Report Approval › Completed. Hàng <strong>Sales Order</strong> vẽ đúng thanh Path của record type <code>CRS Claim</code>. Mũi tên đỏ là nhánh từ chối; mũi tên đứt là chỗ hệ thống tự chuyển trạng thái của đối tượng khác.</p>
@@ -361,50 +319,10 @@ Bước 10 SO CRS Claim: New → DLR Process → Open (gửi ERP tạo PO) → C
   </div>
 
   <!-- ============ 2 ============ -->
-  <h2 id="fields">2. Trường thông tin</h2>
-
-  <h3 id="fields-list">2.1 Danh sách trường thông tin</h3>
-  <table class="grid">
-    <thead><tr><th style="width:26%">Field (API)</th><th style="width:13%">Object</th><th style="width:19%">Ai / khi nào ghi</th><th>Ý nghĩa</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Campaign Code</strong><br><code>Campaign.Campaign_Code__c</code></td><td>Campaign</td><td>Hệ thống khi tạo</td><td>Mã <code>EVT-xxxxx</code>, tiền tố lấy từ Custom Metadata <code>Campaign_Code_Config</code> (dòng Event).</td></tr>
-      <tr><td><strong>Record Type / Type</strong><br><code>Campaign.RecordType = Event · Type</code></td><td>Campaign</td><td>DLR khi tạo</td><td>Record type Event và Type khác <code>Mobile Service</code> thì mới đi 2 approval process của quy trình này.</td></tr>
-      <tr><td><strong>Event Type</strong><br><code>Campaign.Event_Type__c</code></td><td>Campaign</td><td>DLR ở Planned</td><td>Eco-drive seminar / Maintenance training.</td></tr>
-      <tr><td><strong>Dealer / Dealer Sales Manager</strong><br><code>Campaign.Dealer__c / Dealer_Sales_Manager__c</code></td><td>Campaign</td><td>Hệ thống khi tạo (theo Contact của user DLR)</td><td>Đại lý tổ chức sự kiện; là Account của SO CRS Claim và nhận thanh toán qua ERP. Bước Dealer Manager trong approval vẫn gửi cho user cố định <code>sales.manager@dlr.com</code>.</td></tr>
-      <tr><td><strong>Status</strong><br><code>Campaign.Status</code></td><td>Campaign</td><td>Approval process / DLR / hệ thống</td><td>Planned › DLR Review › IVC Review › Manager Review › Approved › In Progress › Report Review › Report Approval › Completed; nhánh Rejected.</td></tr>
-      <tr><td><strong>Thông tin kế hoạch</strong><br><code>StartDate, EndDate, Contact_Scope__c, Customername__c, Notification_Channel__c, Responsible_Org__c, Description</code></td><td>Campaign</td><td>DLR ở Planned</td><td>Thời gian, phạm vi khách hàng, kênh thông báo, đơn vị phụ trách – hiện trên trang duyệt của giai đoạn 1 và 2.</td></tr>
-      <tr><td><strong>Số người tham dự</strong><br><code>Number_of_Attendee__c, Number_of_Driver__c, Number_of_Manager__c</code></td><td>Campaign</td><td>DLR</td><td>Số người tham dự, số tài xế, số quản lý (phía khách hàng).</td></tr>
-      <tr><td><strong>Event Organization Cost / POSM Cost</strong><br><code>Event_Organization_Cost__c / POSM_Cost__c</code></td><td>Campaign</td><td>Staff CRS khi duyệt kế hoạch (IVC Review)</td><td>Nhóm <strong>IVC Budget Approve</strong>: ngân sách IVC chấp thuận cho tổ chức sự kiện và POSM. Bắt buộc trước khi Staff CRS Approve; DLR chỉ xem.</td></tr>
-      <tr><td><strong>IVC Supported Event Cost / IVC Supported POSM Cost</strong><br><code>IVC_Supported_Event_Cost__c / IVC_Supported_POSM_Cost__c</code></td><td>Campaign</td><td>DLR ở In Progress; Staff CRS sửa được ở Report Review</td><td>Nhóm <strong>Actual cost</strong> (tab Report &amp; Claim): chi phí thực tế đề nghị IVC hỗ trợ. Tổng 2 field = số tiền SO CRS Claim.</td></tr>
-      <tr><td><strong>Vehicle Type</strong><br><code>Campaign.Vehicle_Type__c</code></td><td>Campaign</td><td>DLR trước khi IVC duyệt báo cáo</td><td>CV / LCV → Item Service <code>CRS_CAM_CVV</code> / <code>CRS_CAM_LCV</code>.</td></tr>
-      <tr><td><strong>File chứng từ</strong><br><code>ContentDocumentLink</code></td><td>Campaign</td><td>DLR ở In Progress</td><td>Công văn đề nghị Đại lý xuất Service SO, hóa đơn… ở tab Report &amp; Claim. Không có file thì không nộp / không duyệt được báo cáo.</td></tr>
-      <tr><td><strong>is Claim</strong><br><code>Campaign.is_Claim__c</code></td><td>Campaign</td><td>Hệ thống khi sinh SO CRS Claim</td><td>Đánh dấu đã sinh SO để không sinh trùng.</td></tr>
-      <tr><td><strong>Campaign</strong><br><code>Purchase_Order__c.Campaign__c</code></td><td>Purchase Order (RT Campaign)</td><td>DLR khi tạo PO</td><td>Sự kiện mà PO đặt POSM cho. Validation rule <code>Warn_Campaign_Not_Approved</code>: khi tạo mới / đổi Campaign, Campaign phải đã duyệt.</td></tr>
-      <tr><td><strong>Campaign Approved</strong><br><code>Purchase_Order__c.Campaign_Approved__c</code></td><td>Purchase Order</td><td>Formula</td><td>True khi Campaign Approved, hoặc Campaign Event In Progress. Là điều kiện vào approval process <em>Purchase Order Campaign CRS</em> và điều kiện hiện nút Submit.</td></tr>
-      <tr><td><strong>Status PO</strong><br><code>Purchase_Order__c.Status__c</code></td><td>Purchase Order</td><td>Approval process</td><td>Draft › DLR In Review › IVC In Review › Approved; Rejected (Submit lại được). Approved → Campaign Event đang Approved tự sang In Progress.</td></tr>
-      <tr><td><strong>Sales Order CRS Claim</strong><br><code>Sales_Order__c (RT CRS_Claim) · Campaign__c, Account__c, Vehicle_Type__c, PurchId__c</code></td><td>Sales Order</td><td>Hệ thống khi Report Approval</td><td>SO thanh toán hỗ trợ cho Đại lý: 1 dòng Item Service, Quantity 1, số tiền = tổng 2 Actual cost. Xem tài liệu 6411.</td></tr>
-    </tbody>
-  </table>
-
-  <!-- ============ 3 ============ -->
-  <h2 id="config">3. Người duyệt và điều kiện chặn</h2>
+  <h2 id="config">2. Người duyệt và điều kiện chặn</h2>
   <p>Khác 6574, quy trình này <strong>không có Custom Metadata</strong> cấu hình người duyệt: người duyệt được gán cứng theo username trong từng bước của approval process. Cả 3 process đều <strong>không cho Recall</strong>; lúc đang chờ duyệt chỉ Admin hoặc người duyệt hiện tại sửa được record.</p>
 
-  <h3 id="config-values">3.1 Người duyệt theo từng bước (Partial)</h3>
-  <table class="grid">
-    <thead><tr><th style="width:24%">Approval process</th><th style="width:20%">Bước</th><th style="width:28%">Người duyệt</th><th>Status sau khi Approve</th></tr></thead>
-    <tbody>
-      <tr><td rowspan="3"><code>CampaignCRSNew</code><br>duyệt kế hoạch<br>(vào khi Planned, submit → DLR Review)</td><td>Dealer Manager</td><td><code>sales.manager@dlr.com</code></td><td><code>IVC Review</code></td></tr>
-      <tr><td>Staff CRS</td><td>HỒ THIÊN QUỐC (<code>quoc-ht@isuzu-vietnam.com</code>) hoặc PHẠM MAI TRINH (<code>trinhpm@isuzu-vietnam.com</code>) – 1 người là xong</td><td><code>Manager Review</code></td></tr>
-      <tr><td>Manager CRS</td><td>NGUYỄN VĂN KHÔI (<code>vkhoi@isuzu-vietnam.com</code>)</td><td><code>Approved</code> (Reject bất kỳ bước → <code>Rejected</code>)</td></tr>
-      <tr><td><code>CampaignCRS2</code><br>duyệt báo cáo chi phí<br>(vào khi In Progress, submit → Report Review)</td><td>IVC Review – Manager 1</td><td>HỒ THIÊN QUỐC hoặc PHẠM MAI TRINH – 1 người là xong</td><td><code>Report Approval</code> + email chi phí hỗ trợ (Reject → <code>In Progress</code>)</td></tr>
-      <tr><td rowspan="3"><code>Purchase Order Campaign CRS</code><br>(PO RT Campaign, Status Draft / Rejected, Campaign Approved = True)</td><td>Dealer</td><td><code>sales.manager@dlr.com</code></td><td><code>IVC In Review</code></td></tr>
-      <tr><td>CRS Staff</td><td>HỒ THIÊN QUỐC hoặc PHẠM MAI TRINH</td><td>–</td></tr>
-      <tr><td>CRS Manager</td><td>NGUYỄN VĂN KHÔI</td><td><code>Approved</code> (Reject → <code>Rejected</code>)</td></tr>
-    </tbody>
-  </table>
-
-  <h3 id="config-howto">3.2 Cách đổi người duyệt</h3>
+  <h3 id="config-howto">2.1 Cách đổi người duyệt</h3>
   <div class="steps">
     <div class="step"><span class="bno">B1</span><span class="btxt"><strong>Admin</strong> vào Setup → ô Quick Find gõ <strong>Approval Processes</strong> (<a href="https://ivcl--partial.sandbox.lightning.force.com/lightning/setup/ApprovalProcesses/home" target="_blank" rel="noopener">Approval Processes – Partial</a>)</span></div>
     <div class="step"><span class="bno">B2</span><span class="btxt">Chọn object <strong>Campaign</strong> (hoặc <strong>Purchase Order</strong> cho PO Campaign) → bấm tên process (<code>CampaignCRSNew</code>, <code>CampaignCRS2</code>, <code>Purchase Order Campaign CRS</code>)</span></div>
@@ -418,7 +336,7 @@ Bước 10 SO CRS Claim: New → DLR Process → Open (gửi ERP tạo PO) → C
     </ul>
   </div>
 
-  <h3 id="config-errors">3.3 Thông báo khi bị chặn</h3>
+  <h3 id="config-errors">2.2 Thông báo khi bị chặn</h3>
   <table class="grid">
     <thead><tr><th style="width:26%">Khi nào</th><th style="width:22%">Điều kiện chặn</th><th>Người dùng thấy (DLR: tiếng Việt · IVC: tiếng Anh)</th></tr></thead>
     <tbody>
@@ -431,10 +349,10 @@ Bước 10 SO CRS Claim: New → DLR Process → Open (gửi ERP tạo PO) → C
     </tbody>
   </table>
 
-  <!-- ============ 4 ============ -->
-  <h2 id="business" class="page-break">4. Nghiệp vụ của quy trình 5770</h2>
+  <!-- ============ 3 ============ -->
+  <h2 id="business" class="page-break">3. Nghiệp vụ của quy trình 5770</h2>
 
-  <h3 id="biz-purpose">4.1 Mục đích</h3>
+  <h3 id="biz-purpose">3.1 Mục đích</h3>
   <p>Đại lý tổ chức <strong>sự kiện cho khách hàng</strong> (hội thảo lái xe tiết kiệm nhiên liệu – Eco-drive seminar, đào tạo bảo dưỡng – Maintenance training) và được IVC <strong>hỗ trợ chi phí</strong>. Quy trình này giúp:</p>
   <ol>
     <li><strong>Xin duyệt kế hoạch</strong> trước khi tổ chức, qua Dealer Manager và bộ phận CRS của IVC; IVC chốt <strong>ngân sách</strong> hỗ trợ ngay khi duyệt.</li>
@@ -442,7 +360,7 @@ Bước 10 SO CRS Claim: New → DLR Process → Open (gửi ERP tạo PO) → C
     <li><strong>Báo cáo chi phí thực tế</strong> kèm chứng từ, IVC đối chiếu ngân sách và mức trần policy, rồi <strong>thanh toán hỗ trợ</strong> cho Đại lý qua ERP (SO CRS Claim).</li>
   </ol>
 
-  <h3 id="biz-roles">4.2 Các vai trò</h3>
+  <h3 id="biz-roles">3.2 Các vai trò</h3>
   <table class="grid">
     <thead><tr><th style="width:32%">Vai trò</th><th>Việc chính</th></tr></thead>
     <tbody>
@@ -454,7 +372,7 @@ Bước 10 SO CRS Claim: New → DLR Process → Open (gửi ERP tạo PO) → C
     </tbody>
   </table>
 
-  <h3 id="biz-flow">4.3 Diễn biến nghiệp vụ</h3>
+  <h3 id="biz-flow">3.3 Diễn biến nghiệp vụ</h3>
   <table class="grid">
     <thead><tr><th style="width:4%">#</th><th style="width:22%">Bước</th><th>Nghiệp vụ</th></tr></thead>
     <tbody>
@@ -467,7 +385,7 @@ Bước 10 SO CRS Claim: New → DLR Process → Open (gửi ERP tạo PO) → C
     </tbody>
   </table>
 
-  <h3 id="biz-reject">4.4 Từ chối</h3>
+  <h3 id="biz-reject">3.4 Từ chối</h3>
   <ul>
     <li><strong>Kế hoạch</strong> bị từ chối ở bất kỳ cấp nào (Dealer Manager, Staff CRS, Manager CRS) → Campaign <code>Rejected</code>, chủ Campaign nhận chuông.</li>
     <li><strong>Báo cáo chi phí</strong> bị từ chối → Campaign về <code>In Progress</code>, lý do xem ở Approval History; DLR bổ sung chứng từ / chi phí và nộp lại. Không sinh SO.</li>
@@ -475,7 +393,7 @@ Bước 10 SO CRS Claim: New → DLR Process → Open (gửi ERP tạo PO) → C
     <li>Không có <strong>Recall</strong>: đã nộp thì DLR không tự rút lại được.</li>
   </ul>
 
-  <h3 id="biz-rules">4.5 Điểm nghiệp vụ chính</h3>
+  <h3 id="biz-rules">3.5 Điểm nghiệp vụ chính</h3>
   <ol>
     <li><strong>Duyệt 2 lần</strong>: lần 1 duyệt <em>kế hoạch và ngân sách</em>, lần 2 duyệt <em>chi phí thực tế</em>.</li>
     <li><strong>Hai nhóm số tiền</strong>: IVC Budget Approve (IVC chốt khi duyệt kế hoạch) và Actual cost (Đại lý báo cáo, IVC được chỉnh). Hệ thống chưa tự chặn Actual cost vượt ngân sách – Staff CRS tự đối chiếu.</li>
@@ -484,7 +402,7 @@ Bước 10 SO CRS Claim: New → DLR Process → Open (gửi ERP tạo PO) → C
     <li><strong>PO POSM gắn với sự kiện đã duyệt</strong>: chỉ đặt được khi Campaign Approved (hoặc Event đang In Progress).</li>
   </ol>
 
-  <h3 id="biz-notify">4.6 Thông báo chuông và email</h3>
+  <h3 id="biz-notify">3.6 Thông báo chuông và email</h3>
   <table class="grid">
     <thead><tr><th style="width:4%">#</th><th style="width:28%">Khi nào</th><th style="width:28%">Nội dung</th><th>Người nhận</th><th style="width:7%">Chuông</th><th style="width:7%">Email</th></tr></thead>
     <tbody>
@@ -500,6 +418,27 @@ Bước 10 SO CRS Claim: New → DLR Process → Open (gửi ERP tạo PO) → C
       <tr><td>A</td><td>Nộp kế hoạch (<code>CampaignCRSNew</code>)</td><td>Lần lượt: Dealer Manager → Quốc / Trinh → Khôi</td><td>Chuông + email yêu cầu duyệt + Items to Approve</td></tr>
       <tr><td>B</td><td>Nộp PO Campaign</td><td>Lần lượt: Dealer Manager → Quốc / Trinh → Khôi</td><td>Chuông + email yêu cầu duyệt + Items to Approve</td></tr>
       <tr><td>C</td><td>Nộp báo cáo chi phí (<code>CampaignCRS2</code>)</td><td>Quốc / Trinh</td><td>Chuông + email yêu cầu duyệt + Items to Approve</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ 4 ============ -->
+  <h2 id="guide" class="page-break">4. Hướng dẫn thực hiện</h2>
+  <table class="grid">
+    <thead><tr><th class="c" style="width:6%">Bước</th><th style="width:20%">User thực hiện</th><th>Hướng dẫn thực hiện</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td><strong>Đại lý – DLR CS staff</strong></td><td>Tab <strong>Campaigns</strong> → <strong>New</strong> → chọn record type <strong>Event</strong> → nhập Event Type (Eco-drive seminar / Maintenance training), Start Date, End Date, phạm vi khách hàng, kênh thông báo, đơn vị phụ trách, số người tham dự, mô tả → <strong>Save</strong>. Hệ thống cấp mã <code>EVT-xxxxx</code>, tự điền Đại lý; Status <code>Planned</code>.</td></tr>
+      <tr><td class="c">2</td><td><strong>Đại lý – DLR CS staff</strong></td><td>Trên Campaign bấm <strong>Nộp xin Phê Duyệt</strong> → Status <code>DLR Review</code>.</td></tr>
+      <tr><td class="c">3</td><td><strong>Dealer Manager</strong><br><code>sales.manager@dlr.com</code></td><td>Mở yêu cầu duyệt từ chuông / email / <strong>Items to Approve</strong> → xem kế hoạch → <strong>Approve</strong> (hoặc <strong>Reject</strong>, ghi lý do ở Comments) → Status <code>IVC Review</code>.</td></tr>
+      <tr><td class="c">4</td><td><strong>Staff CRS</strong><br>Quốc hoặc Trinh (1 người là xong)</td><td>Mở Campaign → nhóm <strong>IVC Budget Approve</strong> nhập <strong>Event Organization Cost</strong> và <strong>POSM Cost</strong> (0 hợp lệ, để trống bị chặn) → <strong>Save</strong> → mở yêu cầu duyệt → <strong>Approve</strong> (hoặc Reject) → Status <code>IVC Manager Review</code>.</td></tr>
+      <tr><td class="c">5</td><td><strong>Manager CRS</strong><br>Khôi</td><td>Mở yêu cầu duyệt → <strong>Approve</strong> (hoặc Reject) → Status <code>Approved</code>; chủ Campaign nhận chuông. Reject ở bước 3–5 → <code>Rejected</code>.</td></tr>
+      <tr><td class="c">6</td><td><strong>Đại lý – DLR CS staff</strong><br>(chỉ khi cần đặt POSM)</td><td>Tạo <strong>Purchase Order</strong> record type <strong>Campaign</strong> → chọn Campaign vừa được duyệt → nhập dòng POSM → <strong>Save</strong> → bấm <strong>Submit</strong>.</td></tr>
+      <tr><td class="c">7</td><td><strong>Dealer Manager → Staff CRS → Manager CRS</strong></td><td>Lần lượt duyệt PO Campaign như bước 3–5. PO <code>Approved</code> → Campaign tự chuyển <code>In Progress</code>. PO bị Reject: DLR sửa và Submit lại.</td></tr>
+      <tr><td class="c">8</td><td><strong>Đại lý – DLR CS staff</strong></td><td>Không đặt POSM: trên thanh Path chọn <strong>In Progress</strong> → <strong>Mark as Current Status</strong>. Tổ chức sự kiện theo kế hoạch.</td></tr>
+      <tr><td class="c">9</td><td><strong>Đại lý – DLR CS staff</strong></td><td>Sau sự kiện, mở tab <strong>Report &amp; Claim</strong> → nhập <strong>IVC Supported Event Cost</strong>, <strong>IVC Supported POSM Cost</strong>, chọn <strong>Vehicle Type</strong> (CV / LCV) → tải file chứng từ (công văn đề nghị Đại lý xuất Service SO, hóa đơn…) → bấm <strong>Nộp xin Phê Duyệt</strong> → Status <code>Report Review</code>.</td></tr>
+      <tr><td class="c">10</td><td><strong>Staff CRS</strong><br>Quốc hoặc Trinh</td><td>Kiểm tra chứng từ, đối chiếu Actual cost với IVC Budget Approve và mức trần policy, sửa Actual cost nếu cần → <strong>Approve</strong> kèm Comments → Status <code>Report Approval</code>; hệ thống sinh 1 SO CRS Claim và gửi email chi phí hỗ trợ cho chủ Campaign. <strong>Reject</strong> (ghi lý do) → Campaign về <code>In Progress</code>, DLR bổ sung và làm lại bước 9.</td></tr>
+      <tr><td class="c">11</td><td><strong>Staff CRS</strong></td><td>Mở SO CRS Claim (Status <code>New</code>) → kiểm tra Đại lý (có Account Supplier) và số tiền = tổng 2 Actual cost → chuyển Status <code>DLR Process</code>; Đại lý nhận chuông + email.</td></tr>
+      <tr><td class="c">12</td><td><strong>Đại lý – DLR CS staff</strong></td><td>Mở SO CRS Claim → đính kèm hóa đơn → bấm <strong>Submit SO</strong> → Status <code>Open</code>, ERP tạo PO (số PO lưu ở <code>PurchId__c</code>).</td></tr>
+      <tr><td class="c">13</td><td><strong>Kế toán IVC</strong> (trên ERP)</td><td>Ghi nhận hóa đơn và thanh toán cho Đại lý. Thanh toán đủ → SO tự <code>Completed</code> → Campaign tự <code>Completed</code>. Chi tiết SO CRS Claim: tài liệu 6411.</td></tr>
     </tbody>
   </table>
 
