@@ -223,6 +223,7 @@
           <li><a href="#testcases-e">Hủy DO và tạo lại Visit (POSM-032 → POSM-033)</a></li>
           <li><a href="#testcases-f">Giá vốn POSM trên Standard Price Book (POSM-035 → POSM-036)</a></li>
           <li><a href="#testcases-g">Phân bổ theo 2 kho IAC + Yusen (POSM-037 → POSM-040)</a></li>
+          <li><a href="#testcases-h">Điều chỉnh số lượng Picking về 0 – khách không nhận 1 món quà (POSM-041 → POSM-042)</a></li>
         </ol>
       </li>
       <li><a href="#business">Nghiệp vụ của quy trình 6574</a>
@@ -260,34 +261,234 @@
   </table>
 
   <h3 id="d-swimlane">1.2 Sơ đồ luồng theo vai trò (Swimlane)</h3>
-  <p>Mỗi làn là một vai trò; mũi tên đứt là nhánh phụ (hủy DO). Nút <strong>POSM Allocation</strong> nằm trên <strong>Visit Plan</strong>; 1 Visit Plan chỉ có 1 POSM, Visit nào không được phân bổ thì không sinh SO/DO.</p>
-  <div class="diagram"><pre class="mermaid">flowchart TB
-  subgraph L1[&quot;① User IVC – owner Visit Plan / Visit&quot;]
-    A1[&quot;Tạo Visit Plan&lt;br/&gt;Department bắt buộc&quot;] --&gt; A2[&quot;Master Plan: thêm khách&lt;br/&gt;chọn V - Kế hoạch thăm khách&quot;] --&gt; A3[&quot;POSM Allocation trên Visit Plan&lt;br/&gt;phân bổ từng Visit&lt;br/&gt;Visit Type + Budget Code bắt buộc&quot;] --&gt; A4[&quot;Save (Draft)&lt;br/&gt;Submit for Approval&quot;]
-  end
-  subgraph L2[&quot;② Manager theo phòng ban&quot;]
-    B1{&quot;Duyệt POSM?&quot;}
-  end
-  subgraph L3[&quot;③ Salesforce tự động&quot;]
-    S1[&quot;Mỗi Visit có phân bổ:&lt;br/&gt;1 SO (Delivery) + 1 DO&lt;br/&gt;+ Financial dimension&lt;br/&gt;(chạy nền)&quot;] --&gt; S2[&quot;DO tự gửi duyệt&lt;br/&gt;Waiting Approval&quot;]
-  end
-  subgraph L4[&quot;④ Thư (POSM) / anh Tường (Part)&quot;]
-    C1{&quot;Duyệt DO?&quot;}
-  end
-  subgraph L5[&quot;⑤ Kho + Salesforce&quot;]
-    D0[&quot;DO → Picking&quot;] --&gt; D1[&quot;Pick hàng&lt;br/&gt;Complete Picking (1 hoặc 2 phiếu)&quot;] --&gt; D2[&quot;Tự tạo Packing&lt;br/&gt;+ Good Issue Draft&quot;]
-  end
-  subgraph L6[&quot;⑥ Owner Visit + ERP&quot;]
-    E1[&quot;Complete Good Issue&lt;br/&gt;hoặc Visit Completed&quot;] --&gt; E2[&quot;CreateDOPart → ERP&lt;br/&gt;DO In Transit → Invoiced&lt;br/&gt;SO Completed&quot;]
-  end
-  A4 --&gt; B1
-  B1 -- &quot;Reject&quot; --&gt; X1([&quot;POSM Denied&lt;br/&gt;sửa phân bổ, Submit lại&quot;])
-  B1 -- &quot;Approve&quot; --&gt; S1
-  S2 --&gt; C1
-  C1 -- &quot;Reject&quot; --&gt; X2([&quot;DO Rejected&lt;br/&gt;Submit for Approval lại&quot;])
-  C1 -- &quot;Đủ người duyệt&quot; --&gt; D0
-  D2 --&gt; E1
-  S2 -. &quot;Cancel DO&lt;br/&gt;trước khi GI Completed&quot; .-&gt; H1([&quot;DO + SO + Visit Cancelled&lt;br/&gt;Picking / Packing / GI Draft Cancelled&lt;br/&gt;Yes: form New Visit Plan + Visit copy&quot;])</pre></div>
+  <p>Mỗi hàng ngang là một vai trò; nét liền là luồng chính, nét đứt là nhánh rẽ / quay lại. Nút <strong>POSM Allocation</strong> nằm trên <strong>Visit Plan</strong>; 1 Visit Plan chỉ có 1 POSM, Visit nào không được phân bổ thì không sinh SO/DO.</p>
+  <div class="diagram" style="padding:0;margin:6pt -68px 14pt;"><svg class="hand-svg" viewBox="0 0 1530 925" role="img" aria-label="Sơ đồ luồng theo vai trò (Swimlane)" font-family="'Segoe UI', Arial, sans-serif">
+    <defs>
+      <marker id="sw-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F4E79"/></marker>
+      <marker id="sw-arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C62828"/></marker>
+      <marker id="sw-arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker>
+    </defs>
+
+    <!-- ===== NỀN 6 SWIMLANE (FULL WIDTH 0..1530) ===== -->
+    <rect x="0" y="0" width="1530" height="142" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="0" width="176" height="142" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="0" width="6" height="142" fill="#1F4E79"/>
+    <text x="16" y="52" font-size="17" font-weight="bold" fill="#1F4E79">① User IVC</text>
+    <text x="16" y="76" font-size="14.5" fill="#4B5563">Owner Visit Plan</text>
+    <text x="16" y="96" font-size="14.5" fill="#4B5563">/ Visit</text>
+
+    <rect x="0" y="142" width="1530" height="142" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="142" width="176" height="142" fill="#F5F3FF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="142" width="6" height="142" fill="#7B3FA0"/>
+    <text x="16" y="198" font-size="17" font-weight="bold" fill="#7B3FA0">② Manager</text>
+    <text x="16" y="222" font-size="14.5" fill="#4B5563">Phòng ban duyệt</text>
+    <text x="16" y="242" font-size="14.5" fill="#4B5563">POSM</text>
+
+    <rect x="0" y="284" width="1530" height="142" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="284" width="176" height="142" fill="#ECFDF5" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="284" width="6" height="142" fill="#0F766E"/>
+    <text x="16" y="346" font-size="17" font-weight="bold" fill="#0F766E">③ Salesforce</text>
+    <text x="16" y="370" font-size="14.5" fill="#4B5563">Xử lý tự động</text>
+
+    <rect x="0" y="426" width="1530" height="142" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="426" width="176" height="142" fill="#FFFBEB" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="426" width="6" height="142" fill="#B45309"/>
+    <text x="16" y="482" font-size="17" font-weight="bold" fill="#B45309">④ Duyệt DO</text>
+    <text x="16" y="506" font-size="14.5" fill="#4B5563">Thư (POSM)</text>
+    <text x="16" y="526" font-size="14.5" fill="#4B5563">anh Tường (Part)</text>
+
+    <rect x="0" y="568" width="1530" height="142" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="568" width="176" height="142" fill="#F0FDF4" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="568" width="6" height="142" fill="#2E7D32"/>
+    <text x="16" y="630" font-size="17" font-weight="bold" fill="#2E7D32">⑤ Kho +</text>
+    <text x="16" y="654" font-size="14.5" fill="#4B5563">Salesforce</text>
+
+    <rect x="0" y="710" width="1530" height="150" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="710" width="176" height="150" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="0" y="710" width="6" height="150" fill="#1E3A8A"/>
+    <text x="16" y="774" font-size="17" font-weight="bold" fill="#1E3A8A">⑥ Owner Visit</text>
+    <text x="16" y="798" font-size="14.5" fill="#4B5563">+ ERP (D365FO)</text>
+
+    <!-- ===== ĐƯỜNG NỐI THẲNG VUÔNG GÓC (ORTHOGONAL) ===== -->
+    <!-- B1 -> B2 -> B3 -> B4 -->
+    <path d="M394,72 L430,72" fill="none" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+    <path d="M624,72 L660,72" fill="none" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+    <path d="M876,72 L912,72" fill="none" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+
+    <!-- B4 -> B5 -->
+    <path d="M1014,114 L1014,170" fill="none" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+
+    <!-- B5 -> B5.1 (Reject) -> quay lại B4 -->
+    <path d="M1116,212 L1196,212" fill="none" stroke="#C62828" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#sw-arrR)"/>
+    <path d="M1356,170 L1356,72 L1118,72" fill="none" stroke="#C62828" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#sw-arrR)"/>
+    <text x="1238" y="62" font-size="14" font-weight="bold" fill="#C62828" text-anchor="middle">Sửa phân bổ, Submit lại</text>
+
+    <!-- B5 -> B6 (Approve - 5.2) -->
+    <path d="M1014,254 L1014,312" fill="none" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+    <rect x="1024" y="268" width="84" height="22" rx="11" fill="#2E7D32"/>
+    <text x="1066" y="283" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 5.2</text>
+
+    <!-- B6 -> B7 -->
+    <path d="M1014,396 L1014,454" fill="none" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+
+    <!-- B7 -> B7.1 (Reject) -> quay lại B7 -->
+    <path d="M1116,496 L1196,496" fill="none" stroke="#C62828" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#sw-arrR)"/>
+    <path d="M1356,538 L1356,556 L1046,556 L1046,540" fill="none" stroke="#C62828" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#sw-arrR)"/>
+    <text x="1205" y="550" font-size="13.5" font-weight="bold" fill="#C62828" text-anchor="middle">Submit lại</text>
+
+    <!-- B7 -> B8a (Đủ duyệt - 7.2) -->
+    <path d="M1014,538 L1014,578 L768,578 L768,596" fill="none" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+    <rect x="842" y="566" width="84" height="22" rx="11" fill="#2E7D32"/>
+    <text x="884" y="581" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 7.2</text>
+
+    <!-- B8a -> B8b -->
+    <path d="M876,638 L912,638" fill="none" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+
+    <!-- B8b -> B10 -> B11 -->
+    <path d="M1014,680 L1014,740" fill="none" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+    <path d="M1116,782 L1196,782" fill="none" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+
+    <!-- Nhánh Cancel DO (trước khi GI Completed): từ B6 / B7 / B8a gom về B9 -->
+    <path d="M912,354 L424,354" fill="none" stroke="#4B5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#sw-arrG)"/>
+    <path d="M912,496 L624,496 L624,354" fill="none" stroke="#4B5563" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M660,638 L624,638 L624,496" fill="none" stroke="#4B5563" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="530" y="344" font-size="13.5" font-weight="bold" fill="#4B5563" text-anchor="middle">Cancel DO (trước GI Completed)</text>
+
+    <!-- B9 -> B9.1 (No -> Kết thúc Cancelled ở Lane 5) -->
+    <path d="M296,396 L296,596" fill="none" stroke="#4B5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#sw-arrG)"/>
+    <!-- B9 -> B9.2 (Yes -> quay về Bước 1 Tạo Visit Plan) -->
+    <path d="M296,312 L296,116" fill="none" stroke="#C62828" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#sw-arrR)"/>
+    <rect x="249" y="200" width="94" height="24" rx="12" fill="#C62828"/>
+    <text x="296" y="216" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 9.2</text>
+    <text x="306" y="186" font-size="13.5" font-weight="bold" fill="#C62828">Yes: quay về B1</text>
+
+    <!-- ===== CÁC KHỐI BƯỚC (NODES + BADGE) ===== -->
+    <!-- Bước 1 -->
+    <rect x="198" y="28" width="196" height="86" rx="6" fill="#fff" stroke="#1F4E79" stroke-width="1.8"/>
+    <rect x="206" y="18" width="72" height="22" rx="11" fill="#1F4E79"/>
+    <text x="242" y="33" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 1</text>
+    <text x="296" y="60" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="middle">Tạo Visit Plan</text>
+    <text x="296" y="82" font-size="13.5" fill="#4B5563" text-anchor="middle">Department bắt buộc</text>
+    <text x="296" y="102" font-size="13" fill="#4B5563" text-anchor="middle">Chuyển Planned</text>
+
+    <!-- Bước 2 -->
+    <rect x="430" y="28" width="194" height="86" rx="6" fill="#fff" stroke="#1F4E79" stroke-width="1.8"/>
+    <rect x="438" y="18" width="72" height="22" rx="11" fill="#1F4E79"/>
+    <text x="474" y="33" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 2</text>
+    <text x="527" y="60" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="middle">Master Plan</text>
+    <text x="527" y="82" font-size="13.5" fill="#4B5563" text-anchor="middle">Thêm khách, chọn V</text>
+    <text x="527" y="102" font-size="13" fill="#4B5563" text-anchor="middle">Kế hoạch thăm khách</text>
+
+    <!-- Bước 3 -->
+    <rect x="660" y="28" width="216" height="86" rx="6" fill="#fff" stroke="#1F4E79" stroke-width="1.8"/>
+    <rect x="668" y="18" width="72" height="22" rx="11" fill="#1F4E79"/>
+    <text x="704" y="33" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 3</text>
+    <text x="768" y="58" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="middle">POSM Allocation</text>
+    <text x="768" y="80" font-size="13.5" fill="#4B5563" text-anchor="middle">Phân bổ từng Visit + kho</text>
+    <text x="768" y="100" font-size="13" fill="#4B5563" text-anchor="middle">Visit Type + Budget Code</text>
+
+    <!-- Bước 4 -->
+    <rect x="912" y="28" width="204" height="86" rx="6" fill="#fff" stroke="#1F4E79" stroke-width="1.8"/>
+    <rect x="920" y="18" width="72" height="22" rx="11" fill="#1F4E79"/>
+    <text x="956" y="33" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 4</text>
+    <text x="1014" y="62" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="middle">Save (Draft)</text>
+    <text x="1014" y="86" font-size="13.5" fill="#4B5563" text-anchor="middle">Submit for Approval</text>
+
+    <!-- Bước 5 -->
+    <rect x="912" y="170" width="204" height="84" rx="6" fill="#fff" stroke="#7B3FA0" stroke-width="1.8"/>
+    <rect x="920" y="160" width="72" height="22" rx="11" fill="#7B3FA0"/>
+    <text x="956" y="175" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 5</text>
+    <text x="1014" y="206" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="middle">Duyệt POSM?</text>
+    <text x="1014" y="230" font-size="13.5" fill="#4B5563" text-anchor="middle">Approve / Reject</text>
+
+    <!-- Bước 5.1 (Reject) -->
+    <rect x="1198" y="170" width="316" height="84" rx="6" fill="#FEF2F2" stroke="#C62828" stroke-width="1.8"/>
+    <rect x="1206" y="160" width="138" height="22" rx="11" fill="#C62828"/>
+    <text x="1275" y="175" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 5.1 · Reject</text>
+    <text x="1356" y="206" font-size="15.5" font-weight="bold" fill="#991B1B" text-anchor="middle">POSM Denied</text>
+    <text x="1356" y="230" font-size="13.5" fill="#4B5563" text-anchor="middle">Mở lại phân bổ trên Visit Plan, sửa</text>
+
+    <!-- Bước 6 -->
+    <rect x="912" y="312" width="204" height="84" rx="6" fill="#fff" stroke="#0F766E" stroke-width="1.8"/>
+    <rect x="920" y="302" width="72" height="22" rx="11" fill="#0F766E"/>
+    <text x="956" y="317" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 6</text>
+    <text x="1014" y="344" font-size="15" font-weight="bold" fill="#111827" text-anchor="middle">Sinh SO + DO (nền)</text>
+    <text x="1014" y="366" font-size="13" fill="#4B5563" text-anchor="middle">1 bộ / Visit / kho xuất</text>
+    <text x="1014" y="384" font-size="13" fill="#4B5563" text-anchor="middle">DO tự gửi Waiting Approval</text>
+
+    <!-- Bước 7 -->
+    <rect x="912" y="454" width="204" height="84" rx="6" fill="#fff" stroke="#B45309" stroke-width="1.8"/>
+    <rect x="920" y="444" width="72" height="22" rx="11" fill="#B45309"/>
+    <text x="956" y="459" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 7</text>
+    <text x="1014" y="488" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="middle">Duyệt DO?</text>
+    <text x="1014" y="512" font-size="13.5" fill="#4B5563" text-anchor="middle">Thư (POSM) / Tường (Part)</text>
+
+    <!-- Bước 7.1 (DO Rejected) -->
+    <rect x="1198" y="454" width="316" height="84" rx="6" fill="#FEF2F2" stroke="#C62828" stroke-width="1.8"/>
+    <rect x="1206" y="444" width="138" height="22" rx="11" fill="#C62828"/>
+    <text x="1275" y="459" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 7.1 · Reject</text>
+    <text x="1356" y="488" font-size="15.5" font-weight="bold" fill="#991B1B" text-anchor="middle">DO Rejected</text>
+    <text x="1356" y="512" font-size="13.5" fill="#4B5563" text-anchor="middle">Submit for Approval lại hoặc Hủy DO</text>
+
+    <!-- Bước 8a -->
+    <rect x="660" y="596" width="216" height="84" rx="6" fill="#fff" stroke="#2E7D32" stroke-width="1.8"/>
+    <rect x="668" y="586" width="84" height="22" rx="11" fill="#2E7D32"/>
+    <text x="710" y="601" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 8a</text>
+    <text x="768" y="628" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="middle">DO → Picking</text>
+    <text x="768" y="650" font-size="13" fill="#4B5563" text-anchor="middle">Pick hàng &amp; Complete Picking</text>
+    <text x="768" y="668" font-size="13" fill="#4B5563" text-anchor="middle">(1 hoặc 2 phiếu theo loại)</text>
+
+    <!-- Bước 8b -->
+    <rect x="912" y="596" width="204" height="84" rx="6" fill="#fff" stroke="#2E7D32" stroke-width="1.8"/>
+    <rect x="920" y="586" width="84" height="22" rx="11" fill="#2E7D32"/>
+    <text x="962" y="601" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 8b</text>
+    <text x="1014" y="628" font-size="15" font-weight="bold" fill="#111827" text-anchor="middle">Packing + GI Draft</text>
+    <text x="1014" y="650" font-size="13" fill="#4B5563" text-anchor="middle">Tự tạo Packing &amp; GI Draft</text>
+    <text x="1014" y="668" font-size="13" fill="#4B5563" text-anchor="middle">DO sang Good Issue</text>
+
+    <!-- Bước 9 (Cancel DO) -->
+    <rect x="198" y="312" width="224" height="84" rx="6" fill="#F9FAFB" stroke="#4B5563" stroke-width="1.8"/>
+    <rect x="206" y="302" width="144" height="22" rx="11" fill="#4B5563"/>
+    <text x="278" y="317" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 9 · Hủy DO</text>
+    <text x="310" y="346" font-size="14.5" font-weight="bold" fill="#111827" text-anchor="middle">Cancel DO &amp; Copy Visit?</text>
+    <text x="310" y="366" font-size="12.5" fill="#4B5563" text-anchor="middle">DO, SO, Pick, Pack, GI → Cancelled</text>
+    <text x="310" y="384" font-size="12.5" fill="#4B5563" text-anchor="middle">Chọn Yes / No copy Visit</text>
+
+    <!-- Bước 9.1 (No -> Kết thúc Cancelled) -->
+    <rect x="198" y="596" width="224" height="84" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.8"/>
+    <rect x="206" y="586" width="136" height="22" rx="11" fill="#6B7280"/>
+    <text x="274" y="601" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 9.1 · No</text>
+    <text x="310" y="628" font-size="15" font-weight="bold" fill="#374151" text-anchor="middle">Kết thúc (Cancelled)</text>
+    <text x="310" y="650" font-size="13" fill="#4B5563" text-anchor="middle">Visit Cancelled (nếu hết DO)</text>
+    <text x="310" y="668" font-size="13" fill="#4B5563" text-anchor="middle">Không gửi ERP</text>
+
+    <!-- Bước 10 -->
+    <rect x="912" y="740" width="204" height="86" rx="6" fill="#fff" stroke="#1E3A8A" stroke-width="1.8"/>
+    <rect x="920" y="730" width="84" height="22" rx="11" fill="#1E3A8A"/>
+    <text x="962" y="745" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 10</text>
+    <text x="1014" y="772" font-size="15" font-weight="bold" fill="#111827" text-anchor="middle">Complete Good Issue</text>
+    <text x="1014" y="794" font-size="13" fill="#4B5563" text-anchor="middle">Owner Visit Complete GI</text>
+    <text x="1014" y="814" font-size="13" fill="#4B5563" text-anchor="middle">hoặc đổi Visit → Completed</text>
+
+    <!-- Bước 11 -->
+    <rect x="1198" y="740" width="316" height="86" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"/>
+    <rect x="1206" y="730" width="84" height="22" rx="11" fill="#1E3A8A"/>
+    <text x="1248" y="745" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước 11</text>
+    <text x="1356" y="772" font-size="15" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Đồng bộ ERP &amp; Hoàn tất</text>
+    <text x="1356" y="794" font-size="12.5" fill="#374151" text-anchor="middle">CreateDOPart → Sync_ResultSO → PostPackingSlip</text>
+    <text x="1356" y="814" font-size="12.5" fill="#374151" text-anchor="middle">9_PostInvoice → DO Invoiced · SO Completed</text>
+
+    <!-- ===== LEGEND ===== -->
+    <line x1="16" y1="896" x2="66" y2="896" stroke="#1F4E79" stroke-width="2.2" marker-end="url(#sw-arr)"/>
+    <text x="76" y="901" font-size="14.5" fill="#374151">Luồng chính</text>
+    <line x1="196" y1="896" x2="246" y2="896" stroke="#C62828" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#sw-arrR)"/>
+    <text x="256" y="901" font-size="14.5" fill="#374151">Nhánh từ chối / Quay lại (Yes copy Visit → Bước 1)</text>
+    <line x1="650" y1="896" x2="700" y2="896" stroke="#4B5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#sw-arrG)"/>
+    <text x="710" y="901" font-size="14.5" fill="#374151">Nhánh Hủy DO (No → Kết thúc)</text>
+    <rect x="975" y="885" width="82" height="22" rx="11" fill="#2E7D32"/>
+    <text x="1016" y="900" font-size="12.5" font-weight="bold" fill="#fff" text-anchor="middle">Bước X.Y</text>
+    <text x="1068" y="901" font-size="14.5" fill="#374151">Badge đánh số bước &amp; nhánh rẽ</text>
+  </svg></div>
   <h3 id="d-state">1.3 Sơ đồ trạng thái POSM / SO / DO / Good Issue</h3>
   <p>Mỗi hàng là một đối tượng. Hàng <strong>Delivery Order</strong> vẽ đúng thanh Path của record type <code>POSM Visit DO</code> trên Salesforce: Cancelled › Rejected › Waiting Approval › Approval › Picking › Packing › Good Issue › In Transit › Invoiced. Duyệt đủ thì DO nhảy thẳng từ Waiting Approval sang Picking, không DO nào dừng ở Approval. Mũi tên đỏ là nhánh từ chối; mũi tên đứt là chỗ hệ thống tự chuyển sang đối tượng kế tiếp.</p>
   <div class="diagram"><svg class="hand-svg" viewBox="0 0 1598 1068" role="img" aria-label="Sơ đồ trạng thái POSM, Sales Order, Delivery Order, Good Issue" font-family="'Segoe UI', Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C62828"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F4E79"/></marker><marker id="ahgr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/></marker></defs><text x="20" y="54" font-size="21.2" fill="#1F4E79" text-anchor="start" font-weight="bold" font-style="normal">POSM</text><text x="20" y="77" font-size="15.0" fill="#4B5563" text-anchor="start" font-weight="normal" font-style="normal">1 POSM / Visit Plan</text><text x="20" y="96" font-size="15.0" fill="#4B5563" text-anchor="start" font-weight="normal" font-style="normal">Duyệt: Manager phòng ban</text><path d="M250,30 L384,30 L400,65.0 L384,100 L250,100 Z" fill="#2E7D32"/><text x="322.0" y="52" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">Save</text><text x="322.0" y="80" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Draft</text><path d="M396,30 L530,30 L546,65.0 L530,100 L396,100 L412,65.0 Z" fill="#1F4E79"/><text x="476.0" y="52" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">Submit</text><text x="476.0" y="80" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Submitting</text><path d="M542,30 L676,30 L692,65.0 L676,100 L542,100 L558,65.0 Z" fill="#6B7280"/><text x="622.0" y="52" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">Approve</text><text x="622.0" y="80" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Approved</text><rect x="401" y="142" width="140" height="42" rx="8" fill="#FDECEA" stroke="#C62828" stroke-width="1.5"/><text x="471.0" y="169.0" font-size="17.5" fill="#C62828" text-anchor="middle" font-weight="bold" font-style="normal">Denied</text><path d="M436,100 L436,140" fill="none" stroke="#C62828" stroke-width="2" marker-end="url(#ahr)"/><text x="428" y="128" font-size="15.0" fill="#C62828" text-anchor="end" font-weight="bold" font-style="normal">Manager Reject</text><path d="M506,142 L506,102" fill="none" stroke="#C62828" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ahr)"/><text x="514" y="128" font-size="15.0" fill="#C62828" text-anchor="start" font-weight="bold" font-style="normal">Sửa, Submit lại</text><text x="718" y="60" font-size="15.0" fill="#374151" text-anchor="start" font-weight="normal" font-style="normal">Approved → khóa phân bổ (muốn thêm: tạo Visit Plan mới)</text><text x="718" y="84" font-size="15.0" fill="#374151" text-anchor="start" font-weight="normal" font-style="normal">Mỗi Visit có phân bổ sinh 1 SO + 1 DO (chạy nền);</text><text x="718" y="106" font-size="15.0" fill="#374151" text-anchor="start" font-weight="normal" font-style="normal">Visit không phân bổ → không sinh SO/DO</text><text x="718" y="130" font-size="15.0" fill="#C62828" text-anchor="start" font-weight="normal" font-style="normal">Denied → mở lại POSM Allocation trên Visit Plan, sửa, Submit lại</text><text x="20" y="254" font-size="21.2" fill="#1F4E79" text-anchor="start" font-weight="bold" font-style="normal">Sales Order</text><text x="20" y="277" font-size="15.0" fill="#4B5563" text-anchor="start" font-weight="normal" font-style="normal">RT POSM · 1 SO / Visit</text><text x="20" y="296" font-size="15.0" fill="#4B5563" text-anchor="start" font-weight="normal" font-style="normal">Không có approval</text><path d="M680,100 L680,208 L325.0,208 L325.0,228" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ahg)"/><text x="335.0" y="200" font-size="15.0" fill="#374151" text-anchor="start" font-weight="bold" font-style="normal">POSM Approved</text><path d="M250,230 L384,230 L400,265.0 L384,300 L250,300 Z" fill="#2E7D32"/><text x="322.0" y="252" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">Tạo cùng DO</text><text x="322.0" y="280" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Delivery</text><path d="M396,230 L530,230 L546,265.0 L530,300 L396,300 L412,265.0 Z" fill="#2E7D32"/><text x="476.0" y="252" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">DO Invoiced</text><text x="476.0" y="280" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Completed</text><path d="M542,230 L676,230 L692,265.0 L676,300 L542,300 L558,265.0 Z" fill="#6B7280"/><text x="622.0" y="252" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">Hủy DO</text><text x="622.0" y="280" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Cancelled</text><text x="718" y="248" font-size="15.0" fill="#374151" text-anchor="start" font-weight="normal" font-style="normal">POSM duyệt → SO tạo thẳng ở Delivery; không gửi CreateSO (ERP nhận đơn qua CreateDOPart)</text><text x="718" y="268" font-size="15.0" fill="#374151" text-anchor="start" font-weight="normal" font-style="normal">Delivery → Completed khi DO Invoiced (ERP gửi hóa đơn)</text><text x="718" y="288" font-size="15.0" fill="#374151" text-anchor="start" font-weight="normal" font-style="normal">Hủy DO → SO Cancelled (chỉ trên DMS, không gửi ERP)</text><text x="20" y="474" font-size="21.2" fill="#1F4E79" text-anchor="start" font-weight="bold" font-style="normal">Delivery Order</text><text x="20" y="497" font-size="15.0" fill="#4B5563" text-anchor="start" font-weight="normal" font-style="normal">RT POSM Visit DO</text><text x="20" y="516" font-size="15.0" fill="#4B5563" text-anchor="start" font-weight="normal" font-style="normal">Duyệt: Thư (POSM) / anh Tường (Part)</text><text x="250" y="436" font-size="15.0" fill="#1F4E79" text-anchor="start" font-weight="bold" font-style="normal">Thanh Path DO:</text><path d="M250,450 L384,450 L400,485.0 L384,520 L250,520 Z" fill="#6B7280"/><text x="322.0" y="472" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">1</text><text x="322.0" y="500" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Cancelled</text><path d="M396,450 L530,450 L546,485.0 L530,520 L396,520 L412,485.0 Z" fill="#C62828"/><text x="476.0" y="472" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">2</text><text x="476.0" y="500" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Rejected</text><path d="M542,450 L676,450 L692,485.0 L676,520 L542,520 L558,485.0 Z" fill="#1F4E79"/><text x="622.0" y="472" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">3</text><text x="622.0" y="492" font-size="16.2" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Waiting</text><text x="622.0" y="510" font-size="16.2" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Approval</text><path d="M688,450 L822,450 L838,485.0 L822,520 L688,520 L704,485.0 Z" fill="#B0B7C3" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="5 4"/><text x="768.0" y="472" font-size="14.4" fill="#374151" text-anchor="middle" font-weight="normal" font-style="normal">4</text><text x="768.0" y="500" font-size="17.5" fill="#374151" text-anchor="middle" font-weight="bold" font-style="normal">Approval</text><path d="M834,450 L968,450 L984,485.0 L968,520 L834,520 L850,485.0 Z" fill="#2E7D32"/><text x="914.0" y="472" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">5</text><text x="914.0" y="500" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Picking</text><path d="M980,450 L1114,450 L1130,485.0 L1114,520 L980,520 L996,485.0 Z" fill="#2E7D32"/><text x="1060.0" y="472" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">6</text><text x="1060.0" y="500" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Packing</text><path d="M1126,450 L1260,450 L1276,485.0 L1260,520 L1126,520 L1142,485.0 Z" fill="#2E7D32"/><text x="1206.0" y="472" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">7</text><text x="1206.0" y="500" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Good Issue</text><path d="M1272,450 L1406,450 L1422,485.0 L1406,520 L1272,520 L1288,485.0 Z" fill="#2E7D32"/><text x="1352.0" y="472" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">8</text><text x="1352.0" y="500" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">In Transit</text><path d="M1418,450 L1552,450 L1568,485.0 L1552,520 L1418,520 L1434,485.0 Z" fill="#6B7280"/><text x="1498.0" y="472" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">9</text><text x="1498.0" y="500" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Invoiced</text><path d="M280,300 L280,402 L617.0,402 L617.0,448" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ahg)"/><text x="290" y="394" font-size="15.0" fill="#374151" text-anchor="start" font-weight="bold" font-style="normal">Tạo DO + tự gửi duyệt</text><path d="M647.0,450 C677.0,382 849.0,382 889.0,448" fill="none" stroke="#2E7D32" stroke-width="2.4" marker-end="url(#ahgr)"/><text x="803.0" y="384" font-size="15.0" fill="#2E7D32" text-anchor="start" font-weight="bold" font-style="normal">Duyệt đủ → nhảy thẳng Picking</text><path d="M597.0,520 C587.0,575 491.0,575 481.0,522" fill="none" stroke="#C62828" stroke-width="2" marker-end="url(#ahr)"/><text x="541.0" y="582" font-size="15.0" fill="#C62828" text-anchor="middle" font-weight="bold" font-style="normal">1 người Reject</text><path d="M451.0,520 C441.0,630 657.0,630 637.0,522" fill="none" stroke="#C62828" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ahr)"/><text x="541.0" y="628" font-size="15.0" fill="#C62828" text-anchor="middle" font-weight="bold" font-style="normal">Submit lại</text><path d="M1201.0,520 L1201.0,660 L325.0,660 L325.0,522" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#ah)"/><path d="M617.0,520 L617.0,660" fill="none" stroke="#6B7280" stroke-width="2"/><path d="M909.0,520 L909.0,660" fill="none" stroke="#6B7280" stroke-width="2"/><path d="M1055.0,520 L1055.0,660" fill="none" stroke="#6B7280" stroke-width="2"/><text x="250" y="682" font-size="15.0" fill="#374151" text-anchor="start" font-weight="bold" font-style="normal">Cancel DO (trước khi Good Issue Completed) → DO + SO + Visit Cancelled</text><text x="250" y="704" font-size="15.0" fill="#374151" text-anchor="start" font-weight="normal" font-style="normal">Phiếu Picking / Packing của DO → Cancelled (Picking bị khóa, Visit Owner nhận chuông + email); Good Issue Draft → Cancelled</text><text x="250" y="740" font-size="15.0" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">③ Waiting Approval: DO tự gửi duyệt; Thư duyệt hàng POSM, anh Tường duyệt hàng Part (DO có cả 2 loại cần đủ 2 người).</text><text x="250" y="764" font-size="15.0" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">④ Approval: có trên Path nhưng DO không dừng ở đây – duyệt đủ thì chuyển thẳng Picking.</text><text x="250" y="788" font-size="15.0" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">⑤ Picking: mỗi loại hàng 1 phiếu Picking (SO giữ Delivery).</text><text x="250" y="812" font-size="15.0" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">⑥ ⑦ Picking Complete hết (1 hoặc 2 phiếu) → tự tạo Packing → tự tạo Good Issue Draft, DO sang Good Issue.</text><text x="250" y="836" font-size="15.0" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">⑧ In Transit: owner Visit Complete Good Issue → CreateDOPart sang ERP → ERP trả SalesId → DO tự In Transit.</text><text x="250" y="860" font-size="15.0" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">⑨ Invoiced: ERP gửi hóa đơn (PostInvoice) → DO Invoiced, SO Completed.</text><text x="20" y="948" font-size="21.2" fill="#1F4E79" text-anchor="start" font-weight="bold" font-style="normal">Good Issue</text><text x="20" y="971" font-size="15.0" fill="#4B5563" text-anchor="start" font-weight="normal" font-style="normal">Tự tạo sau Packing</text><text x="20" y="990" font-size="15.0" fill="#4B5563" text-anchor="start" font-weight="normal" font-style="normal">Complete: owner Visit</text><path d="M1126,924 L1260,924 L1276,959.0 L1260,994 L1126,994 Z" fill="#2E7D32"/><text x="1198.0" y="946" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">G1</text><text x="1198.0" y="974" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Draft</text><path d="M1272,924 L1406,924 L1422,959.0 L1406,994 L1272,994 L1288,959.0 Z" fill="#6B7280"/><text x="1352.0" y="946" font-size="14.4" fill="#fff" text-anchor="middle" font-weight="normal" font-style="normal">G2</text><text x="1352.0" y="974" font-size="17.5" fill="#fff" text-anchor="middle" font-weight="bold" font-style="normal">Completed</text><path d="M1201.0,522 L1201.0,922" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ahg)"/><path d="M1347.0,924 L1347.0,522" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ahg)"/><text x="250" y="952" font-size="15.0" fill="#4B5563" text-anchor="start" font-weight="normal" font-style="normal">Chỉ owner Visit Complete được (hoặc tự Complete khi Visit Completed);</text><text x="250" y="974" font-size="15.0" fill="#4B5563" text-anchor="start" font-weight="normal" font-style="normal">Completed thì khóa, không sửa / hủy; hủy DO trước đó → GI Draft Cancelled.</text><rect x="20" y="1032" width="16" height="16" rx="3" fill="#2E7D32"/><text x="42" y="1045" font-size="15.6" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">Đang xử lý</text><rect x="170" y="1032" width="16" height="16" rx="3" fill="#1F4E79"/><text x="192" y="1045" font-size="15.6" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">Chờ duyệt</text><rect x="320" y="1032" width="16" height="16" rx="3" fill="#6B7280"/><text x="342" y="1045" font-size="15.6" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">Kết thúc</text><rect x="470" y="1032" width="16" height="16" rx="3" fill="#C62828"/><text x="492" y="1045" font-size="15.6" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">Từ chối</text><rect x="620" y="1032" width="16" height="16" rx="3" fill="#B0B7C3"/><text x="642" y="1045" font-size="15.6" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">Không dừng ở bước này</text><path d="M850,1040 L890,1040" stroke="#374151" stroke-width="2" stroke-dasharray="7 5"/><text x="898" y="1045" font-size="15.6" fill="#1F2937" text-anchor="start" font-weight="normal" font-style="normal">Hệ thống tự chuyển sang đối tượng khác</text></svg></div>
@@ -1425,6 +1626,42 @@
         <figure class="ev-shot"><img src="6574-evidence/POSM-040-07-visit-c-cancelled.png" alt="B5 – Visit C Cancelled"><figcaption>B5 – Visit C Cancelled</figcaption></figure>
       </div>
       <p class="tc-change"><strong>Điều chỉnh theo luồng mới (09/12):</strong> Trước đây hủy DO luôn hủy cả Visit. Nay Visit có nhiều DO (theo kho) thì chỉ hủy DO đó + SO của nó; Visit chỉ Cancelled khi không còn DO nào khác đang chạy.</p>
+    </div>
+
+  <h3 id="testcases-h">4h. Điều chỉnh số lượng Picking về 0 – khách không nhận 1 món quà (POSM-041 → POSM-042)</h3>
+
+    <div class="tc-block">
+      <p><strong>Test Case ID:</strong> POSM-041 – Adjust Picking Quantity: chỉnh 1 món quà về 0 (khách không lấy dù → hoàn kho), Complete GI chỉ gửi món còn lại lên ERP</p>
+      <p><strong>Vai trò:</strong> User IVC – PHẠM MAI TRINH (trinhpm@isuzu-vietnam.com.partial · Profile IVC_SAL_CRS_CRS_Staff · Owner Visit) hoặc Kho / Admin</p>
+      <p><strong>Kịch bản:</strong> Đi thăm khách dự định tặng từ 2 món quà trở lên (ví dụ: Dù + Cốc/Áo), nhưng đến nơi khách không lấy Dù → hoàn Dù về kho bằng cách chỉnh số lượng Dù về <code>0</code> trên popup <em>Adjust Picking Quantity</em> trước khi Complete Good Issue</p>
+      <p><strong>Trường hợp kiểm thử:</strong> Chỉnh 1 dòng item về <code>0</code> (các dòng khác vẫn <code>&gt;= 1</code>) lưu thành công, đồng bộ về Picking / Packing / GI Draft = <code>0</code>, và khi Complete Good Issue thì hook <code>CreateDOPart</code> chỉ gửi các dòng có <code>Qty &gt; 0</code> sang ERP</p>
+      <p><strong>Đường dẫn:</strong> Home =&gt; Delivery Order =&gt; Delivery Order Detail (RT POSM Visit DO) =&gt; Adjust Picking Quantity</p>
+      <p><strong>Dữ liệu đầu vào:</strong><br>- 1 DO POSM Visit có ít nhất 2 sản phẩm (ví dụ: Dù SL 1 + Cốc SL 2), đã Complete Picking, đã tự sinh Packing và Good Issue đang ở trạng thái <code>Draft</code>; Account khách hàng trên DO đã có mã ERP hợp lệ (<code>Cxxxx</code>)</p>
+      <p><strong>Hướng dẫn thực hiện:</strong></p>
+      <div class="steps">
+        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>Owner Visit (PHẠM MAI TRINH)</strong> mở Delivery Order Detail (GI đang <code>Draft</code>), bấm nút <strong>&quot;Adjust Picking Quantity&quot;</strong></span></div>
+        <div class="step"><span class="bno">B2</span><span class="btxt">Trên popup, sửa cột <strong>Quantity</strong> của dòng <em>Dù</em> từ <code>1</code> thành <code>0</code> (giữ dòng <em>Cốc</em> = <code>2</code>), bấm <strong>&quot;Save&quot;</strong></span></div>
+        <div class="step"><span class="bno">B3</span><span class="btxt">Kiểm tra các bản ghi liên quan của dòng <em>Dù</em>: <code>Picking_List_History__c.Quantity__c</code>, <code>Picking_List_Item__c.Actual_Quantity__c</code>, <code>Packing_List_Item__c.Quantity__c</code>, <code>Inventory_Transaction_Line__c.Quantity__c</code> và <code>Delivery_Order_Item__c</code> (<code>Picked_Quantity__c</code>, <code>Packed_Quantity__c</code>)</span></div>
+        <div class="step"><span class="bno">B4</span><span class="btxt">Mở phiếu Good Issue (<code>Draft</code>) của DO và bấm chuyển sang <strong>Completed</strong> (hoặc đánh dấu Visit <code>Completed</code>)</span></div>
+        <div class="step"><span class="bno">B5</span><span class="btxt">Mở <strong>D365FO Hook</strong> (<code>Function__c = 'CreateDOPart'</code>) vừa sinh của DO, kiểm tra JSON <code>_request.Lines</code></span></div>
+      </div>
+      <p><strong>Kết quả mong đợi:</strong><br>- B1: Popup <em>Adjust Picking Quantity</em> mở thành công, hiển thị đủ cả 2 dòng hàng (Dù và Cốc)<br>- B2: Lưu thành công, hiện toast <em>&quot;Picking quantity updated – Picking, Packing and Good Issue quantities were updated.&quot;</em><br>- B3: Toàn bộ số lượng của dòng <em>Dù</em> trên Picking History, Picking Item, Packing Item, GI Line và DO Item (Picked / Packed) đều cập nhật về <code>0</code>; dòng <em>Cốc</em> giữ nguyên <code>2</code><br>- B4: Good Issue chuyển <code>Completed</code> thành công, không lỗi Validation / Reservation<br>- B5: Payload <code>CreateDOPart</code> (<code>_request.Lines</code>) <strong>chỉ chứa dòng <em>Cốc</em> (<code>Qty = 2</code>)</strong>, hoàn toàn <strong>không gửi dòng <em>Dù</em> (<code>Qty = 0</code>)</strong> sang ERP; DO nhận <code>SalesId</code> và chuyển <code>In Transit</code> bình thường</p>
+      <p class="tc-change"><strong>Cập nhật 11/12/2026 (Partial – Deploy <code>0AfWC00000JuqfJ0AR</code>):</strong> Mở cho phép chỉnh từng dòng <code>&gt;= 0</code> trên <code>lwcAdjustPickingQuantity</code> &amp; <code>lwcAdjustPickingQtyController</code>; lọc bỏ dòng <code>Quantity__c &lt;= 0</code> trong <code>TriggerInventoryTransactionHandler.completePXK_Parts</code> khi build <code>CreateDOPart</code> (đã kiểm chứng qua Apex test <code>CRS_POSMVisitServiceTest.testAdjustPickingQuantityPartialZero</code> – 24/24 pass).</p>
+    </div>
+
+    <div class="tc-block">
+      <p><span class="badge-neg">Negative</span><strong>Test Case ID:</strong> POSM-042 – Adjust Picking Quantity: chỉnh tất cả các dòng trên DO về 0 bị chặn (bắt dùng Cancel DO)</p>
+      <p><strong>Vai trò:</strong> User IVC – PHẠM MAI TRINH (Owner Visit) hoặc Kho / Admin</p>
+      <p><strong>Kịch bản:</strong> Khách không nhận bất kỳ món quà nào trên DO, user thử chỉnh toàn bộ các dòng trên popup <em>Adjust Picking Quantity</em> về <code>0</code></p>
+      <p><strong>Trường hợp kiểm thử:</strong> Hệ thống chặn không cho lưu khi tổng số lượng của cả DO <code>&lt; 1</code> và hướng dẫn dùng <em>Cancel DO</em></p>
+      <p><strong>Đường dẫn:</strong> Home =&gt; Delivery Order =&gt; Delivery Order Detail (RT POSM Visit DO) =&gt; Adjust Picking Quantity</p>
+      <p><strong>Dữ liệu đầu vào:</strong><br>- 1 DO POSM Visit (1 dòng hoặc nhiều dòng) đã Complete Picking, Good Issue đang <code>Draft</code></p>
+      <p><strong>Hướng dẫn thực hiện:</strong></p>
+      <div class="steps">
+        <div class="step"><span class="bno">B1</span><span class="btxt">Mở popup <strong>&quot;Adjust Picking Quantity&quot;</strong> trên Delivery Order Detail</span></div>
+        <div class="step"><span class="bno">B2</span><span class="btxt">Sửa cột <strong>Quantity</strong> của <strong>tất cả</strong> các dòng về <code>0</code> (hoặc nhập số âm <code>-1</code>), bấm <strong>&quot;Save&quot;</strong></span></div>
+      </div>
+      <p><strong>Kết quả mong đợi:</strong><br>- Khi tất cả các dòng đều = <code>0</code>: hệ thống chặn lưu ngay trên popup (và chặn ở cả Apex) với thông báo lỗi <em>&quot;Total quantity of all items must be at least 1. To return all items, please use Cancel DO.&quot;</em>; dữ liệu Picking / Packing / GI Draft giữ nguyên không đổi.<br>- Khi nhập số âm (<code>-1</code>) hoặc số lẻ (<code>1.5</code>): chặn lưu với thông báo <em>&quot;Quantity of &lt;Product&gt; at &lt;Location&gt; must be a whole number of 0 or greater.&quot;</em></p>
     </div>
 
   <!-- ============ 5 ============ -->
