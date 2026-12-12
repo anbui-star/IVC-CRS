@@ -227,21 +227,21 @@
   <h3 id="tc1"><span class="tc-tag">TC_01</span>Bán xe (Vehicle Sales) – Tự động gửi link khảo sát mua xe</h3>
   <div class="tc-block">
       <p><strong>Test Case ID:</strong> TC_01 – Bán xe (Vehicle Sales): tự động gửi link khảo sát mua xe</p>
-      <p><strong>Vai trò:</strong> DLR Sales admin - DLR_Tây Bắc Sài Gòn_Sales admin; Le Hung - IVC_System Admin; PHẠM MAI TRINH - IVC_CRS_Staff (đóng vai khách hàng)</p>
+      <p><strong>Vai trò:</strong> DLR Sales admin; Le Hung; PHẠM MAI TRINH (đóng vai khách hàng)</p>
       <p><strong>Đường dẫn:</strong> Home =&gt; Sales Orders =&gt; New</p>
       <p><strong>Dữ liệu đầu vào:</strong><br>- Dealer Name = <em>Công ty Cơ Khí Ô tô Sài Gòn (SAMCO)</em><br>- Khách hàng = <em>Khách Hàng Test Survey CRS</em><br>- Contact = <em>Phạm Mai Trinh</em><br>- Vehicle = <code>VINTESTCRS2026001</code> (biển số 51A-999.99)<br>- Ship out date = ngày hôm nay</p>
       <p><strong>Hướng dẫn thực hiện:</strong></p>
       <div class="steps">
-        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User DLR Sales admin - DLR_Tây Bắc Sài Gòn_Sales admin</strong> mở tab "Sales Orders" → chọn button "New" → chọn Record Type <code>Vehicle DLR to CST</code> → chọn button "Next"</span></div>
-        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User DLR Sales admin - DLR_Tây Bắc Sài Gòn_Sales admin</strong> điền Dealer Name, Khách hàng, Contact như Dữ liệu đầu vào. Các field bắt buộc khác (ví dụ Broker) điền theo quy trình bán xe thường ngày</span></div>
-        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User DLR Sales admin - DLR_Tây Bắc Sài Gòn_Sales admin</strong> chọn button "Save"</span></div>
-        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User DLR Sales admin - DLR_Tây Bắc Sài Gòn_Sales admin</strong> trong Sales Order vừa tạo, kéo xuống Related List "Sales Order Items" → chọn button "New"</span></div>
-        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User DLR Sales admin - DLR_Tây Bắc Sài Gòn_Sales admin</strong> tại Lookup "Vehicle", gõ <code>VINTESTCRS2026001</code> và chọn xe này</span></div>
-        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User DLR Sales admin - DLR_Tây Bắc Sài Gòn_Sales admin</strong> chọn button "Save"</span></div>
-        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User DLR Sales admin - DLR_Tây Bắc Sài Gòn_Sales admin</strong> mở Sales Order Item vừa tạo → chọn button "Edit"</span></div>
-        <div class="step"><span class="bno">B8</span><span class="btxt"><strong>User DLR Sales admin - DLR_Tây Bắc Sài Gòn_Sales admin</strong> điền field "Ship out date" [<code>Sales_Order_Item__c.Actual_Delivery_Date__c</code>] = <strong>ngày hôm nay</strong> (ngày bàn giao xe thực tế) → chọn button "Save"</span></div>
-        <div class="step"><span class="bno">B9</span><span class="btxt"><strong>User Le Hung - IVC_System Admin</strong> (để không phải chờ lần quét hằng ngày) mở trang <a href="https://ivcl--partial.sandbox.lightning.force.com/lightning/n/Run_Test">Run Test</a> → chọn button "Run Survey by Received Date (Daily DO Scan)" → chờ thông báo màu xanh <em>"Survey Batch … started successfully!"</em></span></div>
-        <div class="step"><span class="bno">B10</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> (kiểm tra cả thư mục Spam nếu chưa thấy) → mở email <em>"Xin ý kiến đánh giá mua xe tại [Tên đại lý]"</em> → chọn button link khảo sát trong email</span></div>
+        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User DLR Sales admin</strong> mở tab "Sales Orders" → chọn button "New" → chọn Record Type <code>Vehicle DLR to CST</code> → chọn button "Next"</span></div>
+        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User DLR Sales admin</strong> điền Dealer Name, Khách hàng, Contact như Dữ liệu đầu vào. Các field bắt buộc khác (ví dụ Broker) điền theo quy trình bán xe thường ngày</span></div>
+        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User DLR Sales admin</strong> chọn button "Save"</span></div>
+        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User DLR Sales admin</strong> trong Sales Order vừa tạo, kéo xuống Related List "Sales Order Items" → chọn button "New"</span></div>
+        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User DLR Sales admin</strong> tại Lookup "Vehicle", gõ <code>VINTESTCRS2026001</code> và chọn xe này</span></div>
+        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User DLR Sales admin</strong> chọn button "Save"</span></div>
+        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User DLR Sales admin</strong> mở Sales Order Item vừa tạo → chọn button "Edit"</span></div>
+        <div class="step"><span class="bno">B8</span><span class="btxt"><strong>User DLR Sales admin</strong> điền field "Ship out date" [<code>Sales_Order_Item__c.Actual_Delivery_Date__c</code>] = <strong>ngày hôm nay</strong> (ngày bàn giao xe thực tế) → chọn button "Save"</span></div>
+        <div class="step"><span class="bno">B9</span><span class="btxt"><strong>User Le Hung</strong> (để không phải chờ lần quét hằng ngày) mở trang <a href="https://ivcl--partial.sandbox.lightning.force.com/lightning/n/Run_Test">Run Test</a> → chọn button "Run Survey by Received Date (Daily DO Scan)" → chờ thông báo màu xanh <em>"Survey Batch … started successfully!"</em></span></div>
+        <div class="step"><span class="bno">B10</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> (kiểm tra cả thư mục Spam nếu chưa thấy) → mở email <em>"Xin ý kiến đánh giá mua xe tại [Tên đại lý]"</em> → chọn button link khảo sát trong email</span></div>
       </div>
       <p><strong>Kết quả mong đợi:</strong><br>- Sales Order Item gắn xe test, field "Ship out date" = hôm nay<br>- Hệ thống tạo Survey Invitation [<code>SurveyInvitation.Type__c</code> = <code>Sale</code>] và tự động gửi email khảo sát đến Email của Contact Using<br>- Mở được trang khảo sát, <strong>không bị lỗi 404</strong>, không cần đăng nhập<br>- Email chỉ được gửi khi Contact Using có email hợp lệ</p>
   </div>
@@ -249,19 +249,19 @@
   <h3 id="tc2"><span class="tc-tag">TC_02</span>Dịch vụ xưởng (Service) – Tự động gửi link khảo sát dịch vụ</h3>
   <div class="tc-block">
       <p><strong>Test Case ID:</strong> TC_02 – Dịch vụ xưởng (Service): tự động gửi link khảo sát dịch vụ</p>
-      <p><strong>Vai trò:</strong> DLR Service adviser - DLR_Tây Bắc Sài Gòn_Service adviser; DLR Technician - DLR_Tây Bắc Sài Gòn_Technician; PHẠM MAI TRINH - IVC_CRS_Staff (đóng vai khách hàng)</p>
+      <p><strong>Vai trò:</strong> DLR Service adviser; DLR Technician; PHẠM MAI TRINH (đóng vai khách hàng)</p>
       <p><strong>Đường dẫn:</strong> Home =&gt; Vehicle Check-ins =&gt; New</p>
       <p><strong>Dữ liệu đầu vào:</strong><br>- VIN = <code>VINTESTCRS2026001</code><br>- Dealer = <em>Công ty Cơ Khí Ô tô Sài Gòn (SAMCO)</em><br>- Phiếu đủ điều kiện Check Out (mục <a href="#cond2">2.4</a>): có ảnh Check-in, Quote / Sales Order / Work Order / Purchase Order liên quan đã hoàn tất</p>
       <p><strong>Hướng dẫn thực hiện:</strong></p>
       <div class="steps">
-        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User DLR Service adviser - DLR_Tây Bắc Sài Gòn_Service adviser</strong> mở tab "Vehicle Check-ins" → chọn button "New"</span></div>
-        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User DLR Service adviser - DLR_Tây Bắc Sài Gòn_Service adviser</strong> điền field "VIN" = <code>VINTESTCRS2026001</code>; field "Dealer" = <em>Công ty Cơ Khí Ô tô Sài Gòn (SAMCO)</em>; nhập yêu cầu sửa chữa/bảo dưỡng theo mẫu phiếu xưởng → chọn button "Save"</span></div>
-        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User DLR Technician - DLR_Tây Bắc Sài Gòn_Technician</strong> mở phiếu Check-in của xe <code>VINTESTCRS2026001</code></span></div>
-        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User DLR Technician - DLR_Tây Bắc Sài Gòn_Technician</strong> thực hiện và cập nhật tiến độ bảo dưỡng/sửa chữa theo quy trình xưởng</span></div>
-        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User DLR Service adviser - DLR_Tây Bắc Sài Gòn_Service adviser</strong> mở lại phiếu Check-in của xe <code>VINTESTCRS2026001</code> → đảm bảo đủ điều kiện Check Out (mục <a href="#cond2">2.4</a>)</span></div>
-        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User DLR Service adviser - DLR_Tây Bắc Sài Gòn_Service adviser</strong> chọn button "Check Out" trên trang bản ghi Vehicle Check-in</span></div>
-        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User DLR Service adviser - DLR_Tây Bắc Sài Gòn_Service adviser</strong> kiểm tra phiếu có <strong>isCheckOut</strong> [<code>Vehicle_Check_in__c.isCheckOut__c</code>] đã tích, <strong>Thời gian rời xưởng</strong> có giá trị, <strong>Status</strong> [<code>Vehicle_Check_in__c.Status__c</code>] = <code>Completed</code></span></div>
-        <div class="step"><span class="bno">B8</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> → mở email <em>"Xin ý kiến đánh giá dịch vụ tại …"</em> → chọn button link khảo sát</span></div>
+        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User DLR Service adviser</strong> mở tab "Vehicle Check-ins" → chọn button "New"</span></div>
+        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User DLR Service adviser</strong> điền field "VIN" = <code>VINTESTCRS2026001</code>; field "Dealer" = <em>Công ty Cơ Khí Ô tô Sài Gòn (SAMCO)</em>; nhập yêu cầu sửa chữa/bảo dưỡng theo mẫu phiếu xưởng → chọn button "Save"</span></div>
+        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User DLR Technician</strong> mở phiếu Check-in của xe <code>VINTESTCRS2026001</code></span></div>
+        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User DLR Technician</strong> thực hiện và cập nhật tiến độ bảo dưỡng/sửa chữa theo quy trình xưởng</span></div>
+        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User DLR Service adviser</strong> mở lại phiếu Check-in của xe <code>VINTESTCRS2026001</code> → đảm bảo đủ điều kiện Check Out (mục <a href="#cond2">2.4</a>)</span></div>
+        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User DLR Service adviser</strong> chọn button "Check Out" trên trang bản ghi Vehicle Check-in</span></div>
+        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User DLR Service adviser</strong> kiểm tra phiếu có <strong>isCheckOut</strong> [<code>Vehicle_Check_in__c.isCheckOut__c</code>] đã tích, <strong>Thời gian rời xưởng</strong> có giá trị, <strong>Status</strong> [<code>Vehicle_Check_in__c.Status__c</code>] = <code>Completed</code></span></div>
+        <div class="step"><span class="bno">B8</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> → mở email <em>"Xin ý kiến đánh giá dịch vụ tại …"</em> → chọn button link khảo sát</span></div>
       </div>
       <p><strong>Kết quả mong đợi:</strong><br>- Phiếu Check-in được tạo, chuyển <code>In Progress</code> khi xưởng cập nhật tiến độ<br>- Sau Check Out: <strong>isCheckOut</strong> = <code>true</code>, <strong>Status</strong> = <code>Completed</code><br>- Ngay khi isCheckOut chuyển sang <code>true</code>, hệ thống tự động tạo Survey Invitation [<code>SurveyInvitation.Type__c</code> = <code>Service</code>] và gửi email <em>"Xin ý kiến đánh giá dịch vụ tại [Tên đại lý]"</em> đến Email của Contact Using<br>- Mở thành công form khảo sát dịch vụ<br>- User DLR Service adviser phải thuộc một Đại lý hợp lệ; nếu thiếu, hệ thống báo lỗi và chặn Check Out</p>
   </div>
@@ -269,15 +269,15 @@
   <h3 id="tc3"><span class="tc-tag">TC_03</span>Chống gửi trùng khảo sát (Anti-spam)</h3>
   <div class="tc-block">
       <p><strong>Test Case ID:</strong> TC_03 – Chống gửi trùng khảo sát (Anti-spam)</p>
-      <p><strong>Vai trò:</strong> Le Hung - IVC_System Admin; PHẠM MAI TRINH - IVC_CRS_Staff (đóng vai khách hàng)</p>
+      <p><strong>Vai trò:</strong> Le Hung; PHẠM MAI TRINH (đóng vai khách hàng)</p>
       <p><strong>Đường dẫn:</strong> Home =&gt; Run Test</p>
       <p><strong>Dữ liệu đầu vào:</strong><br>- Sales Order Item (TC_01) hoặc phiếu Check-in (TC_02) của xe <code>VINTESTCRS2026001</code> đã được gửi khảo sát<br>- Đã có 1 Survey Invitation cho xe/lượt dịch vụ này</p>
       <p><strong>Hướng dẫn thực hiện:</strong></p>
       <div class="steps">
-        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User Le Hung - IVC_System Admin</strong> chọn Sales Order Item (TC_01) hoặc phiếu Check-in (TC_02) của xe <code>VINTESTCRS2026001</code> đã được gửi khảo sát</span></div>
-        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> và ghi lại số email khảo sát đã nhận của lần đó (ví dụ: 1 email)</span></div>
-        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User Le Hung - IVC_System Admin</strong> cố ý chạy lại việc quét: mở trang <a href="https://ivcl--partial.sandbox.lightning.force.com/lightning/n/Run_Test">Run Test</a> → chọn lại button "Run Survey by Received Date (Daily DO Scan)"</span></div>
-        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) chờ vài phút, mở lại hộp thư của Contact Using <em>Phạm Mai Trinh</em> → đếm lại số email khảo sát của xe <code>VINTESTCRS2026001</code> và so với số đã ghi ở B2</span></div>
+        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User Le Hung</strong> chọn Sales Order Item (TC_01) hoặc phiếu Check-in (TC_02) của xe <code>VINTESTCRS2026001</code> đã được gửi khảo sát</span></div>
+        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> và ghi lại số email khảo sát đã nhận của lần đó (ví dụ: 1 email)</span></div>
+        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User Le Hung</strong> cố ý chạy lại việc quét: mở trang <a href="https://ivcl--partial.sandbox.lightning.force.com/lightning/n/Run_Test">Run Test</a> → chọn lại button "Run Survey by Received Date (Daily DO Scan)"</span></div>
+        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) chờ vài phút, mở lại hộp thư của Contact Using <em>Phạm Mai Trinh</em> → đếm lại số email khảo sát của xe <code>VINTESTCRS2026001</code> và so với số đã ghi ở B2</span></div>
       </div>
       <p><strong>Kết quả mong đợi:</strong><br>- Hệ thống nhận thấy xe/lượt dịch vụ này đã được gửi khảo sát → <strong>bỏ qua</strong>, không gửi lại<br>- Không tạo thêm Survey Invitation<br>- Số email không tăng, không có email trùng</p>
   </div>
@@ -285,18 +285,18 @@
   <h3 id="tc4"><span class="tc-tag">TC_04</span>Khách hài lòng (đánh giá 4 – 5 sao)</h3>
   <div class="tc-block">
       <p><strong>Test Case ID:</strong> TC_04 – Khách hài lòng (đánh giá 4 – 5 sao)</p>
-      <p><strong>Vai trò:</strong> PHẠM MAI TRINH - IVC_CRS_Staff (đóng vai khách hàng); HỒ THIÊN QUỐC - IVC_CRS_Staff</p>
+      <p><strong>Vai trò:</strong> PHẠM MAI TRINH (đóng vai khách hàng); HỒ THIÊN QUỐC</p>
       <p><strong>Đường dẫn:</strong> Email khảo sát =&gt; Link khảo sát (trình duyệt); Home =&gt; Survey Results</p>
       <p><strong>Dữ liệu đầu vào:</strong><br>- Email khảo sát chưa dùng (từ TC_01 hoặc TC_02)<br>- Điểm đánh giá: 4 sao hoặc 5 sao</p>
       <p><strong>Hướng dẫn thực hiện:</strong></p>
       <div class="steps">
-        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> → mở email khảo sát chưa dùng (từ TC_01 hoặc TC_02)</span></div>
-        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) chọn button link khảo sát để mở trên trình duyệt (không cần đăng nhập)</span></div>
-        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) tại câu hỏi mức độ hài lòng, chọn <strong>4 sao</strong> hoặc <strong>5 sao</strong>; nhập nhận xét tích cực (nếu có)</span></div>
-        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) chọn button "Submit / Hoàn tất"</span></div>
-        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> đăng nhập Partial → mở tab "Survey Results"</span></div>
-        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> tìm bản ghi mới nhất của xe <code>VINTESTCRS2026001</code> / khách <em>Khách Hàng Test Survey CRS</em> và kiểm tra điểm là 4 hoặc 5</span></div>
-        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> mở tab "Cases" và tab "Visits", xác nhận <strong>không</strong> có bản ghi mới cho lần khảo sát này</span></div>
+        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> → mở email khảo sát chưa dùng (từ TC_01 hoặc TC_02)</span></div>
+        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) chọn button link khảo sát để mở trên trình duyệt (không cần đăng nhập)</span></div>
+        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) tại câu hỏi mức độ hài lòng, chọn <strong>4 sao</strong> hoặc <strong>5 sao</strong>; nhập nhận xét tích cực (nếu có)</span></div>
+        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) chọn button "Submit / Hoàn tất"</span></div>
+        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> đăng nhập Partial → mở tab "Survey Results"</span></div>
+        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> tìm bản ghi mới nhất của xe <code>VINTESTCRS2026001</code> / khách <em>Khách Hàng Test Survey CRS</em> và kiểm tra điểm là 4 hoặc 5</span></div>
+        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> mở tab "Cases" và tab "Visits", xác nhận <strong>không</strong> có bản ghi mới cho lần khảo sát này</span></div>
       </div>
       <p><strong>Kết quả mong đợi:</strong><br>- Màn hình cảm ơn, hoàn tất khảo sát<br>- Survey Result được tạo mới với điểm 4 hoặc 5<br>- Điểm trên 3 sao → <strong>không</strong> tạo Case, <strong>không</strong> tạo Visit<br>- Dữ liệu được lưu để phục vụ báo cáo CSAT (CRS_R001 / CRS_R002)</p>
   </div>
@@ -304,19 +304,19 @@
   <h3 id="tc5"><span class="tc-tag">TC_05</span>Khách đánh giá 3 sao – Tự động tạo Case chăm sóc khách hàng</h3>
   <div class="tc-block">
       <p><strong>Test Case ID:</strong> TC_05 – Khách đánh giá 3 sao: tự động tạo Case chăm sóc khách hàng</p>
-      <p><strong>Vai trò:</strong> PHẠM MAI TRINH - IVC_CRS_Staff (đóng vai khách hàng); HỒ THIÊN QUỐC - IVC_CRS_Staff</p>
+      <p><strong>Vai trò:</strong> PHẠM MAI TRINH (đóng vai khách hàng); HỒ THIÊN QUỐC</p>
       <p><strong>Đường dẫn:</strong> Email khảo sát =&gt; Link khảo sát (trình duyệt); Home =&gt; Cases =&gt; List View "Survey Cases"</p>
       <p><strong>Dữ liệu đầu vào:</strong><br>- Email khảo sát chưa dùng<br>- Điểm đánh giá: đúng 3 sao</p>
       <p><strong>Hướng dẫn thực hiện:</strong></p>
       <div class="steps">
-        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> → mở email khảo sát chưa dùng → chọn button link khảo sát</span></div>
-        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) tại câu hỏi mức độ hài lòng, chọn đúng <strong>3 sao</strong> (chưa thực sự hài lòng)</span></div>
-        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) chọn button "Submit / Hoàn tất"</span></div>
-        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> đăng nhập Partial → mở tab "Cases" → chọn List View "Survey Cases"</span></div>
-        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> mở Case mới nhất, kiểm tra: Origin = <code>Survey</code>, khách = <em>Khách Hàng Test Survey CRS</em>, xe = <code>VINTESTCRS2026001</code>, đại lý = <em>SAMCO</em></span></div>
-        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> tiếp nhận Case: đổi field "Status" sang <code>In Progress</code> → chọn button "Save"</span></div>
-        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> gọi điện hỏi thăm khách (liên hệ <em>Phạm Mai Trinh</em>), làm rõ lý do chỉ đánh giá 3 sao; phối hợp Đại lý xử lý; ghi lại kết quả xử lý trên Case</span></div>
-        <div class="step"><span class="bno">B8</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> đổi field "Status" sang <code>Closed</code> → chọn button "Save"</span></div>
+        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> → mở email khảo sát chưa dùng → chọn button link khảo sát</span></div>
+        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) tại câu hỏi mức độ hài lòng, chọn đúng <strong>3 sao</strong> (chưa thực sự hài lòng)</span></div>
+        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) chọn button "Submit / Hoàn tất"</span></div>
+        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> đăng nhập Partial → mở tab "Cases" → chọn List View "Survey Cases"</span></div>
+        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> mở Case mới nhất, kiểm tra: Origin = <code>Survey</code>, khách = <em>Khách Hàng Test Survey CRS</em>, xe = <code>VINTESTCRS2026001</code>, đại lý = <em>SAMCO</em></span></div>
+        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> tiếp nhận Case: đổi field "Status" sang <code>In Progress</code> → chọn button "Save"</span></div>
+        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> gọi điện hỏi thăm khách (liên hệ <em>Phạm Mai Trinh</em>), làm rõ lý do chỉ đánh giá 3 sao; phối hợp Đại lý xử lý; ghi lại kết quả xử lý trên Case</span></div>
+        <div class="step"><span class="bno">B8</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> đổi field "Status" sang <code>Closed</code> → chọn button "Save"</span></div>
       </div>
       <p><strong>Kết quả mong đợi:</strong><br>- Hệ thống ghi nhận Survey Result với điểm 3<br>- Hệ thống tự động tạo 1 Case: Status = <code>New</code>, Origin = <code>Survey</code>, gắn đúng Khách hàng, Xe, Đại lý<br>- Sau B6: Status = <code>In Progress</code>; sau B8: Status = <code>Closed</code><br>- Staff CRS là người trực tiếp tiếp nhận và xử lý Case phát sinh từ khảo sát</p>
   </div>
@@ -324,18 +324,18 @@
   <h3 id="tc6"><span class="tc-tag">TC_06</span>Khách đánh giá dưới 3 sao (1 – 2 sao) – Tự động tạo kế hoạch thăm khách (Visit)</h3>
   <div class="tc-block">
       <p><strong>Test Case ID:</strong> TC_06 – Khách đánh giá dưới 3 sao (1 – 2 sao): tự động tạo kế hoạch thăm khách (Visit)</p>
-      <p><strong>Vai trò:</strong> PHẠM MAI TRINH - IVC_CRS_Staff (đóng vai khách hàng); HỒ THIÊN QUỐC - IVC_CRS_Staff</p>
+      <p><strong>Vai trò:</strong> PHẠM MAI TRINH (đóng vai khách hàng); HỒ THIÊN QUỐC</p>
       <p><strong>Đường dẫn:</strong> Email khảo sát =&gt; Link khảo sát (trình duyệt); Home =&gt; Visits</p>
       <p><strong>Dữ liệu đầu vào:</strong><br>- Email khảo sát chưa dùng<br>- Điểm đánh giá: 1 sao hoặc 2 sao</p>
       <p><strong>Hướng dẫn thực hiện:</strong></p>
       <div class="steps">
-        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> → mở email khảo sát chưa dùng → chọn button link khảo sát</span></div>
-        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) tại câu hỏi mức độ hài lòng, chọn <strong>1 sao</strong> hoặc <strong>2 sao</strong> (không hài lòng với dịch vụ hoặc xe)</span></div>
-        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User PHẠM MAI TRINH - IVC_CRS_Staff</strong> (đóng vai khách hàng) chọn button "Submit / Hoàn tất"</span></div>
-        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> đăng nhập Partial → mở tab "Visits" (hoặc báo cáo Customer Visiting – CRS_R003 / R004)</span></div>
-        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> tìm bản ghi <code>Visit Survey</code> mới nhất, kiểm tra: khách = <em>Khách Hàng Test Survey CRS</em>, đại lý = <em>SAMCO</em>, VIN = <code>VINTESTCRS2026001</code></span></div>
-        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> lên kế hoạch và liên hệ Đại lý <em>SAMCO</em> cùng đến thăm / hỗ trợ khách hàng; sau khi thăm, mở lại Visit và cập nhật kết quả thăm</span></div>
-        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User HỒ THIÊN QUỐC - IVC_CRS_Staff</strong> đổi field "Status" sang <code>Completed</code> → chọn button "Save"</span></div>
+        <div class="step"><span class="bno">B1</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) mở hộp thư của Contact Using <em>Phạm Mai Trinh</em> → mở email khảo sát chưa dùng → chọn button link khảo sát</span></div>
+        <div class="step"><span class="bno">B2</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) tại câu hỏi mức độ hài lòng, chọn <strong>1 sao</strong> hoặc <strong>2 sao</strong> (không hài lòng với dịch vụ hoặc xe)</span></div>
+        <div class="step"><span class="bno">B3</span><span class="btxt"><strong>User PHẠM MAI TRINH</strong> (đóng vai khách hàng) chọn button "Submit / Hoàn tất"</span></div>
+        <div class="step"><span class="bno">B4</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> đăng nhập Partial → mở tab "Visits" (hoặc báo cáo Customer Visiting – CRS_R003 / R004)</span></div>
+        <div class="step"><span class="bno">B5</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> tìm bản ghi <code>Visit Survey</code> mới nhất, kiểm tra: khách = <em>Khách Hàng Test Survey CRS</em>, đại lý = <em>SAMCO</em>, VIN = <code>VINTESTCRS2026001</code></span></div>
+        <div class="step"><span class="bno">B6</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> lên kế hoạch và liên hệ Đại lý <em>SAMCO</em> cùng đến thăm / hỗ trợ khách hàng; sau khi thăm, mở lại Visit và cập nhật kết quả thăm</span></div>
+        <div class="step"><span class="bno">B7</span><span class="btxt"><strong>User HỒ THIÊN QUỐC</strong> đổi field "Status" sang <code>Completed</code> → chọn button "Save"</span></div>
       </div>
       <p><strong>Kết quả mong đợi:</strong><br>- Hệ thống ghi nhận Survey Result với điểm 1 hoặc 2<br>- Hệ thống tự động tạo 1 Visit tên <code>Visit Survey</code>, gắn đúng Khách hàng, Đại lý, VIN; Status = <code>Planned</code><br>- Sau B7: Status = <code>Completed</code></p>
   </div>
@@ -374,7 +374,7 @@
 <circle cx="330" cy="45.0" r="15" fill="#1F4E79"/>
 <line x1="330" y1="60" x2="330" y2="106" stroke="#1F4E79" stroke-width="2.6" marker-end="url(#ma)"/>
 <rect x="80.0" y="108" width="500" height="90" rx="10" fill="#EFF6FF" stroke="#1F4E79" stroke-width="2"/>
-<text x="330" y="139.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">DLR Sales admin - DLR_Tây Bắc Sài Gòn_Sales admin</text><text x="330" y="158.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">nhập "Ship out date" = ngày hôm nay</text><text x="330" y="177.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">[Sales_Order_Item__c.Actual_Delivery_Date__c]</text>
+<text x="330" y="139.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">DLR Sales admin</text><text x="330" y="158.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">nhập "Ship out date" = ngày hôm nay</text><text x="330" y="177.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">[Sales_Order_Item__c.Actual_Delivery_Date__c]</text>
 <line x1="330" y1="198" x2="330" y2="244" stroke="#1F4E79" stroke-width="2.6" marker-end="url(#ma)"/>
 <rect x="80.0" y="246" width="500" height="90" rx="10" fill="#EFF6FF" stroke="#1F4E79" stroke-width="2"/>
 <text x="330" y="277.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">Hệ thống quét Sales_Order_Item__c 1 lần mỗi ngày</text><text x="330" y="296.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">(hoặc bấm button "Run Survey by Received Date</text><text x="330" y="315.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">(Daily DO Scan)" trên trang Run Test)</text>
@@ -438,7 +438,7 @@
 <circle cx="330" cy="45.0" r="15" fill="#1F4E79"/>
 <line x1="330" y1="60" x2="330" y2="106" stroke="#1F4E79" stroke-width="2.6" marker-end="url(#mb)"/>
 <rect x="80.0" y="108" width="500" height="90" rx="10" fill="#EFF6FF" stroke="#1F4E79" stroke-width="2"/>
-<text x="330" y="139.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">DLR Service adviser - DLR_Tây Bắc Sài Gòn_Service</text><text x="330" y="158.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">adviser bấm button "Check Out" trên trang</text><text x="330" y="177.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">bản ghi Vehicle_Check_in__c</text>
+<text x="330" y="139.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">DLR Service adviser bấm button "Check Out"</text><text x="330" y="158.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">trên trang</text><text x="330" y="177.6" text-anchor="middle" font-size="16" font-weight="normal" fill="#111827">bản ghi Vehicle_Check_in__c</text>
 <line x1="330" y1="198" x2="330" y2="244" stroke="#1F4E79" stroke-width="2.6" marker-end="url(#mb)"/>
 <polygon points="20.0,283.0 60.0,246 600.0,246 640.0,283.0 600.0,320 60.0,320" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
 <text x="330" y="279.2" text-anchor="middle" font-size="15" font-weight="bold" fill="#7C2D12">Vehicle_Check_in__c có file đính kèm (Files)</text><text x="330" y="297.2" text-anchor="middle" font-size="15" font-weight="bold" fill="#7C2D12">là ít nhất 1 ảnh JPG / JPEG / PNG?</text>
