@@ -40,7 +40,7 @@
     }
 
     .page {
-      width: 210mm;
+      width: 100%;
       max-width: 100%;
       margin: 0 auto;
       padding: 22mm 20mm;
@@ -144,6 +144,7 @@
       .page { box-shadow: none; padding: 0; width: auto; }
     }
   </style>
+<link rel="stylesheet" href="doc-common.css?v=3">
 </head>
 
 <body>
@@ -153,11 +154,8 @@
     <p class="doc-sub">Phân tích nguyên nhân, giải pháp đề xuất và việc cần làm sau khi triển khai</p>
 
     <table class="meta">
-      <tr><th>Phản ánh của người dùng</th><td>"Chị duyệt bằng account của chị Pham Mai Trinh nhưng sao history báo là Ho Thien Quoc approve"</td></tr>
-      <tr><th>Record ví dụ (PROD)</th><td><a href="https://ivcl.lightning.force.com/lightning/r/Campaign/701Vu00003AUeX7IAL/view">Eco_TP-DNI_ĐMX_29/10/2026</a> (EVT-00041)</td></tr>
-      <tr><th>Quy trình duyệt</th><td>Approval process <code>CampaignCRSNew</code>: Dealer Manager → Staff CRS (Quốc <b>hoặc</b> Trinh, người duyệt trước là xong) → Manager CRS (Khôi)</td></tr>
-      <tr><th>Phản hồi Salesforce Support</th><td>Build LWC thay thế related list Approval History chuẩn</td></tr>
-      <tr><th>Ngày phân tích</th><td>09/12/2026, dữ liệu đọc trực tiếp từ PROD (chỉ đọc, không sửa)</td></tr>
+      <tr><th>Ticket</th><td><a href="https://isuzu-it.visualstudio.com/DMS%20%E2%80%93%20OMN1%20-%20IVC/_workitems/edit/5805" target="_blank" rel="noopener">5805</a> – Approval History Campaign ghi sai người duyệt</td></tr>
+      <tr><th>Ngày chỉnh sửa</th><td>09/12/2026</td></tr>
     </table>
 
     <!-- ============================================================ -->

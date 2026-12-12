@@ -1,0 +1,43 @@
+/* ==========================================================================
+   doc-common.css — CSS dùng chung cho các tài liệu trong docs/CRS
+   Nạp SAU thẻ <style> của từng file nên ghi đè được cỡ chữ cũ.
+   Tăng cỡ chữ nội dung và heading (h1–h4).
+   Muốn to/nhỏ hơn: chỉnh các biến bên dưới, áp dụng cho mọi tài liệu.
+   Khi in / lưu PDF giữ nguyên cỡ chữ gốc (chỉ áp dụng trên màn hình).
+   ========================================================================== */
+
+:root {
+  --doc-fs-body: 15pt;    /* đoạn văn, list, ô bảng (gốc 10–11pt) */
+  --doc-fs-small: 13pt;   /* nhãn, chú thích, chân trang (gốc 8.5–10pt) */
+  --doc-fs-code: 13.5pt;  /* inline code (gốc 9.5pt) */
+  --doc-fs-pre: 13pt;     /* khối code (gốc 9pt) */
+  --doc-fs-h1: 27pt;      /* tiêu đề tài liệu (gốc 22pt) */
+  --doc-fs-h2: 21pt;      /* gốc 16pt */
+  --doc-fs-h3: 18pt;      /* gốc 13pt */
+  --doc-fs-h4: 16.5pt;    /* gốc 11.5pt */
+}
+
+@media screen {
+  body { font-size: var(--doc-fs-body); }
+
+  .page :is(p, li, td, th, dd, dt, summary, blockquote, label) {
+    font-size: var(--doc-fs-body);
+  }
+
+  .page :is(nav.toc ol ol, table.meta, table.grid) { font-size: var(--doc-fs-body); }
+
+  .page :is(.doc-eyebrow, .callout .label, figure.ev-shot figcaption,
+            footer.doc-foot, p.erp-tc, .doc-sub) {
+    font-size: var(--doc-fs-small);
+  }
+  .page .doc-sub { font-size: 15.5pt; }
+
+  .page h1, .page h1.doc-title { font-size: var(--doc-fs-h1); }
+  .page h2 { font-size: var(--doc-fs-h2); }
+  .page h3 { font-size: var(--doc-fs-h3); }
+  .page h4, .page h4.erp-flow { font-size: var(--doc-fs-h4); }
+  .page nav.toc h2 { font-size: var(--doc-fs-h4); }
+
+  .page code { font-size: var(--doc-fs-code); }
+  .page pre code { font-size: var(--doc-fs-pre); }
+}
