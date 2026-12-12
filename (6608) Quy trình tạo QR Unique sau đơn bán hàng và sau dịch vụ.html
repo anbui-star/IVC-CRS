@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quy trình tạo mã QR khảo sát riêng theo Đơn bán hàng và Đơn dịch vụ (CRS)</title>
+<title>Quy trình tạo QR Unique sau đơn bán hàng và sau dịch vụ</title>
 <style>
   :root {
     --ink: #000000;
@@ -161,7 +161,7 @@
 <main class="page">
 
   <!-- ============ TIÊU ĐỀ ============ -->
-  <h1 class="doc-title">Tạo mã QR khảo sát riêng theo Đơn bán hàng và Đơn dịch vụ</h1>
+  <h1 class="doc-title">Quy trình tạo QR Unique sau đơn bán hàng và sau dịch vụ</h1>
   <p class="doc-sub">CRS Survey QR Code – Unique QR gắn Sales Order Item / Vehicle Check-in, truy xuất nguồn gốc phản hồi</p>
 
   <table class="meta">
@@ -172,80 +172,22 @@
   <nav class="toc" aria-label="Mục lục">
     <h2>Mục lục</h2>
     <ol>
-      <li><a href="#overview">Toàn bộ luồng tổng quan</a></li>
-      <li><a href="#fields">Trường thông tin</a></li>
-      <li><a href="#testcases">Kết quả Test-Case</a>
+      <li><a href="#testcases">Test-Case – hướng dẫn test thủ công</a>
         <ol>
           <li><a href="#testcases-a">Nhánh Dịch vụ (SRV-001 → SRV-008)</a></li>
           <li><a href="#testcases-b">Nhánh Bán xe (SO-001 → SO-008)</a></li>
           <li><a href="#testcases-c">Truy xuất nguồn gốc &amp; Phản hồi (TRK-001 → TRK-006)</a></li>
         </ol>
       </li>
+      <li><a href="#overview">Toàn bộ luồng tổng quan</a></li>
+      <li><a href="#fields">Trường thông tin</a></li>
     </ol>
   </nav>
 
   <!-- ============ 1 ============ -->
-  <h2 id="overview">1. Toàn bộ luồng tổng quan</h2>
+  <h2 id="testcases">1. Test-Case – hướng dẫn test thủ công</h2>
 
-<pre><code>[ NGHIỆP VỤ PHÁT SINH TẠI ĐẠI LÝ ]
-  ├─ Nhánh 1 (Bán xe – Sales Order Item)
-  │  └─ Batch "Run Survey by Received Date" quét 1 lần/ngày các Sales Order Item
-  │     có Ship out date = hôm nay → tạo SurveyInvitation (Type = Sale)
-  └─ Nhánh 2 (Dịch vụ – Vehicle Check-in)
-     └─ Bấm Check Out trên Vehicle Check-in (isCheckOut: false → true)
-        → tạo ngay SurveyInvitation (Type = Service)
-          │
-          ▼
-[ BƯỚC 1: TẠO SURVEYINVITATION + MÃ QR RIÊNG ]
-  ├─ Mỗi SurveyInvitation có InvitationLink riêng (invitationId + UUID riêng)
-  ├─ Link được urlEncode, đưa vào Quickchart để sinh ảnh QR (200×200)
-  ├─ Lưu vào 2 field trên Vehicle Check-in / Sales Order Item:
-  │     Survey_Invitation_Link__c, Survey_QR_Code_Url__c
-  └─ Nếu record đã có QR rồi (hoặc chưa Check Out / chưa Completed)
-        → nhân viên có thể tự bấm "Tạo Mã QR Khảo Sát" trên LWC Card
-          để sinh/hiển thị lại QR, hệ thống tự tái sử dụng nếu đã có
-          (không sinh trùng SurveyInvitation)
-          │
-          ▼
-[ BƯỚC 2: HIỂN THỊ QR CHO KHÁCH ]
-  ├─ Modal QR hiện ngay sau Check Out (bấm nút "Xem Mã QR Khảo Sát")
-  ├─ Tab "Khảo Sát Khách Hàng (CRS QR Code)" trên trang chi tiết record
-  └─ Khách quét QR bằng camera / Zalo → mở thẳng trang khảo sát,
-        không cần đăng nhập, không cần có email
-          │
-          ▼
-[ BƯỚC 3: KHÁCH HOÀN TẤT KHẢO SÁT ]
-  └─ Flow_Survey_Question_Response map Survey_Result__c.Vehicle_Check_in__c /
-        .Sales_Order_Item__c từ SurveyInvitation gốc của lượt quét đó
-          │
-          ▼
-[ BƯỚC 4: IVC TRUY XUẤT NGUỒN GỐC ]
-  └─ Mở Survey Result → thấy đúng Vehicle Check-in / Sales Order Item
-        đã phát sinh ra lượt khảo sát đó (xem mục 2)</code></pre>
-
-  <div class="callout note">
-    <span class="label">Khác biệt 2 nhánh</span>
-    Nhánh Bán xe là batch quét hằng ngày (không realtime), có kiểm tra chống gửi trùng theo Survey Invitation Type = <code>Sale</code>. Nhánh Dịch vụ tạo ngay lúc Check Out (realtime), vì nút Check Out chỉ bấm được một lần trên mỗi phiếu nên không cần cơ chế chống trùng riêng ở bước này – dedupe chỉ cần khi người dùng bấm "Tạo Mã QR Khảo Sát" thủ công nhiều lần.
-  </div>
-
-  <!-- ============ 2 ============ -->
-  <h2 id="fields">2. Trường thông tin</h2>
-  <table class="grid">
-    <thead><tr><th style="width:26%">Field (API)</th><th style="width:14%">Object</th><th style="width:16%">Ai/khi nào ghi</th><th>Ý nghĩa</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Survey Invitation Link</strong><br><code>Survey_Invitation_Link__c</code></td><td>Vehicle_Check_in__c<br>Sales_Order_Item__c<br>Sales_Order__c</td><td>Hệ thống ghi khi tạo SurveyInvitation</td><td>Link khảo sát đầy đủ (<code>invitationId</code>, <code>surveyName</code>, <code>UUID</code>) – <strong>riêng cho record này</strong>.</td></tr>
-      <tr><td><strong>Survey QR Code Url</strong><br><code>Survey_QR_Code_Url__c</code></td><td>Vehicle_Check_in__c<br>Sales_Order_Item__c<br>Sales_Order__c</td><td>Hệ thống ghi khi tạo SurveyInvitation</td><td>URL ảnh QR từ Quickchart, đã urlEncode link ở trên.</td></tr>
-      <tr><td><strong>Survey QR Code</strong><br><code>Survey_QR_Code__c</code></td><td>Vehicle_Check_in__c<br>Sales_Order_Item__c<br>Sales_Order__c</td><td>Field hiển thị, chỉ đọc</td><td>Hiển thị ảnh QR trên layout (dùng <code>Survey_QR_Code_Url__c</code> làm nguồn).</td></tr>
-      <tr><td><strong>Vehicle Check-in</strong> / <strong>Sales Order Item</strong><br><code>SurveyInvitation.Vehicle_Check_in__c</code> / <code>.Sales_Order_Item__c</code></td><td>SurveyInvitation</td><td>Hệ thống ghi khi tạo</td><td>Lookup về record gốc phát sinh lượt khảo sát – <strong>đây là mấu chốt truy xuất nguồn gốc</strong>.</td></tr>
-      <tr><td><strong>Type</strong><br><code>SurveyInvitation.Type__c</code></td><td>SurveyInvitation</td><td>Hệ thống ghi khi tạo</td><td><code>Service</code> (từ Check Out) hoặc <code>Sale</code> (từ batch bán xe) – dùng để chống tạo trùng.</td></tr>
-      <tr><td><strong>Vehicle Check-in</strong> / <strong>Sales Order Item</strong><br><code>Survey_Result__c.Vehicle_Check_in__c</code> / <code>.Sales_Order_Item__c</code></td><td>Survey_Result__c</td><td>Flow <code>Flow_Survey_Question_Response</code> chép từ <code>SurveyResponse.Invitation</code> khi khách Submit</td><td><strong>Nơi IVC tra cứu nguồn gốc phản hồi</strong> – xem mục 3c.</td></tr>
-    </tbody>
-  </table>
-
-  <!-- ============ 3 ============ -->
-  <h2 id="testcases" class="page-break">3. Kết quả Test-Case – chạy trên Partial 18-19/11/2026</h2>
-
-  <h3 id="testcases-a">3a. Nhánh Dịch vụ (SRV-001 → SRV-008)</h3>
+  <h3 id="testcases-a">1a. Nhánh Dịch vụ (SRV-001 → SRV-008)</h3>
     <div class="tc-block">
       <p><strong>Test Case ID:</strong> SRV-001 – Tạo mã QR khi Check Out xe có email</p>
       <p><strong>Kịch bản:</strong> Tạo mã QR khi Check Out xe có email</p>
@@ -337,7 +279,7 @@
       <p><strong>Lưu ý:</strong> Khi QR đã tồn tại, LWC Card chuyển sang hiển thị QR (không còn nút "Tạo Mã QR Khảo Sát") nên không bấm lại được qua UI. Đã verify trực tiếp bằng Apex anonymous trên đúng record vừa tạo ở SRV-007: gọi lại <code>SurveyQRCodeController.generateSurveyQR</code> lần 2 → <code>STATUS=SUCCESS</code>, trả về đúng link cũ, <code>COUNT_AFTER=1</code> (không tăng thêm SurveyInvitation). Không có ảnh UI vì bước này verify qua code, không qua giao diện.</p>
     </div>
 
-  <h3 id="testcases-b">3b. Nhánh Bán xe (SO-001 → SO-008)</h3>
+  <h3 id="testcases-b">1b. Nhánh Bán xe (SO-001 → SO-008)</h3>
     <div class="tc-block">
       <p><strong>Test Case ID:</strong> SO-001 – Tạo mã QR tự động khi nhập ngày nhận xe</p>
       <p><strong>Kịch bản:</strong> Tạo mã QR tự động khi nhập ngày nhận xe</p>
@@ -432,7 +374,7 @@
       </div>
     </div>
 
-  <h3 id="testcases-c">3c. Truy xuất nguồn gốc &amp; Phản hồi (TRK-001 → TRK-006)</h3>
+  <h3 id="testcases-c">1c. Truy xuất nguồn gốc &amp; Phản hồi (TRK-001 → TRK-006)</h3>
     <div class="tc-block">
       <p><strong>Test Case ID:</strong> TRK-001 – Ghi nhận phản hồi khảo sát Dịch vụ từ quét mã QR (4-5 sao)</p>
       <p><strong>Kịch bản:</strong> Khách quét QR đơn dịch vụ và đánh giá 4-5 sao → Ghi nhận <code>Survey_Result__c</code> liên kết đơn Check-in</p>
@@ -498,6 +440,64 @@
         <figure class="ev-shot"><img src="images/6608-qr-unique/TRK-006_02_report_admin_view.png" alt="TRK-006 Report CRS_R001_R002"><figcaption>TRK-006 · ảnh 1: Report "CRS_R001_R002 Customer Survey" hiển thị đầy đủ các phản hồi QR mới nhất</figcaption></figure>
       </div>
     </div>
+  <!-- ============ 2 ============ -->
+  <h2 id="overview" class="page-break">2. Toàn bộ luồng tổng quan</h2>
+
+<pre><code>[ NGHIỆP VỤ PHÁT SINH TẠI ĐẠI LÝ ]
+  ├─ Nhánh 1 (Bán xe – Sales Order Item)
+  │  └─ Batch "Run Survey by Received Date" quét 1 lần/ngày các Sales Order Item
+  │     có Ship out date = hôm nay → tạo SurveyInvitation (Type = Sale)
+  └─ Nhánh 2 (Dịch vụ – Vehicle Check-in)
+     └─ Bấm Check Out trên Vehicle Check-in (isCheckOut: false → true)
+        → tạo ngay SurveyInvitation (Type = Service)
+          │
+          ▼
+[ BƯỚC 1: TẠO SURVEYINVITATION + MÃ QR RIÊNG ]
+  ├─ Mỗi SurveyInvitation có InvitationLink riêng (invitationId + UUID riêng)
+  ├─ Link được urlEncode, đưa vào Quickchart để sinh ảnh QR (200×200)
+  ├─ Lưu vào 2 field trên Vehicle Check-in / Sales Order Item:
+  │     Survey_Invitation_Link__c, Survey_QR_Code_Url__c
+  └─ Nếu record đã có QR rồi (hoặc chưa Check Out / chưa Completed)
+        → nhân viên có thể tự bấm "Tạo Mã QR Khảo Sát" trên LWC Card
+          để sinh/hiển thị lại QR, hệ thống tự tái sử dụng nếu đã có
+          (không sinh trùng SurveyInvitation)
+          │
+          ▼
+[ BƯỚC 2: HIỂN THỊ QR CHO KHÁCH ]
+  ├─ Modal QR hiện ngay sau Check Out (bấm nút "Xem Mã QR Khảo Sát")
+  ├─ Tab "Khảo Sát Khách Hàng (CRS QR Code)" trên trang chi tiết record
+  └─ Khách quét QR bằng camera / Zalo → mở thẳng trang khảo sát,
+        không cần đăng nhập, không cần có email
+          │
+          ▼
+[ BƯỚC 3: KHÁCH HOÀN TẤT KHẢO SÁT ]
+  └─ Flow_Survey_Question_Response map Survey_Result__c.Vehicle_Check_in__c /
+        .Sales_Order_Item__c từ SurveyInvitation gốc của lượt quét đó
+          │
+          ▼
+[ BƯỚC 4: IVC TRUY XUẤT NGUỒN GỐC ]
+  └─ Mở Survey Result → thấy đúng Vehicle Check-in / Sales Order Item
+        đã phát sinh ra lượt khảo sát đó (xem mục 3)</code></pre>
+
+  <div class="callout note">
+    <span class="label">Khác biệt 2 nhánh</span>
+    Nhánh Bán xe là batch quét hằng ngày (không realtime), có kiểm tra chống gửi trùng theo Survey Invitation Type = <code>Sale</code>. Nhánh Dịch vụ tạo ngay lúc Check Out (realtime), vì nút Check Out chỉ bấm được một lần trên mỗi phiếu nên không cần cơ chế chống trùng riêng ở bước này – dedupe chỉ cần khi người dùng bấm "Tạo Mã QR Khảo Sát" thủ công nhiều lần.
+  </div>
+
+  <!-- ============ 3 ============ -->
+  <h2 id="fields">3. Trường thông tin</h2>
+  <table class="grid">
+    <thead><tr><th style="width:26%">Field (API)</th><th style="width:14%">Object</th><th style="width:16%">Ai/khi nào ghi</th><th>Ý nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Survey Invitation Link</strong><br><code>Survey_Invitation_Link__c</code></td><td>Vehicle_Check_in__c<br>Sales_Order_Item__c<br>Sales_Order__c</td><td>Hệ thống ghi khi tạo SurveyInvitation</td><td>Link khảo sát đầy đủ (<code>invitationId</code>, <code>surveyName</code>, <code>UUID</code>) – <strong>riêng cho record này</strong>.</td></tr>
+      <tr><td><strong>Survey QR Code Url</strong><br><code>Survey_QR_Code_Url__c</code></td><td>Vehicle_Check_in__c<br>Sales_Order_Item__c<br>Sales_Order__c</td><td>Hệ thống ghi khi tạo SurveyInvitation</td><td>URL ảnh QR từ Quickchart, đã urlEncode link ở trên.</td></tr>
+      <tr><td><strong>Survey QR Code</strong><br><code>Survey_QR_Code__c</code></td><td>Vehicle_Check_in__c<br>Sales_Order_Item__c<br>Sales_Order__c</td><td>Field hiển thị, chỉ đọc</td><td>Hiển thị ảnh QR trên layout (dùng <code>Survey_QR_Code_Url__c</code> làm nguồn).</td></tr>
+      <tr><td><strong>Vehicle Check-in</strong> / <strong>Sales Order Item</strong><br><code>SurveyInvitation.Vehicle_Check_in__c</code> / <code>.Sales_Order_Item__c</code></td><td>SurveyInvitation</td><td>Hệ thống ghi khi tạo</td><td>Lookup về record gốc phát sinh lượt khảo sát – <strong>đây là mấu chốt truy xuất nguồn gốc</strong>.</td></tr>
+      <tr><td><strong>Type</strong><br><code>SurveyInvitation.Type__c</code></td><td>SurveyInvitation</td><td>Hệ thống ghi khi tạo</td><td><code>Service</code> (từ Check Out) hoặc <code>Sale</code> (từ batch bán xe) – dùng để chống tạo trùng.</td></tr>
+      <tr><td><strong>Vehicle Check-in</strong> / <strong>Sales Order Item</strong><br><code>Survey_Result__c.Vehicle_Check_in__c</code> / <code>.Sales_Order_Item__c</code></td><td>Survey_Result__c</td><td>Flow <code>Flow_Survey_Question_Response</code> chép từ <code>SurveyResponse.Invitation</code> khi khách Submit</td><td><strong>Nơi IVC tra cứu nguồn gốc phản hồi</strong> – xem mục 1c.</td></tr>
+    </tbody>
+  </table>
+
   <footer class="doc-foot">
     Ticket 6608 · CRS Survey QR Code · Test Partial 18-19/11/2026 · Phiên bản 2026-11-19
   </footer>
